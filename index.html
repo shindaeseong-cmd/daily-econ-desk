@@ -821,7 +821,10 @@
           <h2 class="card-title">주요 빅테크·반도체 주가 상황판</h2>
           <span class="card-sub" id="bigtechAsOf">2026-12-28 마감 기준</span>
         </div>
-        <div class="row-detail" style="margin-bottom:12px;">종목 카드를 누르면 오늘 주가, 달러·퍼센트 등락, 시간외 거래, 장중 범위와 핵심 메모가 바로 펼쳐져요.</div>
+        <div id="bigtechHeadlineBanner" style="margin-bottom:10px;padding:9px 12px;border-radius:12px;background:rgba(37,99,235,0.08);border:1px solid rgba(37,99,235,0.16);font-size:12.5px;line-height:1.45;color:var(--text);word-break:keep-all;">
+          <strong>오늘 한 줄:</strong> 美 대중 반도체 수출통제법(S.6088)·쿠바 공습 우려에도 엔비디아·브로드컴 막판 반등, 애플은 시총 $5.0T 1위 독주 중.
+        </div>
+        <div class="row-detail" style="margin-bottom:12px;">종목 카드를 누르면 주가 흐름 그래프와 관련 기사가 바로 펼쳐져요.</div>
         <div class="kpi-grid" id="bigtechGrid"></div>
       </div>
       <div class="card" id="bigtechDetailCard" style="display:none;">
@@ -2027,14 +2030,15 @@
           const dn = typeof item.changePct === 'number' && item.changePct < 0;
           const chgColor = up ? '#dc2626' : dn ? '#2563eb' : 'var(--muted)';
           const pctStr = typeof item.changePct === 'number' ? `${item.changePct >= 0 ? '+' : ''}${item.changePct.toFixed(2)}%` : '—';
-          return `<button type="button" class="kpi" data-bt-idx="${idx}" style="width:100%;max-width:100%;min-width:0;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;text-align:left;cursor:pointer;border:1px solid var(--border);background:var(--card);border-radius:16px;padding:13px;box-sizing:border-box;">
+          const oneLineNews = (Array.isArray(item.articles) && item.articles[0] && item.articles[0].title) ? item.articles[0].title : (item.note || '');
+          return `<button type="button" class="kpi" data-bt-idx="${idx}" style="width:100%;max-width:100%;min-width:0;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;text-align:left;cursor:pointer;border:1px solid var(--border);background:var(--card);border-radius:16px;padding:12px;box-sizing:border-box;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;width:100%;min-width:0;">
               <span class="kpi-label" style="font-weight:700;color:var(--text);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(item.name)}</span>
               <span style="font-size:10px;opacity:.65;font-weight:700;flex-shrink:0;">${esc(item.ticker)}</span>
             </div>
-            <div class="kpi-value" style="font-size:19px;margin-top:5px;letter-spacing:-0.02em;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(item.price)}</div>
+            <div class="kpi-value" style="font-size:18px;margin-top:4px;letter-spacing:-0.02em;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(item.price)}</div>
             <div style="font-size:12px;font-weight:700;color:${chgColor};margin-top:2px;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(item.change || '')} (${pctStr})</div>
-            <div style="font-size:11px;color:var(--muted);line-height:1.35;margin-top:5px;width:100%;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${esc(item.note || '')}</div>
+            <div style="font-size:11px;color:var(--text);opacity:.82;line-height:1.35;margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);width:100%;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${esc(oneLineNews)}</div>
           </button>`;
         }).join('');
         grid.querySelectorAll('[data-bt-idx]').forEach(btn => {
