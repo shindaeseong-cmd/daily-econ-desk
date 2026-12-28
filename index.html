@@ -315,6 +315,85 @@
     }
 
     /* KPI Grid */
+    .bt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+    }
+    .bt-card {
+      box-sizing: border-box;
+      width: 100%;
+      min-width: 0;
+      overflow: hidden;
+      background: var(--fill, #f3f4f6);
+      border: 1.5px solid transparent;
+      border-radius: 16px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      text-align: left;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      font-family: inherit;
+    }
+    .bt-card.is-active {
+      background: var(--card, #ffffff);
+      border-color: #2563eb;
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.14);
+    }
+    .bt-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+      width: 100%;
+      min-width: 0;
+    }
+    .bt-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink, #111827);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .bt-ticker {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--quiet, #6b7280);
+      flex-shrink: 0;
+    }
+    .bt-price {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink, #111827);
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+    .bt-chg {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .bt-news {
+      margin-top: 5px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(100, 116, 139, 0.3);
+      font-size: 11px;
+      line-height: 1.38;
+      color: var(--quiet, #4b5563);
+      white-space: normal;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      width: 100%;
+    }
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -825,7 +904,7 @@
           <strong>오늘 한 줄:</strong> 美 대중 반도체 수출통제법(S.6088)·쿠바 공습 우려에도 엔비디아·브로드컴 막판 반등, 애플은 시총 $5.0T 1위 독주 중.
         </div>
         <div class="row-detail" style="margin-bottom:12px;">종목 카드를 누르면 주가 흐름 그래프와 관련 기사가 바로 펼쳐져요.</div>
-        <div class="kpi-grid" id="bigtechGrid"></div>
+        <div class="bt-grid" id="bigtechGrid"></div>
       </div>
       <div class="card" id="bigtechDetailCard" style="display:none;">
         <div class="card-head">
@@ -1984,14 +2063,13 @@
           if (detailCard) detailCard.style.display = 'none';
           return;
         }
-        grid.style.cssText = 'display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;';
+        grid.className = 'bt-grid';
+        grid.removeAttribute('style');
         let activeIdx = 0;
         function showDetail(item, idx) {
           activeIdx = idx;
           grid.querySelectorAll('[data-bt-idx]').forEach(el => {
-            const on = Number(el.getAttribute('data-bt-idx')) === activeIdx;
-            el.style.borderColor = on ? '#2563eb' : 'var(--border)';
-            el.style.boxShadow = on ? '0 0 0 2px rgba(37,99,235,0.18)' : 'none';
+            el.classList.toggle('is-active', Number(el.getAttribute('data-bt-idx')) === activeIdx);
           });
           if (!detailCard || !detailBody) return;
           const up = typeof item.changePct === 'number' && item.changePct > 0;
@@ -2028,27 +2106,31 @@
         grid.innerHTML = rawList.map((item, idx) => {
           const up = typeof item.changePct === 'number' && item.changePct > 0;
           const dn = typeof item.changePct === 'number' && item.changePct < 0;
-          const chgColor = up ? '#dc2626' : dn ? '#2563eb' : 'var(--muted)';
+          const chgColor = up ? '#dc2626' : dn ? '#2563eb' : '#64748b';
           const pctStr = typeof item.changePct === 'number' ? `${item.changePct >= 0 ? '+' : ''}${item.changePct.toFixed(2)}%` : '—';
           const oneLineNews = (Array.isArray(item.articles) && item.articles[0] && item.articles[0].title) ? item.articles[0].title : (item.note || '');
-          return `<button type="button" class="kpi" data-bt-idx="${idx}" style="width:100%;max-width:100%;min-width:0;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;text-align:left;cursor:pointer;border:1px solid var(--border);background:var(--card);border-radius:16px;padding:12px;box-sizing:border-box;">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;width:100%;min-width:0;">
-              <span class="kpi-label" style="font-weight:700;color:var(--text);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(item.name)}</span>
-              <span style="font-size:10px;opacity:.65;font-weight:700;flex-shrink:0;">${esc(item.ticker)}</span>
+          return `<div role="button" tabindex="0" class="bt-card${idx === 0 ? ' is-active' : ''}" data-bt-idx="${idx}">
+            <div class="bt-top">
+              <span class="bt-name">${esc(item.name)}</span>
+              <span class="bt-ticker">${esc(item.ticker)}</span>
             </div>
-            <div class="kpi-value" style="font-size:18px;margin-top:4px;letter-spacing:-0.02em;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(item.price)}</div>
-            <div style="font-size:12px;font-weight:700;color:${chgColor};margin-top:2px;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(item.change || '')} (${pctStr})</div>
-            <div style="font-size:11px;color:var(--text);opacity:.82;line-height:1.35;margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);width:100%;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${esc(oneLineNews)}</div>
-          </button>`;
+            <div class="bt-price">${esc(item.price)}</div>
+            <div class="bt-chg" style="color:${chgColor};">${esc(item.change || '')} (${pctStr})</div>
+            <div class="bt-news">${esc(oneLineNews)}</div>
+          </div>`;
         }).join('');
         grid.querySelectorAll('[data-bt-idx]').forEach(btn => {
-          btn.addEventListener('click', () => {
+          const openCard = () => {
             const idx = Number(btn.getAttribute('data-bt-idx'));
             const item = rawList[idx];
             if (item) {
               showDetail(item, idx);
               if (detailCard && detailCard.scrollIntoView) detailCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
+          };
+          btn.addEventListener('click', openCard);
+          btn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCard(); }
           });
         });
         showDetail(rawList[0], 0);
