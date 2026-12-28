@@ -1,0 +1,1269 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>데일리 경제 상황실 · 2026-12-29</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --ink: #111827;
+      --muted: #5b6474;
+      --line: #e2e8f0;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 18px 18px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .hero-brand { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; opacity: 0.85; }
+    .hero h1 { margin: 0 0 6px; font-size: 19px; line-height: 1.35; letter-spacing: -0.02em; }
+    .hero-sub { font-size: 12px; opacity: 0.82; }
+    .badge {
+      display: inline-flex; align-items: center;
+      padding: 3px 9px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; white-space: nowrap;
+    }
+    .badge-green { background: var(--green-soft); color: var(--green); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); }
+    .badge-red { background: var(--red-soft); color: var(--red); }
+    .badge-blue { background: var(--blue-soft); color: var(--blue); }
+
+    /* Zero-JS pure CSS tabs */
+    .tab-radio {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 6px 2px 10px;
+      margin-bottom: 6px;
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      z-index: 10;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-lbl {
+      flex: 0 0 auto;
+      cursor: pointer;
+      user-select: none;
+      padding: 9px 13px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    #t-overview:checked ~ .tabs label[for="t-overview"],
+    #t-macro:checked ~ .tabs label[for="t-macro"],
+    #t-tesla:checked ~ .tabs label[for="t-tesla"],
+    #t-apple:checked ~ .tabs label[for="t-apple"],
+    #t-samsung:checked ~ .tabs label[for="t-samsung"],
+    #t-diff:checked ~ .tabs label[for="t-diff"],
+    #t-calendar:checked ~ .tabs label[for="t-calendar"],
+    #t-archive:checked ~ .tabs label[for="t-archive"] {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+    .pane { display: none; }
+    #t-overview:checked ~ .panes #p-overview,
+    #t-macro:checked ~ .panes #p-macro,
+    #t-tesla:checked ~ .panes #p-tesla,
+    #t-apple:checked ~ .panes #p-apple,
+    #t-samsung:checked ~ .panes #p-samsung,
+    #t-diff:checked ~ .panes #p-diff,
+    #t-calendar:checked ~ .panes #p-calendar,
+    #t-archive:checked ~ .panes #p-archive {
+      display: block;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+    .panel-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+    .clean-list {
+      margin: 0; padding-left: 18px; font-size: 14px; color: #243043;
+    }
+    .clean-list li { margin-bottom: 7px; }
+    .ind-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+    .ind {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .ind-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .ind-name { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .ind-mkt { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 6px; background: #f1f5f9; color: #475569; }
+    .ind-val { font-size: 18px; font-weight: 800; margin-top: 4px; letter-spacing: -0.02em; }
+    .ind-chg { font-size: 12px; font-weight: 700; margin-top: 2px; }
+    .ind-chg.up { color: var(--red); }
+    .ind-chg.dn { color: var(--blue); }
+    .ind-chg.flat { color: var(--muted); }
+    .prev { font-weight: 500; color: var(--muted); }
+    .ind-note { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+    .stack { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+    .card-detail {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      overflow: hidden;
+    }
+    .card-detail summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 15px;
+    }
+    .card-detail summary::-webkit-details-marker { display: none; }
+    .card-detail[open] summary { border-bottom: 1px solid var(--line); background: #f8fafc; }
+    .sum-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+    .sum-title { font-size: 15px; font-weight: 800; line-height: 1.4; color: var(--ink); }
+    .sum-desc { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .sum-hint { font-size: 12px; font-weight: 700; color: var(--blue); margin-top: 7px; }
+    .card-detail[open] .sum-hint { display: none; }
+    .meta { font-size: 11px; color: var(--muted); }
+    .tag {
+      display: inline-block; padding: 2px 7px; border-radius: 6px;
+      background: #eef2ff; color: #3730a3; font-size: 11px; font-weight: 700;
+    }
+    .tag.imp-hi { background: var(--red-soft); color: var(--red); }
+    .tag.imp-md { background: var(--amber-soft); color: var(--amber); }
+    .tag.imp-lo { background: #f1f5f9; color: #475569; }
+    .detail-body { padding: 14px 15px; font-size: 14px; color: #1f2937; }
+    .sub-box { background: #f8fafc; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
+    .sub-box ul { margin: 6px 0 0; padding-left: 18px; }
+    .sub-box li { margin-bottom: 4px; font-size: 13px; }
+    .article-text p { margin: 0 0 9px; font-size: 14px; }
+    .takeaway {
+      background: var(--blue-soft);
+      border-left: 3px solid var(--blue);
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+    .ext-btn {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 9px 13px;
+      border-radius: 10px;
+      background: var(--blue);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .sec-head {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+    .sec-eyebrow { font-size: 12px; font-weight: 700; color: var(--blue); margin-bottom: 4px; }
+    .sec-head h2 { margin: 0 0 6px; font-size: 17px; line-height: 1.35; }
+    .lead { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .lead-sm { margin: 10px 0 6px; font-size: 13px; color: #334155; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+    .kpi {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px;
+    }
+    .kpi-label { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .kpi-val { font-size: 16px; font-weight: 800; margin-top: 3px; }
+    .kpi-note { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+    .row-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 12px 14px;
+    }
+    .row-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .row-note { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+    .num-bold { font-weight: 800; color: var(--ink); }
+
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .kv { background: #f8fafc; border-radius: 10px; padding: 9px 11px; }
+    .kv span { display: block; font-size: 11px; color: var(--muted); }
+    .kv strong { display: block; font-size: 14px; margin-top: 2px; }
+
+    .two-col { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 12px; }
+    @media (min-width: 680px) { .two-col { grid-template-columns: 1fr 1fr; } }
+
+    .src-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
+    .src-link {
+      display: inline-block; padding: 6px 10px; border-radius: 9px;
+      background: #f1f5f9; color: #1e293b; text-decoration: none;
+      font-size: 12px; font-weight: 600;
+    }
+    .tip-bar {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 12px;
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+    }
+    .foot {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-top">
+        <span class="hero-brand">DAILY ECON DESK · 2026-12-29</span>
+        <span class="badge badge-amber">배당락·지정학 경계</span>
+      </div>
+      <h1>오늘 국내 배당락일(코스피 -45~60pt 추산) · 美 쿠바 공습에도 SOX +0.84%·야간선물 +1.10%</h1>
+      <div class="hero-sub">기준 시각: 2026-12-29 06:50 KST · 참고용(투자 권유 아님)</div>
+    </div>
+
+    <div class="tip-bar">💡 <strong>모바일 보기 안내:</strong> 탭 버튼과 기사 카드를 누르면 바로 바뀝니다. 카톡·아이폰 미리보기에서 버튼 반응이 없으면 우측 하단/상단 버튼으로 <strong>Safari 또는 Chrome으로 열기</strong>를 눌러 주세요.</div>
+
+    <input class="tab-radio" type="radio" name="econ-tab" id="t-overview" checked />
+    <input class="tab-radio" type="radio" name="econ-tab" id="t-macro" />
+    <input class="tab-radio" type="radio" name="econ-tab" id="t-tesla" />
+    <input class="tab-radio" type="radio" name="econ-tab" id="t-apple" />
+    <input class="tab-radio" type="radio" name="econ-tab" id="t-samsung" />
+    <input class="tab-radio" type="radio" name="econ-tab" id="t-diff" />
+    <input class="tab-radio" type="radio" name="econ-tab" id="t-calendar" />
+    <input class="tab-radio" type="radio" name="econ-tab" id="t-archive" />
+
+    <nav class="tabs" aria-label="리포트 탭">
+      <label class="tab-lbl" for="t-overview">오늘 브리핑</label>
+      <label class="tab-lbl" for="t-macro">지표·연준</label>
+      <label class="tab-lbl" for="t-tesla">테슬라</label>
+      <label class="tab-lbl" for="t-apple">애플</label>
+      <label class="tab-lbl" for="t-samsung">삼성전자</label>
+      <label class="tab-lbl" for="t-diff">변화 분석</label>
+      <label class="tab-lbl" for="t-calendar">경제 일정</label>
+      <label class="tab-lbl" for="t-archive">보고서 목록</label>
+    </nav>
+
+    <main class="panes">
+      <section class="pane" id="p-overview">
+        <div class="panel">
+          <div class="panel-title">핵심 3줄 요약</div>
+          <ul class="clean-list"><li>간밤 뉴욕증시는 美 쿠바 공습과 S.6088(수출통제 현대화법) 자동 발효 부담에도 낙폭을 크게 줄이며 약보합 마감했습니다(S&amp;P500 -0.16%, 나스닥 -0.38%, 다우 -0.11%). 필라델피아 반도체(SOX)는 +0.84% 반등했고, WTI 유가는 $80.16(-0.95%)으로 전쟁 충격 없이 안정됐습니다.</li><li>어제 코스피는 개인 -2.2조원 투매에 5,139.09(-2.05%)로 밀렸지만, KRX 코스피200 야간선물은 787.25(+1.10%)로 장중 고가 마감했습니다. 다만 오늘은 약 620개 종목의 배당락일(이론 하락폭 45~60pt, 대부분 삼성전자)이 적용됩니다.</li><li>종목별로는 TSLA가 장중 $379.78까지 눌린 뒤 $385.83(-1.95%)으로 1차 방어선을 지켰고, AAPL은 $343.76(-0.55%)으로 견조했습니다. 이번 주 핵심 일정은 내일(12/30) 국내 폐장, 12/31 04:00 KST 12월 FOMC 의사록과 BIS 중국 공장 허가 만료입니다.</li></ul>
+        </div>
+        <div class="ind-grid">
+        <div class="ind">
+          <div class="ind-top">
+            <span class="ind-name">S&amp;P 500</span>
+            <span class="ind-mkt">US</span>
+          </div>
+          <div class="ind-val">7,418.97</div>
+          <div class="ind-chg dn">-0.16% <span class="prev">(전일 7,430.93)</span></div>
+          <div class="ind-note">12/28 공식 마감 · 낙폭 축소</div>
+        </div>
+        
+        <div class="ind">
+          <div class="ind-top">
+            <span class="ind-name">나스닥 종합</span>
+            <span class="ind-mkt">US</span>
+          </div>
+          <div class="ind-val">25,090.63</div>
+          <div class="ind-chg dn">-0.38% <span class="prev">(전일 25,187.15)</span></div>
+          <div class="ind-note">장초반 -1%대→-0.38% 만회</div>
+        </div>
+        
+        <div class="ind">
+          <div class="ind-top">
+            <span class="ind-name">다우 존스</span>
+            <span class="ind-mkt">US</span>
+          </div>
+          <div class="ind-val">50,481.92</div>
+          <div class="ind-chg dn">-0.11% <span class="prev">(전일 50,539.15)</span></div>
+          <div class="ind-note">12/24 대비 강보합 수준 방어</div>
+        </div>
+        
+        <div class="ind">
+          <div class="ind-top">
+            <span class="ind-name">필라델피아 반도체</span>
+            <span class="ind-mkt">US</span>
+          </div>
+          <div class="ind-val">9,825.07</div>
+          <div class="ind-chg up">+0.84% <span class="prev">(전일 9,743.25)</span></div>
+          <div class="ind-note">AVGO +1.4%·INTC +2.4%·NVDA 보합</div>
+        </div>
+        
+        <div class="ind">
+          <div class="ind-top">
+            <span class="ind-name">VIX 공포지수</span>
+            <span class="ind-mkt">US</span>
+          </div>
+          <div class="ind-val">15.43</div>
+          <div class="ind-chg up">+4.12% <span class="prev">(전일 14.82)</span></div>
+          <div class="ind-note">장중 17대→15.43 진정</div>
+        </div>
+        
+        <div class="ind">
+          <div class="ind-top">
+            <span class="ind-name">미국채 10년물</span>
+            <span class="ind-mkt">US</span>
+          </div>
+          <div class="ind-val">5.04%</div>
+          <div class="ind-chg up">+0.16% <span class="prev">(전일 5.03%)</span></div>
+          <div class="ind-note">고금리 5%대 상단 유지</div>
+        </div>
+        
+        <div class="ind">
+          <div class="ind-top">
+            <span class="ind-name">달러 인덱스(DXY)</span>
+            <span class="ind-mkt">FX</span>
+          </div>
+          <div class="ind-val">106.41</div>
+          <div class="ind-chg up">+0.33% <span class="prev">(전일 106.06)</span></div>
+          <div class="ind-note">지정학 경계 속 소폭 강세</div>
+        </div>
+        
+        <div class="ind">
+          <div class="ind-top">
+            <span class="ind-name">WTI 유가</span>
+            <span class="ind-mkt">CMDT</span>
+          </div>
+          <div class="ind-val">$80.16</div>
+          <div class="ind-chg dn">-0.95% <span class="prev">(전일 $80.93)</span></div>
+          <div class="ind-note">쿠바·호르무즈 우려에도 안정</div>
+        </div>
+        
+        <div class="ind">
+          <div class="ind-top">
+            <span class="ind-name">국제 금</span>
+            <span class="ind-mkt">CMDT</span>
+          </div>
+          <div class="ind-val">$3,605.90</div>
+          <div class="ind-chg dn">-1.12% <span class="prev">(전일 $3,646.70)</span></div>
+          <div class="ind-note">안전자산 쏠림 제한적</div>
+        </div>
+        
+        <div class="ind">
+          <div class="ind-top">
+            <span class="ind-name">코스피(12/28)</span>
+            <span class="ind-mkt">KR</span>
+          </div>
+          <div class="ind-val">5,139.09</div>
+          <div class="ind-chg dn">-2.05% <span class="prev">(전일 5,246.43)</span></div>
+          <div class="ind-note">개인 -2.2조 / 외인+3,483억·기관+1.94조</div>
+        </div>
+        
+        <div class="ind">
+          <div class="ind-top">
+            <span class="ind-name">코스닥(12/28)</span>
+            <span class="ind-mkt">KR</span>
+          </div>
+          <div class="ind-val">737.70</div>
+          <div class="ind-chg up">+0.06% <span class="prev">(전일 737.23)</span></div>
+          <div class="ind-note">바이오·로봇·보안 강세 방어</div>
+        </div>
+        
+        <div class="ind">
+          <div class="ind-top">
+            <span class="ind-name">코스피200 야간선물</span>
+            <span class="ind-mkt">KR</span>
+          </div>
+          <div class="ind-val">787.25</div>
+          <div class="ind-chg up">+1.10% <span class="prev">(전일 778.70)</span></div>
+          <div class="ind-note">06:00 고가 마감 · 저가 769.25 V자 반등</div>
+        </div>
+        
+        <div class="ind">
+          <div class="ind-top">
+            <span class="ind-name">원/달러 환율</span>
+            <span class="ind-mkt">FX</span>
+          </div>
+          <div class="ind-val">1,338.2원</div>
+          <div class="ind-chg up">+0.18% <span class="prev">(전일 1,335.8원)</span></div>
+          <div class="ind-note">주간 마감 1,335.8원 / 야간 1,338원대</div>
+        </div>
+        
+        <div class="ind">
+          <div class="ind-top">
+            <span class="ind-name">삼성전자(12/28)</span>
+            <span class="ind-mkt">KR</span>
+          </div>
+          <div class="ind-val">178,700원</div>
+          <div class="ind-chg dn">-2.72% <span class="prev">(전일 183,700원)</span></div>
+          <div class="ind-note">오늘(12/29) 결산 배당락일</div>
+        </div>
+        
+        <div class="ind">
+          <div class="ind-top">
+            <span class="ind-name">SK하이닉스(12/28)</span>
+            <span class="ind-mkt">KR</span>
+          </div>
+          <div class="ind-val">1,134,000원</div>
+          <div class="ind-chg dn">-3.74% <span class="prev">(전일 1,178,000원)</span></div>
+          <div class="ind-note">ADR $121.48(-2.37%)</div>
+        </div>
+        </div>
+        <div class="panel-title" style="margin:6px 2px 8px;">주요 이슈 (누르면 요약 펼침)</div>
+        <div class="stack">
+    <details class="card-detail">
+      <summary>
+        <div class="sum-top"><span class="tag">KR</span><span class="tag imp-hi">높음</span><span class="meta">국민일보 · 이데일리 · 2026-12-29 06:30 KST</span></div>
+        <div class="sum-title">오늘 국내 배당락일…코스피 이론 하락폭 45~60pt, 삼성전자 비중 91%</div>
+        <div class="sum-desc">약 620개 상장사가 오늘(12/29) 배당락을 맞습니다. 대신증권은 이론 하락폭을 60pt(1.15%), 한국투자증권은 45pt로 추산했습니다.</div>
+        <div class="sum-hint">눌러서 전체 요약 펼치기 ▾</div>
+      </summary>
+      <div class="detail-body">
+        <div class="sub-box"><strong>핵심 포인트</strong><ul><li>삼성전자 예상 결산배당 주당 6,220~6,270원(코스피 배당락 하락분의 대부분 차지).</li><li>이론적 가격 조정이라 기업가치 훼손은 없으나 연초 금융투자 매물(1.9~2.2조) 출회 여부 점검.</li><li>대신증권은 코스피 5,050~5,138선 분할 매수, 1/8 삼성전자 4Q 실적(영업이익 120.5조원 이상) 분수령 제시.</li></ul></div>
+        <div class="article-text"><p>12월 말이 결산배당 기준일인 상장사의 올해 배당락일은 12월 29일입니다. 배당 권리를 확보하려면 어제(28일)까지 매수했어야 하며, 오늘부터 매수하는 투자자는 연말 배당 권리가 없어 주가가 이론적으로 배당금만큼 낮게 출발합니다.</p><p>대신증권은 코스피 이론 배당락 폭을 약 60포인트(삼성전자 기여 52포인트), 한국투자증권은 약 45포인트로 추산했습니다. 다만 연초까지 금융투자 등 배당 차익거래 자금의 매도 가능성과 외국인 수급 방향이 단기 변동성을 좌우할 전망입니다.</p></div>
+        <div class="takeaway"><strong>체크포인트</strong> 시초가 하락률만 보고 놀라기보다 배당락 조정분(약 0.9~1.15%)을 뺀 실질 강도와 외인·기관 수급을 분리해 확인하세요.</div>
+        <a class="ext-btn" href="https://www.kmib.co.kr/article/20261228501983" target="_blank" rel="noopener noreferrer">원문 기사 열기 ↗</a>
+      </div>
+    </details>
+    
+    <details class="card-detail">
+      <summary>
+        <div class="sum-top"><span class="tag">US</span><span class="tag imp-hi">높음</span><span class="meta">파이낸셜뉴스 · The Company Chronicle · 2026-12-29 06:23 KST</span></div>
+        <div class="sum-title">뉴욕증시, 쿠바 공습·S.6088 악재에도 선방…필라델피아 반도체(SOX) +0.84% 반등</div>
+        <div class="sum-desc">성탄 연휴 뒤 개장한 뉴욕증시는 장 초반 나스닥 -1%대 약세를 딛고 약보합 마감했습니다. 유가·금도 큰 충격 없이 안정됐습니다.</div>
+        <div class="sum-hint">눌러서 전체 요약 펼치기 ▾</div>
+      </summary>
+      <div class="detail-body">
+        <div class="sub-box"><strong>핵심 포인트</strong><ul><li>S&amp;P500 7,418.97(-0.16%), 나스닥 25,090.63(-0.38%), 다우 50,481.92(-0.11%).</li><li>SOX 9,825.07(+0.84%): 인텔 +2.41%, 브로드컴 +1.44%, AMD +0.63%, 엔비디아 $141.85(+0.01%).</li><li>메모리·한국 연계는 약세: 마이크론 -1.81%($746.26), SK하이닉스 ADR -2.37%($121.48).</li></ul></div>
+        <div class="article-text"><p>크리스마스 연휴를 마치고 3일 만에 열린 뉴욕증시(28일 현지시간)는 미국의 쿠바 군사시설 공습과 트럼프 대통령의 대중 반도체 수출통제법(S.6088) 자동 발효 허용 발언이라는 이중 악재를 맞았으나 낙폭은 제한적이었습니다.</p><p>장중 1% 이상 밀렸던 나스닥은 -0.38%로 마감했고, VIX도 프리마켓 17대에서 15.43(+4.12%)으로 진정됐습니다. WTI 유가는 $80.16(-0.95%), 미국채 10년물은 5.04%로 전쟁 충격이 거의 나타나지 않았습니다.</p></div>
+        <div class="takeaway"><strong>체크포인트</strong> 비메모리·AI 대표주는 버텼지만 메모리(MU·SK하이닉스 ADR)는 여전히 S.6088·중국 공장 허가 만료 부담을 반영 중입니다.</div>
+        <a class="ext-btn" href="https://en.fnnews.com/news/202612290620419176" target="_blank" rel="noopener noreferrer">원문 기사 열기 ↗</a>
+      </div>
+    </details>
+    
+    <details class="card-detail">
+      <summary>
+        <div class="sum-top"><span class="tag">KR</span><span class="tag imp-hi">높음</span><span class="meta">매일경제 · 비즈니스코리아 · 2026-12-28 17:53 KST</span></div>
+        <div class="sum-title">어제 코스피 5,139.09(-2.05%) 마감…개인 2.2조 투매, 코스피200 야간선물은 +1.10% 반등</div>
+        <div class="sum-desc">대주주 양도세 최종 매도일과 수출통제 우려가 겹치며 개인이 2.2조원을 던졌습니다. 야간선물은 저가 769.25에서 787.25로 고가 마감했습니다.</div>
+        <div class="sum-hint">눌러서 전체 요약 펼치기 ▾</div>
+      </summary>
+      <div class="detail-body">
+        <div class="sub-box"><strong>핵심 포인트</strong><ul><li>코스피 5,139.09(-2.05%): 개인 -2.2조원 vs 기관 +1.7~1.94조원·외국인 +3,483~5,693억원.</li><li>코스닥 737.70(+0.06%): 안랩 +14.53%, 로보티즈 +7.91%, 셀트리온 +4.72%, 삼바 +2.66% 선방.</li><li>오늘 06:00 마감 KRX 코스피200 야간선물 787.25(+1.10%, +8.55pt, 거래량 15,387계약).</li></ul></div>
+        <div class="article-text"><p>28일 코스피는 반도체 대형주(삼성전자 -2.72%, SK하이닉스 -3.74%)와 자동차(현대차 -4.75%) 급락으로 5,200선을 내줬습니다. 외국인과 기관은 반도체 투톱을 저가 매수하며 지수를 방어했으나 개인의 연말 대규모 매도세를 막지 못했습니다.</p><p>반면 오늘 새벽 6시 마감한 코스피200 야간선물은 장중 769.25까지 눌렸다가 V자 반등해 장중 고가인 787.25(+1.10%)로 마감하며, 배당락 이전 실질 저가 매수 심리 유입 가능성을 시사했습니다.</p></div>
+        <div class="takeaway"><strong>체크포인트</strong> 양도세 매도 압력이 끝난 오늘부터는 배당락을 소화한 뒤 바이오·로봇·반도체 간 순환매 흐름을 지켜볼 시점입니다.</div>
+        <a class="ext-btn" href="https://www.mk.co.kr/news/stock/12244208" target="_blank" rel="noopener noreferrer">원문 기사 열기 ↗</a>
+      </div>
+    </details>
+    
+    <details class="card-detail">
+      <summary>
+        <div class="sum-top"><span class="tag">GLOBAL</span><span class="tag imp-hi">높음</span><span class="meta">한국일보 · 아주경제 · 2026-12-28 17:15 KST</span></div>
+        <div class="sum-title">트럼프, S.6088 서명 거부하되 거부권 불행사…&#x27;삼전·하닉 독일까 약일까&#x27;</div>
+        <div class="sum-desc">첨단 AI 반도체 대중 수출 18개월 금지 및 MATCH Act가 자동 발효 수순입니다. HBM 수요 제약 우려와 CXMT 추격 지연 기대가 교차합니다.</div>
+        <div class="sum-hint">눌러서 전체 요약 펼치기 ▾</div>
+      </summary>
+      <div class="detail-body">
+        <div class="sub-box"><strong>핵심 포인트</strong><ul><li>HBM 세계 매출 79%를 차지한 삼전·하닉: 엔비디아 대중 수출 막힘에 단기 수요 우려.</li><li>삼성전자 낸드 30~35%, SK하이닉스 D램 30~35%·낸드 40~45% 중국 생산(12/31 BIS 허가 만료).</li><li>반면 중국 CXMT의 장비 조달 지연으로 1~2년 기술 격차 유지 반사이익 시각도 병존.</li></ul></div>
+        <div class="article-text"><p>트럼프 대통령은 27일 트루스소셜을 통해 수출통제 현대화법(S.6088)에 직접 서명하지 않지만 거부권도 행사하지 않아 법률로 자동 성립되도록 두겠다고 밝혔습니다. 송부일 기준 처리 시한은 내년 1월 1일입니다.</p><p>기존 중국 공장은 예외가 인정될 가능성이 거론되지만, 신규 증설·공정 전환 및 중국 상무부의 희토류 보복 우려는 여전합니다. 반면 CXMT 등 중국 메모리 업체의 추격을 늦추는 기회가 될 수 있다는 증권가 분석도 나왔습니다.</p></div>
+        <div class="takeaway"><strong>체크포인트</strong> 12/31 BIS 연간 장비 허가 갱신 결과와 내년 1/4 첫 거래일 반도체 수급 반응이 단기 핵심 분수령입니다.</div>
+        <a class="ext-btn" href="https://www.hankookilbo.com/news/article/A2026122815040005911" target="_blank" rel="noopener noreferrer">원문 기사 열기 ↗</a>
+      </div>
+    </details>
+    </div>
+        <div class="panel">
+          <div class="panel-title">시장 전망</div>
+          <p class="lead" style="margin-bottom:10px;">오늘은 국내 배당락일(-45~60pt 기계적 조정)을 소화하면서 야간선물 강세(+1.10%)가 얼마나 상쇄해 주는지 확인하는 날입니다. 지정학·수출통제 악재는 뉴욕증시에서 상당 부분 진정됐으나, 12/31 FOMC 의사록과 BIS 중국 공장 허가 만료를 앞둔 경계감은 이어집니다.</p>
+          <div class="two-col">
+            <div class="sub-box"><strong>우호 요인</strong><ul><li>SOX +0.84% 반등 및 쿠바·호르무즈 발 유가/금 안전자산 쏠림 부재</li><li>코스피200 야간선물 787.25(+1.10%) V자 고가 마감 · 어제 양도세 회피 매물 일단락</li><li>TSLA 1차 방어선($379~383) 수성 및 AAPL iPhone Duo 공급 정상화</li></ul></div>
+            <div class="sub-box"><strong>리스크 요인</strong><ul><li>오늘 배당락일 이후 금융투자 등 연초 배당 차익거래 매물 출회 가능성</li><li>12/31 삼성전자·SK하이닉스 중국 공장 BIS 장비 반입 허가 만료 및 S.6088(1/1 시한)</li><li>내일 모레(12/31 04:00 KST) 12월 FOMC 의사록의 매파적 톤 확인 여부</li></ul></div>
+          </div>
+          <div class="stack" style="margin-bottom:0;">
+        <div class="row-card">
+          <div class="row-top"><strong>반도체·HBM</strong><span class="tag">중립~관망</span></div>
+          <div class="row-note">SOX 반등 vs 메모리(MU·하닉 ADR) 약세·12/31 허가 만료</div>
+        </div>
+        
+        <div class="row-card">
+          <div class="row-top"><strong>바이오·로봇·보안</strong><span class="tag">우호적</span></div>
+          <div class="row-note">어제 코스닥 강세 방어 주도, 배당락 구간 순환매 대안</div>
+        </div>
+        
+        <div class="row-card">
+          <div class="row-top"><strong>자동차·배당주</strong><span class="tag">주의</span></div>
+          <div class="row-note">오늘 배당락 조정 및 CES 2027 전후 단기 차익실현 경계</div>
+        </div>
+        </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">참고 출처</div>
+          <div class="src-wrap"><a class="src-link" href="https://en.fnnews.com/news/202612290620419176" target="_blank" rel="noopener noreferrer">Financial News (US Close) ↗</a><a class="src-link" href="https://metacap.si/markets/" target="_blank" rel="noopener noreferrer">MetaCap / AnalystBro (US Markets) ↗</a><a class="src-link" href="https://www.mk.co.kr/news/stock/12244208" target="_blank" rel="noopener noreferrer">매일경제 (KR Close) ↗</a><a class="src-link" href="https://www.kmib.co.kr/article/20261228501983" target="_blank" rel="noopener noreferrer">국민일보 (배당락·쿠바 공습) ↗</a><a class="src-link" href="https://www.hankookilbo.com/news/article/A2026122815040005911" target="_blank" rel="noopener noreferrer">한국일보 (수출통제 S.6088) ↗</a><a class="src-link" href="https://live.tradingforaliving.co.kr/night-futures" target="_blank" rel="noopener noreferrer">야선레이더 / KRX 야간선물 ↗</a><a class="src-link" href="https://www.ibtimes.com.au/tesla-shares-fall-deliveries-robotaxi-setback-1882131" target="_blank" rel="noopener noreferrer">IBTimes AU / Barchart (TSLA) ↗</a><a class="src-link" href="https://en.etnews.com/20261228200006" target="_blank" rel="noopener noreferrer">Benzinga / ETNews (AAPL) ↗</a></div>
+        </div>
+      </section>
+
+      <section class="pane" id="p-macro">
+        
+        <div class="panel">
+          <div class="panel-title">연준(Fed) 동향 · 2026-12-24 06:50 KST</div>
+          <div class="sum-title" style="margin-bottom:6px;">근원 PCE 3.4% 확인…1월 +25bp 인상 확률 85.0% · 3월 연속 인상 62.5%</div>
+          <p class="lead" style="margin-bottom:10px;">12월 9일 만장일치 인상(4.00~4.25%) 이후 마지막 PCE 지표인 11월 근원 PCE가 3.4%(3년 최고)로 나왔습니다. CME FedWatch 기준 1월 27일 +25bp 인상 확률은 85.0%(전일 82.7%), 3월까지 2회 인상 확률은 62.5%로 반영됐으며, 다음 관건은 12월 30일 공개될 FOMC 의사록입니다.</p>
+          <div class="kv-grid">
+            <div class="kv">
+              <span>연준 기준금리</span>
+              <strong>4.00~4.25%</strong>
+              <span style="margin-top:2px;">12/9 +25bp 인상</span>
+            </div>
+            
+            <div class="kv">
+              <span>1월 FOMC 인상 확률</span>
+              <strong>85.0%</strong>
+              <span style="margin-top:2px;">2027-01-27 회의</span>
+            </div>
+            
+            <div class="kv">
+              <span>3월 누적 2회 인상</span>
+              <strong>62.5%</strong>
+              <span style="margin-top:2px;">2027-03-17 회의</span>
+            </div>
+            
+            <div class="kv">
+              <span>2027말 점도표 중간값</span>
+              <strong>4.6%</strong>
+              <span style="margin-top:2px;">추가 약 +50bp</span>
+            </div>
+            </div>
+          <div class="sub-box"><strong>점도표 경로</strong><ul><li>연준 점도표 중간값: 2026말 4.1% → 2027말 4.6% → 2028말 4.1% → 2029말 3.6% → 장기 중립 3.4%</li><li>다음 PCE(12월분)는 2027년 1월 28일(FOMC 결정 다음 날) 발표 → 11월 PCE가 1월 회의의 최신 물가 지표</li></ul></div>
+          <ul class="clean-list"><li><strong>크리스 로 (FHN파이낸셜)</strong> (12/23): 기업들이 에너지 비용 절감분을 가격에 바로 반영하지 않으면서 근원 물가의 끈질김이 이어지고 있다.</li><li><strong>케빈 워시 의장</strong> (12/9): 근원 물가가 2% 목표로 명확하고 충분한 속도로 내려가는지 확인해야 하며, 다음 회의 방향은 열어 둔다.</li></ul>
+        </div>
+        
+        <div class="panel-title" style="margin:6px 2px 8px;">주요 거시지표</div>
+        <div class="stack">
+            <div class="row-card">
+              <div class="row-top">
+                <strong>미국 CPI (전년비)</strong>
+                <span class="num-bold">3.7%</span>
+              </div>
+              <div class="row-note">물가 · US · 기준 2026년 11월 · 직전 3.7%(9월)</div>
+              <div class="row-note">전월비 -0.1% · 12월 CPI 2027-01-13 발표</div>
+            </div>
+            
+            <div class="row-card">
+              <div class="row-top">
+                <strong>미국 근원 CPI (전년비)</strong>
+                <span class="num-bold">2.9%</span>
+              </div>
+              <div class="row-note">물가 · US · 기준 2026년 11월 · 직전 2.6%(9월)</div>
+              <div class="row-note">전월비 +0.2% · 3개월 연율 +3.6%</div>
+            </div>
+            
+            <div class="row-card">
+              <div class="row-top">
+                <strong>미국 PCE (전년비)</strong>
+                <span class="num-bold">3.8%</span>
+              </div>
+              <div class="row-note">물가 · US · 기준 2026년 11월 · 직전 3.8%~3.9%(10월)</div>
+              <div class="row-note">예상 3.7% 상회 · 전월비 +0.1% · 다음 발표 2027-01-28</div>
+            </div>
+            
+            <div class="row-card">
+              <div class="row-top">
+                <strong>미국 근원 PCE (전년비)</strong>
+                <span class="num-bold">3.4%</span>
+              </div>
+              <div class="row-note">물가 · US · 기준 2026년 11월 · 직전 3.3%(10월)</div>
+              <div class="row-note">3년 만에 최고 · 전월비 +0.2%(예상 부합)</div>
+            </div>
+            
+            <div class="row-card">
+              <div class="row-top">
+                <strong>한국 소비자물가 CPI</strong>
+                <span class="num-bold">2.7%</span>
+              </div>
+              <div class="row-note">물가 · KR · 기준 2026년 11월 · 직전 2.8%</div>
+              <div class="row-note">근원물가 2.9%로 헤드라인 역전</div>
+            </div>
+            
+            <div class="row-card">
+              <div class="row-top">
+                <strong>한국 생산자물가 PPI</strong>
+                <span class="num-bold">129.27</span>
+              </div>
+              <div class="row-note">물가 · KR · 기준 2026년 11월 잠정 · 직전 129.79</div>
+              <div class="row-note">전월비 -0.4% · 전년비 +6.6%</div>
+            </div>
+            
+            <div class="row-card">
+              <div class="row-top">
+                <strong>미국 기준금리 (FF)</strong>
+                <span class="num-bold">4.00~4.25%</span>
+              </div>
+              <div class="row-note">금리·채권 · US · 기준 2026-12-09 · 직전 3.75~4.00%</div>
+              <div class="row-note">다음 회의 2027-01-27 (+25bp 확률 85.0%)</div>
+            </div>
+            
+            <div class="row-card">
+              <div class="row-top">
+                <strong>한국 기준금리 (한은)</strong>
+                <span class="num-bold">3.25%</span>
+              </div>
+              <div class="row-note">금리·채권 · KR · 기준 2026-11-26 · 직전 3.00%</div>
+              <div class="row-note">하반기 3회 인상 · 한미 금리차 0.75%p</div>
+            </div>
+            
+            <div class="row-card">
+              <div class="row-top">
+                <strong>미국채 10년물 수익률</strong>
+                <span class="num-bold">5.03%</span>
+              </div>
+              <div class="row-note">금리·채권 · US · 기준 2026-12-23 마감 · 직전 5.010%</div>
+              <div class="row-note">12/24 조기 마감 · 장중 5.02~5.04%</div>
+            </div>
+            
+            <div class="row-card">
+              <div class="row-top">
+                <strong>미국채 2년물 수익률</strong>
+                <span class="num-bold">4.85%</span>
+              </div>
+              <div class="row-note">금리·채권 · US · 기준 2026-12-23 마감 · 직전 4.841%</div>
+              <div class="row-note">12/24 조기 마감 (2s10s +17~19bp)</div>
+            </div>
+            
+            <div class="row-card">
+              <div class="row-top">
+                <strong>국고채 3년 / 10년물</strong>
+                <span class="num-bold">3.528% / 3.671%</span>
+              </div>
+              <div class="row-note">금리·채권 · KR · 기준 2026-12-21 · 직전 3.543% / 3.677%</div>
+              <div class="row-note">국내 금리는 상대 안정</div>
+            </div>
+            
+            <div class="row-card">
+              <div class="row-top">
+                <strong>미국 실업률</strong>
+                <span class="num-bold">4.0%</span>
+              </div>
+              <div class="row-note">고용·경기 · US · 기준 2026년 11월 · 직전 4.1%</div>
+              <div class="row-note">경제활동참가율 61.8%</div>
+            </div>
+            
+            <div class="row-card">
+              <div class="row-top">
+                <strong>미국 비농업 고용(NFP)</strong>
+                <span class="num-bold">-6,000명</span>
+              </div>
+              <div class="row-note">고용·경기 · US · 기준 2026년 11월 · 직전 예상 +82,000</div>
+              <div class="row-note">12월 고용보고서 2027-01-08 발표</div>
+            </div>
+            
+            <div class="row-card">
+              <div class="row-top">
+                <strong>한국 실업률</strong>
+                <span class="num-bold">2.0%</span>
+              </div>
+              <div class="row-note">고용·경기 · KR · 기준 2026년 11월 · 직전 2.0%</div>
+              <div class="row-note">통계청·ECOS 발표 기준</div>
+            </div>
+            
+            <div class="row-card">
+              <div class="row-top">
+                <strong>미국 3분기 GDP (연율)</strong>
+                <span class="num-bold">4.3% (확정)</span>
+              </div>
+              <div class="row-note">고용·경기 · US · 기준 2026년 3분기 · 직전 2.2% (2분기)</div>
+              <div class="row-note">잠정치 동일 · 실질 개인소비 +0.3%(11월)</div>
+            </div>
+            
+            <div class="row-card">
+              <div class="row-top">
+                <strong>미국 CB 소비자신뢰지수</strong>
+                <span class="num-bold">92.2</span>
+              </div>
+              <div class="row-note">고용·경기 · US · 기준 2026년 12월 · 직전 102.4(수정)</div>
+              <div class="row-note">예상 101.5 크게 하회 (-10.2pt)</div>
+            </div>
+            </div>
+      </section>
+
+      <section class="pane" id="p-tesla">
+        
+    <div class="sec-head">
+      <div class="sec-eyebrow">TSLA · 테슬라 · 2026-12-29 06:50 KST</div>
+      <h2>장중 $379.78 테스트 후 $385.83 방어 · 1월 초 4Q 인도량과 사이버캡 재개 시점 대기</h2>
+      <p class="lead">테슬라는 12월 28일 정규장에서 $385.83(-1.95%)에 마감했습니다. 장중 저가 $379.78로 1차 방어선($379~383) 하단을 찍었으나 마감 전 회복했습니다. 스페이스X 합병 결렬 이후 $400 아래에 갇힌 가운데 오스틴 외곽 사이버캡 일시 중단과 1월 초 4Q 인도량 발표가 핵심 변수입니다.</p>
+    </div>
+    <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">12/28 공식 마감</div>
+          <div class="kpi-val">$385.83 (-1.95%)</div>
+          <div class="kpi-note">저가 $379.78 → 방어 성공</div>
+        </div>
+        
+        <div class="kpi">
+          <div class="kpi-label">시간외 거래</div>
+          <div class="kpi-val">$385.00 (-0.21%)</div>
+          <div class="kpi-note">16:46 ET 기준</div>
+        </div>
+        
+        <div class="kpi">
+          <div class="kpi-label">4Q 인도량 예상</div>
+          <div class="kpi-val">479,600~510,000대</div>
+          <div class="kpi-note">VA 47.96만 · JPM 49.6만 · GS 51만</div>
+        </div>
+        
+        <div class="kpi">
+          <div class="kpi-label">주요 IB 목표가</div>
+          <div class="kpi-val">$375~$426</div>
+          <div class="kpi-note">Baird $375 · JPM $385 · Stifel $426</div>
+        </div>
+        </div>
+    <div class="stack">
+    <details class="card-detail">
+      <summary>
+        <div class="sum-top"><span class="tag">주가·밸류에이션</span><span class="tag imp-hi">높음</span><span class="meta">IBTimes AU · 2026-12-29 03:25 AEDT</span></div>
+        <div class="sum-title">[한글 요약] 테슬라 장중 3% 하락 후 낙폭 축소…인도량·사이버캡 중단·합병 결렬 부담</div>
+        <div class="sum-desc">12/7 스페이스X 합병 결렬 이후 $400 돌파에 실패 중이며, 1월 초 4분기 인도량이 2027년 첫 시험대입니다.</div>
+        <div class="sum-hint">눌러서 전체 요약 펼치기 ▾</div>
+      </summary>
+      <div class="detail-body">
+        <div class="sub-box"><strong>핵심 포인트</strong><ul><li>연간 기록(2023년 수준) 달성에 4분기 약 483,900대 필요(VA 479,600대, JPM 496,000대, GS 510,000대).</li><li>오스틴 외곽 라운드록·플루거빌에서 12/15 가드레일 충돌 뒤 사이버캡 운행 일시 중단 지속.</li><li>올해 설비투자(CapEx) 250억 달러 이상 계획 · 높은 밸류에이션 부담.</li></ul></div>
+        <div class="article-text"><p>테슬라 주가는 28일 장중 3% 가까이 밀려 $379.78까지 내려갔다가 $385.83(-1.95%)으로 마감했습니다. 12월 7일 스페이스X 합병 논의가 결렬된 이후 인수 프리미엄이 빠지며 $400 아래에서 등락하고 있습니다.</p><p>투자자들의 시선은 1월 초 발표될 4분기 인도량과 오스틴 외곽 사이버캡 운행 재개 시점으로 쏠려 있습니다. 2026년 연간 인도량은 2년 만의 증가 전환이 유력하지만, 높은 PER을 정당화하려면 자율주행 실행력이 뒷받침돼야 합니다.</p></div>
+        <div class="takeaway"><strong>체크포인트</strong> 1차 지지 구간($379~383)을 지켰습니다. 핵심 매수 검토 구간($355 이하)과는 아직 거리가 있습니다.</div>
+        <a class="ext-btn" href="https://www.ibtimes.com.au/tesla-shares-fall-deliveries-robotaxi-setback-1882131" target="_blank" rel="noopener noreferrer">원문 기사 열기 ↗</a>
+      </div>
+    </details>
+    
+    <details class="card-detail">
+      <summary>
+        <div class="sum-top"><span class="tag">사이버캡·로보택시</span><span class="tag imp-md">보통</span><span class="meta">Barchart · 2026-12-28 20:23 UTC</span></div>
+        <div class="sum-title">[한글 요약] 첫 개인 사이버캡($29,990) 인도…월 $299 구독·제한 구역은 한계</div>
+        <div class="sum-desc">핸들·페달 없는 첫 개인 인도(12/23)는 상징적 이정표지만 단기 매출 기여는 미미하다는 평가입니다.</div>
+        <div class="sum-hint">눌러서 전체 요약 펼치기 ▾</div>
+      </summary>
+      <div class="detail-body">
+        <div class="sub-box"><strong>핵심 포인트</strong><ul><li>차량가 $29,990 외 필수 자율주행 구독료 월 $299(머스크도 비싸다고 인정).</li><li>텍사스·플로리다 일부 서비스 구역 한정, 가정 충전·재판매·로보택시 수익화 불가.</li><li>연방 안전 당국의 무핸들·무페달 차량 인증 조사는 여전히 진행 중.</li></ul></div>
+        <div class="article-text"><p>테슬라는 12월 23일 오스틴의 팬클럽 운영자 매트 홈에게 핸들과 페달이 없는 첫 개인용 사이버캡을 인도했습니다. 다만 초청 고객 대상 판매이며 월 $299 구독료와 운행 구역 제약이 있어, 유튜버 MKBHD와의 내기 논쟁도 이어지고 있습니다.</p><p>Barchart는 단기 매출 영향은 거의 없지만, 일반 개인 손에 스티어링 휠 없는 차량을 인도했다는 상징성 자체는 크다고 평가했습니다.</p></div>
+        <div class="takeaway"><strong>체크포인트</strong> 사이버캡 첫 인도는 호재지만, 실제 상용화 확대 속도와 NHTSA 조사 결과를 함께 봐야 합니다.</div>
+        <a class="ext-btn" href="https://www.barchart.com/story/news/9457390/tesla-sold-its-first-cybercab-with-no-steering-wheel-for-29-990-and-youtuber-marques-brownlee-may-have-to-shave-his-head-what-it-means-for-tsla-stock" target="_blank" rel="noopener noreferrer">원문 기사 열기 ↗</a>
+      </div>
+    </details>
+    
+    <details class="card-detail">
+      <summary>
+        <div class="sum-top"><span class="tag">월가 시각·리포트</span><span class="tag imp-md">보통</span><span class="meta">Investing.com · 2026-12-28 10:07 ET</span></div>
+        <div class="sum-title">[한글 요약] 애널리스트 목표가 재조정: Stifel $426 · JPM $385 · Baird $375</div>
+        <div class="sum-desc">스페이스X 합병 결렬 이후 단독 기업 기준으로 테슬라 밸류에이션을 다시 산정하는 움직임이 이어집니다.</div>
+        <div class="sum-hint">눌러서 전체 요약 펼치기 ▾</div>
+      </summary>
+      <div class="detail-body">
+        <div class="sub-box"><strong>핵심 포인트</strong><ul><li>Baird는 중립 하향·목표가 $375, JPMorgan은 중립·$385로 하향.</li><li>Stifel은 매수 유지하되 목표가를 $491 → $426으로 조정.</li><li>3분기 이익 감소와 200억 달러 이상 설비투자가 단독 평가의 부담 요인.</li></ul></div>
+        <div class="article-text"><p>월가에서는 합병 프리미엄이 사라진 테슬라를 단독 사업 기준으로 다시 평가하며 목표가를 낮추는 흐름이 이어졌습니다. 당장은 4분기 인도량 컨센서스(일부 49.4만~49.5만 대) 돌파 여부가 주가 방향을 가를 전망입니다.</p></div>
+        <div class="takeaway"><strong>체크포인트</strong> 목표가 하단($375~385) 부근에서 지지력이 확인되는지 4Q 인도량 발표 전후까지 체크하세요.</div>
+        <a class="ext-btn" href="https://www.investing.com/news/stock-market-news/why-is-tesla-stock-sliding-today-93CH-5104790" target="_blank" rel="noopener noreferrer">원문 기사 열기 ↗</a>
+      </div>
+    </details>
+    
+    <details class="card-detail">
+      <summary>
+        <div class="sum-top"><span class="tag">일정·카탈리스트</span><span class="tag imp-md">보통</span><span class="meta">CoinGlass · 2026-12-28 16:46 ET</span></div>
+        <div class="sum-title">[한글 요약] 4Q 실적 발표일 1월 26일(장 마감 후) 예정 · EPS 예상 $0.47</div>
+        <div class="sum-desc">다음 실적 발표는 2027년 1월 26일 화요일 장 마감 후로 예상됩니다(매출 컨센서스 $29.42B).</div>
+        <div class="sum-hint">눌러서 전체 요약 펼치기 ▾</div>
+      </summary>
+      <div class="detail-body">
+        <div class="sub-box"><strong>핵심 포인트</strong><ul><li>12/28 거래량 1,822만 주로 30일 평균(3,216만 주)의 0.57배 수준(연말 한산).</li><li>EU TAD(주행보조) 최종 채택은 2027년 1월 말 예상.</li><li>실적 컨센서스: EPS $0.47, 매출 $29.42B.</li></ul></div>
+        <div class="article-text"><p>연말 거래량 위축 속에서도 테슬라는 $1.53T 시가총액을 유지 중입니다. 1월 초 4Q 인도량 → 1월 26일 4Q 실적 → 1월 말 EU TAD 최종 승인 순으로 1월 이벤트가 촘촘히 배치돼 있습니다.</p></div>
+        <div class="takeaway"><strong>체크포인트</strong> 1월 연쇄 이벤트가 변동성을 키울 수 있어 분할 접근 원칙을 유지하는 것이 유리합니다.</div>
+        <a class="ext-btn" href="https://www.coinglass.com/stocks/TSLA" target="_blank" rel="noopener noreferrer">원문 기사 열기 ↗</a>
+      </div>
+    </details>
+    </div>
+    
+      </section>
+
+      <section class="pane" id="p-apple">
+        
+    <div class="sec-head">
+      <div class="sec-eyebrow">AAPL · 애플 · 2026-12-29 06:50 KST</div>
+      <h2>$343.76(-0.55%) 견조한 방어 · iPhone Duo 공급 정상화·마이크론 $85억 계약</h2>
+      <p class="lead">애플은 28일 정규장에서 $343.76(-0.55%, 시간외 $343.89)으로 마감하며 기술주 중 가장 안정적인 흐름을 보였습니다. 올해 +27% 상승으로 M7 1위를 달리고 있으며, 국내 iPhone Duo 공급 정상화와 앱 50만 개 최적화, 미국산 메모리 $85억 계약이 주요 모멘텀입니다.</p>
+    </div>
+    <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">12/28 공식 마감</div>
+          <div class="kpi-val">$343.76 (-0.55%)</div>
+          <div class="kpi-note">장중 $342.70~$347.99</div>
+        </div>
+        
+        <div class="kpi">
+          <div class="kpi-label">시간외 거래</div>
+          <div class="kpi-val">$343.89 (+0.04%)</div>
+          <div class="kpi-note">16:31 ET 기준</div>
+        </div>
+        
+        <div class="kpi">
+          <div class="kpi-label">2026년 수익률</div>
+          <div class="kpi-val">약 +27%</div>
+          <div class="kpi-note">M7 중 1위 독주</div>
+        </div>
+        
+        <div class="kpi">
+          <div class="kpi-label">4Q 마진 가이던스</div>
+          <div class="kpi-val">45~46%</div>
+          <div class="kpi-note">전년 47.9% 대비 메모리 원가 부담</div>
+        </div>
+        </div>
+    <div class="stack">
+    <details class="card-detail">
+      <summary>
+        <div class="sum-top"><span class="tag">주가·프리미엄 점유율</span><span class="tag imp-hi">높음</span><span class="meta">Benzinga · 2026-12-28 11:27 ET</span></div>
+        <div class="sum-title">[한글 요약] 애플 10월 초고가 스마트폰($1,000+) 매출 82% 석권…잉여현금흐름 $136B</div>
+        <div class="sum-desc">판매량 -7%에도 ASP +30%로 매출이 +20% 늘며 강력한 가격 결정력을 입증했습니다.</div>
+        <div class="sum-hint">눌러서 전체 요약 펼치기 ▾</div>
+      </summary>
+      <div class="detail-body">
+        <div class="sub-box"><strong>핵심 포인트</strong><ul><li>FY26 잉여현금흐름(FCF) $136B(+38% YoY), 단 선행 PER 37배 밸류 부담.</li><li>10월 전 세계 스마트폰 매출의 55%, $1,000 이상 초고가 시장 매출의 82% 차지(Counterpoint).</li><li>기술적 지지선 $325.50 / 저항선 $354.50·52주 신고가 $360.83.</li></ul></div>
+        <div class="article-text"><p>쿠바 공습과 반도체 규제 우려 속에서도 애플은 28일 -0.55% 하락에 그쳤습니다. 카운터포인트 리서치에 따르면 10월 애플은 판매 대수가 7% 줄었지만 평균판매단가(ASP)가 30% 뛰며 매출을 20% 늘렸습니다.</p><p>다만 메모리 원가 상승과 Siri AI 투자 비용으로 12월 분기 매출총이익률 가이던스가 45~46%로 낮아졌고, 대중 무역전쟁 시 매출의 15%가 노출될 수 있다는 경고도 나왔습니다.</p></div>
+        <div class="takeaway"><strong>체크포인트</strong> 탄탄한 현금흐름이 하방을 받치지만, 메모리 원가 압박이 마진을 얼마나 누르는지가 1월 말 실적 핵심입니다.</div>
+        <a class="ext-btn" href="https://www.benzinga.com/markets/tech/26/12/64455573/whats-going-on-with-apple-stock-monday-3" target="_blank" rel="noopener noreferrer">원문 기사 열기 ↗</a>
+      </div>
+    </details>
+    
+    <details class="card-detail">
+      <summary>
+        <div class="sum-top"><span class="tag">iPhone Duo·폴더블</span><span class="tag imp-hi">높음</span><span class="meta">전자신문(ETNews) · 2026-12-28 01:29 UTC</span></div>
+        <div class="sum-title">[한글 요약] iPhone Duo 국내 공급 정상화…최적화 앱 50만 개 돌파</div>
+        <div class="sum-desc">출시 2개월 만에 전 애플스토어 8종 즉시 픽업 가능해졌고, 초기 3주차 판매는 갤럭시 Z 폴드8+울트라를 37% 웃돌았습니다.</div>
+        <div class="sum-hint">눌러서 전체 요약 펼치기 ▾</div>
+      </summary>
+      <div class="detail-body">
+        <div class="sub-box"><strong>핵심 포인트</strong><ul><li>카카오톡·네이버지도·카카오뱅크·배민·넷플릭스·유튜브 등 주요 앱 내부 화면 최적화 완료.</li><li>전 세계 최적화 앱 50만 개 돌파(한 달 만에 5배 증가), 내년 4월부터 전용 스크린샷 제출 의무화.</li><li>카운터포인트: 출시 3주차 단독 판매량이 갤럭시 Z 폴드8·울트라 합산 대비 +37%.</li></ul></div>
+        <div class="article-text"><p>국내 출시 2개월 만에 3개월에 달했던 iPhone Duo 대기 기간이 사라지고 전국 7개 애플스토어에서 전 색상·용량을 바로 수령할 수 있게 됐습니다. 쿠팡 등 일부 온라인몰에서는 할인 판매도 시작됐습니다.</p><p>초기 단점으로 꼽히던 앱 화면비 문제도 주요 생활·금융·OTT 앱에서 대부분 해결돼, 내년 글로벌 폴더블 시장에서 삼성전자와의 본격 경쟁이 예고됩니다.</p></div>
+        <div class="takeaway"><strong>체크포인트</strong> 공급 제약이 풀린 이후에도 대기 수요를 넘어 신규 교체 수요가 이어지는지 1분기 데이터가 중요합니다.</div>
+        <a class="ext-btn" href="https://en.etnews.com/20261228200006" target="_blank" rel="noopener noreferrer">원문 기사 열기 ↗</a>
+      </div>
+    </details>
+    
+    <details class="card-detail">
+      <summary>
+        <div class="sum-top"><span class="tag">공급망·메모리 계약</span><span class="tag imp-md">보통</span><span class="meta">TickerFury · TradingView · 2026-12-28 11:00 ET</span></div>
+        <div class="sum-title">[한글 요약] 애플·마이크론, 미국산 메모리 생산 $85억 직접 계약</div>
+        <div class="sum-desc">2028년부터 미국 마나사스 공장에서 생산한 LPDDR5X 메모리를 조달하는 대규모 계약입니다.</div>
+        <div class="sum-hint">눌러서 전체 요약 펼치기 ▾</div>
+      </summary>
+      <div class="detail-body">
+        <div class="sub-box"><strong>핵심 포인트</strong><ul><li>마이크론과 약 $85억 규모의 직접 금융·공급 약정 체결.</li><li>휴스턴 Mac mini 최종 조립 계획과 함께 미국 내 공급망 다변화·관세 리스크 대응.</li><li>다만 본격 공급은 2028년부터라 2027년 메모리 원가 압박 완화 효과는 제한적.</li></ul></div>
+        <div class="article-text"><p>애플은 마이크론과 미국 내 LPDDR5X 메모리 생산 및 조달을 위한 약 $85억 규모의 계약을 맺었습니다. 미·중 통상 갈등이 재점화되는 시점에 미국 내 생산 비중을 늘리는 행보로 해석됩니다.</p></div>
+        <div class="takeaway"><strong>체크포인트</strong> 중장기 공급망 리스크를 줄이는 포석이지만, 내년 단기 마진 방어는 제품 가격 전가력에 달려 있습니다.</div>
+        <a class="ext-btn" href="https://tickerfury.com/article/aapl-stock-summary-2026-12-28" target="_blank" rel="noopener noreferrer">원문 기사 열기 ↗</a>
+      </div>
+    </details>
+    
+    <details class="card-detail">
+      <summary>
+        <div class="sum-top"><span class="tag">보안·이슈</span><span class="tag imp-lo">낮음</span><span class="meta">Benzinga · 2026-12-28 11:27 ET</span></div>
+        <div class="sum-title">[한글 요약] 인도·카타르 사이버보안 당국, 애플 OS 취약점 긴급 업데이트 권고</div>
+        <div class="sum-desc">iOS 27.3 미만 버전을 겨냥한 정교한 공격 가능성이 제기돼 12/21 배포된 iOS 27.3.1 업데이트가 권고됐습니다.</div>
+        <div class="sum-hint">눌러서 전체 요약 펼치기 ▾</div>
+      </summary>
+      <div class="detail-body">
+        <div class="sub-box"><strong>핵심 포인트</strong><ul><li>특정 개인을 겨냥한 고도화된 취약점 악용 가능성 경고.</li><li>인도 CERT-In 및 카타르 국가사이버보안청이 긴급 패치 권고 발표.</li><li>이미 12/21 iOS 27.3.1로 패치 완료돼 주가 영향은 제한적.</li></ul></div>
+        <div class="article-text"><p>애플이 패치 배포(iOS 27.3.1)를 마친 뒤 인도·카타르 당국이 잇달아 사용자 업데이트를 촉구했습니다. 단기 노이즈 수준이나 보안 민감도가 높아진 점은 참고할 만합니다.</p></div>
+        <div class="takeaway"><strong>체크포인트</strong> 주가 펀더멘털 훼손 이슈는 아니며, 사용 중인 아이폰도 최신 버전(27.3.1 이상)인지 점검해 두시면 좋습니다.</div>
+        <a class="ext-btn" href="https://www.benzinga.com/markets/tech/26/12/64455573/whats-going-on-with-apple-stock-monday-3" target="_blank" rel="noopener noreferrer">원문 기사 열기 ↗</a>
+      </div>
+    </details>
+    </div>
+    
+      </section>
+
+      <section class="pane" id="p-samsung">
+        
+    <div class="sec-head">
+      <div class="sec-eyebrow">005930 · 삼성전자 · 2026-12-29 06:50 KST</div>
+      <h2>오늘(12/29) 결산 배당락일…코스피 배당락 하락분의 91% 차지, 12/31 BIS 허가 주목</h2>
+      <p class="lead">삼성전자는 28일 -2.72% 내린 178,700원에 마감하며 18만 원선을 내줬습니다. 오늘 배당락일(예상 주당 배당금 6,220~6,270원)이 적용되며, 단기적으로는 12/31 중국 시안 공장 BIS 장비 반입 허가 만료와 내년 1/8 4분기 잠정실적(영업이익 120.5조원 이상 관건)이 핵심 변수입니다.</p>
+    </div>
+    <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">12/28 공식 마감</div>
+          <div class="kpi-val">178,700원 (-2.72%)</div>
+          <div class="kpi-note">장중 저점 마감 · 18만 원 이탈</div>
+        </div>
+        
+        <div class="kpi">
+          <div class="kpi-label">12/28 외인 수급</div>
+          <div class="kpi-val">+1,374억원 순매수</div>
+          <div class="kpi-note">저가 매수 유입에도 지수 하방</div>
+        </div>
+        
+        <div class="kpi">
+          <div class="kpi-label">예상 결산배당</div>
+          <div class="kpi-val">6,220~6,270원/주</div>
+          <div class="kpi-note">오늘(12/29) 배당락 적용</div>
+        </div>
+        
+        <div class="kpi">
+          <div class="kpi-label">4Q 실적 분수령</div>
+          <div class="kpi-val">1/8 잠정실적 발표</div>
+          <div class="kpi-note">대신증권: 영업익 120.5조원 기준</div>
+        </div>
+        </div>
+    <div class="stack">
+    <details class="card-detail">
+      <summary>
+        <div class="sum-top"><span class="tag">배당락·수급</span><span class="tag imp-hi">높음</span><span class="meta">스트레이트뉴스 · 2026-12-28 09:54 KST</span></div>
+        <div class="sum-title">삼성전자, 배당락 전 마지막 매수날 ‘트럼프 입’ 복병…외국인 지분율·실적 주목</div>
+        <div class="sum-desc">오늘(12/29) 매수분부터 연말 배당 권리가 사라집니다. 배당 차익보다 외국인 수급과 내년 1/8 실적이 더 중요하다는 분석입니다.</div>
+        <div class="sum-hint">눌러서 전체 요약 펼치기 ▾</div>
+      </summary>
+      <div class="detail-body">
+        <div class="sub-box"><strong>핵심 포인트</strong><ul><li>12/16 저점 166,700원 → 12/24 183,800원(+10.3%) 반등 후 28일 178,700원(-2.72%).</li><li>대신증권: 29일 배당락은 가치 훼손 없는 가격 조정(코스피 52pt 기여).</li><li>내년 1/4 12월 수출·중국 허가 소식, 1/8 잠정실적·美 고용지표 분수령.</li></ul></div>
+        <div class="article-text"><p>삼성전자 연말 배당을 받으려는 마지막 매수일이었던 28일, 트럼프 대통령의 수출통제법 발효 허용 발언이 겹치며 주가가 178,700원까지 밀렸습니다. 외국인 지분율이 금융위기 이후 최저 수준까지 내려온 가운데 순매수 전환 여부가 관건입니다.</p><p>증권가는 배당락으로 낮아진 단기 가격 자체보다 1월 8일 공개될 4분기 실적이 메모리 가격 상승을 이익으로 얼마나 연결했는지에 주목하고 있습니다.</p></div>
+        <div class="takeaway"><strong>체크포인트</strong> 배당락 시초가 변동성에서 외국인이 매수로 받쳐 주는지 확인한 뒤 분할 접근 여부를 판단하는 것이 합리적입니다.</div>
+        <a class="ext-btn" href="https://www.straightnews.co.kr/news/articleView.html?idxno=318653" target="_blank" rel="noopener noreferrer">원문 기사 열기 ↗</a>
+      </div>
+    </details>
+    
+    <details class="card-detail">
+      <summary>
+        <div class="sum-top"><span class="tag">수출통제·반사이익</span><span class="tag imp-hi">높음</span><span class="meta">한국일보 · 2026-12-28 17:15 KST</span></div>
+        <div class="sum-title">美, 대중 반도체 수출통제 강화…삼전닉스엔 &#x27;독&#x27;일까 &#x27;약&#x27;일까</div>
+        <div class="sum-desc">HBM 매출 79% 점유 양사에 엔비디아 대중 제한은 부담이지만, 중국 CXMT 추격 지연은 중기 기회입니다.</div>
+        <div class="sum-hint">눌러서 전체 요약 펼치기 ▾</div>
+      </summary>
+      <div class="detail-body">
+        <div class="sub-box"><strong>핵심 포인트</strong><ul><li>삼성전자 낸드플래시 30~35%를 중국 시안 공장에서 생산(트렌드포스).</li><li>기존 공장은 예외 인정 가능성 크나 신규 증설·장비 반입 제약 우려.</li><li>중국 CXMT 장비 조달 지연으로 1~2년 기술 격차 유지 분석도 제시.</li></ul></div>
+        <div class="article-text"><p>수출통제 현대화법(S.6088)이 1월 초 자동 발효될 전망인 가운데, 시장은 단기 악재(HBM 대중 수요 위축·중국 공장 불확실성)와 중기 호재(중국 메모리 업체 추격 지연)를 동시에 저울질하고 있습니다.</p></div>
+        <div class="takeaway"><strong>체크포인트</strong> 12/31 BIS 연간 장비 허가 갱신 결과가 단기 불확실성을 가를 가장 직접적인 뉴스입니다.</div>
+        <a class="ext-btn" href="https://www.hankookilbo.com/news/article/A2026122815040005911" target="_blank" rel="noopener noreferrer">원문 기사 열기 ↗</a>
+      </div>
+    </details>
+    
+    <details class="card-detail">
+      <summary>
+        <div class="sum-top"><span class="tag">주가 하락 요인·DS 유출</span><span class="tag imp-md">보통</span><span class="meta">Investing.com KR · 2026-12-28 16:33 KST</span></div>
+        <div class="sum-title">삼성전자 주가 28일 하락 배경: 규제·배당락·DS부문 정보유출 공개</div>
+        <div class="sum-desc">수출통제 강화, 중국 공장 허가 만료, 개인 매도, 그리고 국회에서 공개된 DS부문 정보유출 이슈가 겹쳤습니다.</div>
+        <div class="sum-hint">눌러서 전체 요약 펼치기 ▾</div>
+      </summary>
+      <div class="detail-body">
+        <div class="sub-box"><strong>핵심 포인트</strong><ul><li>장중 저점 178,700원(-2.72%) 마감으로 18만 원선 이탈.</li><li>삼성전자 디바이스솔루션(DS) 부문 정보 유출 사건이 28일 국회에서 공개돼 심리 부담 추가.</li><li>12/31 중국 공장 미국산 장비 반입 허가 만료 직전 경계 매물.</li></ul></div>
+        <div class="article-text"><p>배당락 하루 전날임에도 대외 규제 우려와 개인 매도, DS부문 정보 유출 공개가 맞물리며 주가는 장중 반등 없이 저점 부근에서 마감했습니다.</p></div>
+        <div class="takeaway"><strong>체크포인트</strong> DS부문 정보유출 건은 후속 보안·법적 조치와 고객사 영향 여부를 추가 확인해야 합니다.</div>
+        <a class="ext-btn" href="https://kr.investing.com/news/stock-market-news/article-93CH-2219346" target="_blank" rel="noopener noreferrer">원문 기사 열기 ↗</a>
+      </div>
+    </details>
+    
+    <details class="card-detail">
+      <summary>
+        <div class="sum-top"><span class="tag">실적·밸류 전망</span><span class="tag imp-hi">높음</span><span class="meta">이데일리 · 2026-12-28 08:13 KST</span></div>
+        <div class="sum-title">배당락 45~60pt 하락 전망…1/8 4Q 영업익 120.5조원 이상이 지수 방향키</div>
+        <div class="sum-desc">대신증권은 코스피 5,050~5,138선을 반도체·IT하드웨어 분할 매수 구간으로 제시했습니다.</div>
+        <div class="sum-hint">눌러서 전체 요약 펼치기 ▾</div>
+      </summary>
+      <div class="detail-body">
+        <div class="sub-box"><strong>핵심 포인트</strong><ul><li>삼성전자 4Q 영업이익 120.5조원 이상이면 지지, 126.8조원 이상이면 코스피 5,400선 회복 전망.</li><li>연초 금융투자 매도 예상 규모는 1.9~2.2조원(과거 중앙값 절반 수준).</li><li>2월 말 이후 배당기준일 분산 기업 많아 배당락 매물 충격은 제한적 전망.</li></ul></div>
+        <div class="article-text"><p>대신증권은 과거 배당락 뒤 10거래일의 최대 하락률 중앙값이 1.5%에 그쳤다며, 외국인 매도가 동반되지 않으면 배당락 조정을 중기 대형주 분할 매수 구간으로 활용할 수 있다고 분석했습니다.</p></div>
+        <div class="takeaway"><strong>체크포인트</strong> 1월 8일 실적 발표 전까지는 1월 초 대외 변수(BIS 허가·S.6088·FOMC 의사록)를 확인하며 천천히 대응하세요.</div>
+        <a class="ext-btn" href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=01922086645683112" target="_blank" rel="noopener noreferrer">원문 기사 열기 ↗</a>
+      </div>
+    </details>
+    </div>
+    
+      </section>
+
+      <section class="pane" id="p-diff">
+        <div class="panel-title" style="margin:4px 2px 8px;">직전 보고서 대비 달라진 점</div>
+        <div class="stack">
+        <div class="row-card">
+          <div class="row-top">
+            <strong>뉴욕증시·VIX·유가</strong>
+            <span class="badge badge-green">변화</span>
+          </div>
+          <div class="row-note">프리마켓 나스닥 -0.95%·VIX 17.08 공포에서 마감 시 나스닥 -0.38%·VIX 15.43·SOX +0.84%·유가 $80.16(-0.95%)으로 충격이 빠르게 진정됨.</div>
+        </div>
+        
+        <div class="row-card">
+          <div class="row-top">
+            <strong>코스피200 야간선물</strong>
+            <span class="badge badge-green">신규</span>
+          </div>
+          <div class="row-note">06:00 마감 787.25(+1.10%, V자 고가 마감). 어제 현물 -2.05% 급락 뒤 저가 매수 유입 신호.</div>
+        </div>
+        
+        <div class="row-card">
+          <div class="row-top">
+            <strong>국내 배당락일</strong>
+            <span class="badge badge-amber">변화</span>
+          </div>
+          <div class="row-note">어제 배당 막차·양도세 매도 충돌 → 오늘(12/29) 실제 배당락일(이론 -45~60pt, 대부분 삼성전자) 적용.</div>
+        </div>
+        
+        <div class="row-card">
+          <div class="row-top">
+            <strong>TSLA 1차 방어선</strong>
+            <span class="badge badge-amber">지속</span>
+          </div>
+          <div class="row-note">장중 저가 $379.78 테스트 뒤 $385.83(-1.95%)으로 $379~383 1차 방어선 수성 성공.</div>
+        </div>
+        </div>
+      </section>
+
+      <section class="pane" id="p-calendar">
+        <div class="panel-title" style="margin:4px 2px 8px;">주요 경제 일정 (KST)</div>
+        <div class="stack">
+        <div class="row-card">
+          <div class="row-top">
+            <strong>2026-12-29 06:00 · KR</strong>
+            <span class="tag">보통</span>
+          </div>
+          <div class="sum-title">한은 12월 기업경기실사지수(CBSI)</div>
+          <div class="row-note">발표치 100.7 (전월 103.5)</div>
+        </div>
+        
+        <div class="row-card">
+          <div class="row-top">
+            <strong>2026-12-29 09:00 · KR</strong>
+            <span class="tag">높음</span>
+          </div>
+          <div class="sum-title">국내 주식시장 연말 배당락일</div>
+          <div class="row-note">약 620개 종목 · 이론 하락폭 45~60pt(삼성전자 비중 91%)</div>
+        </div>
+        
+        <div class="row-card">
+          <div class="row-top">
+            <strong>2026-12-29 23:00 · US</strong>
+            <span class="tag">보통</span>
+          </div>
+          <div class="sum-title">美 10월 S&amp;P/CS 20대 도시 주택가격지수</div>
+          <div class="row-note">예상 YoY +2.4% (전월 +2.6%)</div>
+        </div>
+        
+        <div class="row-card">
+          <div class="row-top">
+            <strong>2026-12-30 08:00 · KR</strong>
+            <span class="tag">높음</span>
+          </div>
+          <div class="sum-title">韓 11월 산업생산·소매판매</div>
+          <div class="row-note">산업생산 예상 MoM +2.8%</div>
+        </div>
+        
+        <div class="row-card">
+          <div class="row-top">
+            <strong>2026-12-30 15:30 · KR</strong>
+            <span class="tag">높음</span>
+          </div>
+          <div class="sum-title">국내 주식시장 연말 폐장</div>
+          <div class="row-note">2026년 마지막 정규 거래일</div>
+        </div>
+        
+        <div class="row-card">
+          <div class="row-top">
+            <strong>2026-12-30 23:45 · US</strong>
+            <span class="tag">보통</span>
+          </div>
+          <div class="sum-title">美 12월 시카고 PMI</div>
+          <div class="row-note">예상 56.0 (전월 57.4)</div>
+        </div>
+        
+        <div class="row-card">
+          <div class="row-top">
+            <strong>2026-12-31 04:00 · US</strong>
+            <span class="tag">매우 높음</span>
+          </div>
+          <div class="sum-title">美 12월 FOMC 의사록 공개</div>
+          <div class="row-note">2027년 2회 인상 점도표 배경 확인</div>
+        </div>
+        
+        <div class="row-card">
+          <div class="row-top">
+            <strong>2026-12-31 08:00 · KR</strong>
+            <span class="tag">높음</span>
+          </div>
+          <div class="sum-title">韓 12월 소비자물가(CPI)</div>
+          <div class="row-note">예상 YoY +2.68% (전월 +2.7%)</div>
+        </div>
+        
+        <div class="row-card">
+          <div class="row-top">
+            <strong>2026-12-31 10:30 · CN</strong>
+            <span class="tag">높음</span>
+          </div>
+          <div class="sum-title">中 12월 국가통계국 제조업·비제조업 PMI</div>
+          <div class="row-note">제조업 예상 49.5 (전월 49.4)</div>
+        </div>
+        
+        <div class="row-card">
+          <div class="row-top">
+            <strong>2026-12-31 — · GLOBAL</strong>
+            <span class="tag">매우 높음</span>
+          </div>
+          <div class="sum-title">국내 반도체 중국 공장 BIS 장비 허가 만료</div>
+          <div class="row-note">삼성 시안·SK하이닉스 우시/다롄</div>
+        </div>
+        
+        <div class="row-card">
+          <div class="row-top">
+            <strong>2027-01-01 09:00 · KR</strong>
+            <span class="tag">높음</span>
+          </div>
+          <div class="sum-title">韓 12월 수출입·무역수지</div>
+          <div class="row-note">신정 휴장 · S.6088 법안 처리 시한</div>
+        </div>
+        </div>
+      </section>
+
+      <section class="pane" id="p-archive">
+        <div class="panel-title" style="margin:4px 2px 8px;">누적 보고서 목록 (9일치)</div>
+        <div class="stack">
+        <div class="row-card">
+          <div class="row-top">
+            <strong>2026-12-29</strong>
+            <span class="badge badge-amber">배당락·지정학 경계</span>
+          </div>
+          <div class="sum-title">오늘 국내 배당락일(코스피 -45~60pt 추산) · 美 쿠바 공습에도 SOX +0.84%·야간선물 +1.10%</div>
+          <div class="row-note">2026-12-29 06:50 KST</div>
+        </div>
+        
+        <div class="row-card">
+          <div class="row-top">
+            <strong>2026-12-28</strong>
+            <span class="badge badge-blue">리스크오프·변동성 확대</span>
+          </div>
+          <div class="sum-title">코스피 5,139선 이탈·쿠바 공습에 원/달러 1,340원 돌파 · 애플 iPhone Duo 완판 vs 테슬라 프리마켓 $384</div>
+          <div class="row-note">2026-12-28 19:35 KST (장중·마감·프리마켓 재확인)</div>
+        </div>
+        
+        <div class="row-card">
+          <div class="row-top">
+            <strong>2026-12-27</strong>
+            <span class="badge badge-amber">반도체 규제·연말 수급 경계</span>
+          </div>
+          <div class="sum-title">S.6088·중국 &#x27;단호한 대응&#x27; 경고 속 월요일(12/28) 시험대 · 테슬라 FSD v15.2 배포</div>
+          <div class="row-note">2026-12-27 06:50 KST</div>
+        </div>
+        
+        <div class="row-card">
+          <div class="row-top">
+            <strong>2026-12-26</strong>
+            <span class="badge badge-amber">연말 3거래일 압축 · 반도체 규제 재부각 속 수급 변동성</span>
+          </div>
+          <div class="sum-title">트럼프 수출통제법 서명 예고 반전…월요일 개장·배당 막차·FOMC 의사록 주목</div>
+          <div class="row-note">2026-12-26 06:50 KST</div>
+        </div>
+        
+        <div class="row-card">
+          <div class="row-top">
+            <strong>2026-12-25</strong>
+            <span class="badge badge-green">연말 산타 랠리 기대 · 한산한 거래량 속 반도체 경계</span>
+          </div>
+          <div class="sum-title">미·중 무역휴전 6개월 연장·산타 랠리 개막…오늘 한·미 성탄 휴장</div>
+          <div class="row-note">2026-12-25 06:52 KST</div>
+        </div>
+        
+        <div class="row-card">
+          <div class="row-top">
+            <strong>2026-12-24</strong>
+            <span class="badge badge-amber">금리 경계 속 AI·연말 산타 랠리 기대 공존</span>
+          </div>
+          <div class="sum-title">AI·반도체 반등에 다우 5만선 회복…근원 PCE 3.4%·1월 인상 85% vs 유가 -3.5%</div>
+          <div class="row-note">2026-12-24 06:50 KST</div>
+        </div>
+        
+        <div class="row-card">
+          <div class="row-top">
+            <strong>2026-12-23</strong>
+            <span class="badge badge-red">반도체 급락 · PCE 경계</span>
+          </div>
+          <div class="sum-title">미 반도체 수출통제·엔비디아 강등에 SOX -4.57% · 유가 +3.5% · 오늘 밤 PCE·GDP</div>
+          <div class="row-note">2026-12-23 08:38 KST</div>
+        </div>
+        
+        <div class="row-card">
+          <div class="row-top">
+            <strong>2026-12-22</strong>
+            <span class="badge badge-red">외국인 매도 · 5,200선 반납</span>
+          </div>
+          <div class="sum-title">미 하원 반도체 수출통제법 가결 · 프리마켓 삼전닉스 약세 · 환율 1,335원</div>
+          <div class="row-note">2026-12-22 14:15 KST</div>
+        </div>
+        
+        <div class="row-card">
+          <div class="row-top">
+            <strong>2026-12-21</strong>
+            <span class="badge badge-amber">반등 시도 · 금리 경계</span>
+          </div>
+          <div class="sum-title">반도체 수출 역대 최대 · 美 10년물 5% 돌파 속 선물 상승</div>
+          <div class="row-note">2026-12-21 22:05 KST</div>
+        </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="foot">데일리 경제 상황실 · 공유용 단독 HTML (JS 미사용 CSS 인터랙티브 버전)</div>
+  </div>
+</body>
+</html>
