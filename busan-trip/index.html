@@ -901,8 +901,15 @@ const PLACE_IDS = {
   "백객도": "1130950121",
   "부산 동래구 금정마을로 70 백객도": "1130950121"
 };
-function naverAppUrl(q) {
-  if (PLACE_IDS[q]) return "nmap://place?id=" + PLACE_IDS[q] + "&name=" + encodeURIComponent(q) + "&appname=shindaeseong-cmd.github.io";
+function naverAppUrl(q, lat, lng, dname) {
+  const name = dname || q;
+  if (lat != null && lng != null) {
+    return "nmap://navigation?dlat=" + lat + "&dlng=" + lng + "&dname=" + encodeURIComponent(name) + "&appname=shindaeseong-cmd.github.io";
+  }
+  if (STOP_COORDS[q]) {
+    const [la, lo] = STOP_COORDS[q];
+    return "nmap://navigation?dlat=" + la + "&dlng=" + lo + "&dname=" + encodeURIComponent(name) + "&appname=shindaeseong-cmd.github.io";
+  }
   return "nmap://search?query=" + encodeURIComponent(q) + "&appname=shindaeseong-cmd.github.io";
 }
 function naverUrl(q) {
@@ -956,7 +963,7 @@ function renderDay() {
           <div class="stop-title">${esc(s.title)}</div>
           <div class="stop-desc">${esc(s.desc)}</div>
           <div class="stop-actions">
-            <a class="map-link" href="${esc(naverAppUrl(s.map))}">네이버지도 앱 ↗</a> <a class="map-link" target="_blank" rel="noopener" href="${esc(naverUrl(s.map))}">웹 지도</a> ${stopDistKm(s.map) != null ? `<span class="dist-badge">📍 ${fmtDist(stopDistKm(s.map))}</span>` : ""}
+            <a class="map-link" href="${esc(naverAppUrl(s.map))}">네이버 내비 ↗</a> <a class="map-link" target="_blank" rel="noopener" href="${esc(naverUrl(s.map))}">웹 지도</a> ${stopDistKm(s.map) != null ? `<span class="dist-badge">📍 ${fmtDist(stopDistKm(s.map))}</span>` : ""}
           </div>
         </div>
       </div>`;
@@ -1034,7 +1041,7 @@ function renderSpots() {
       <div class="spot-desc">${esc(s.desc)}</div>
       ${s.mustOrder ? `<div class="spot-menu"><strong>추천 주문</strong> ${esc(s.mustOrder)}</div>` : ""}
       <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;">
-        <a class="map-link" href="${esc(naverAppUrl(s.map || ("부산 " + s.name)))}">네이버지도 앱 ↗</a> <a class="map-link" target="_blank" rel="noopener" href="${esc(naverUrl(s.map || ("부산 " + s.name)))}">웹 지도</a>
+        <a class="map-link" href="${esc(naverAppUrl(s.map || ("부산 " + s.name), s.lat, s.lng, s.name))}">네이버 내비 ↗</a> <a class="map-link" target="_blank" rel="noopener" href="${esc(naverUrl(s.map || ("부산 " + s.name)))}">웹 지도</a>
         ${s.tel ? `<a class="map-link" href="tel:${esc(s.tel)}">전화 ${esc(s.tel)}</a>` : ""}
         ${spotDistKm(s) != null ? `<span class="dist-badge">📍 ${fmtDist(spotDistKm(s))}</span>` : ""}
       </div>
