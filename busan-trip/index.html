@@ -1,0 +1,958 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>부산 2박 3일 가족여행</title>
+<meta name="description" content="부산 2박 3일 가족여행 일정 · 생활의 달인 노포 6선 & 가볼 곳 BEST 7 · 추천 메뉴 & 모바일 네이버 지도">
+<meta property="og:type" content="website">
+<meta property="og:title" content="부산 2박 3일 가족여행 (12/30~1/1)">
+<meta property="og:description" content="생활의 달인 노포 맛집 6선 + 가볼 곳 BEST 7 + 추천 메뉴 · 네이버 지도 바로가기">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="부산 2박 3일 가족여행 (12/30~1/1)">
+<meta name="twitter:description" content="생활의 달인 노포 맛집 6선 + 가볼 곳 BEST 7 + 추천 메뉴 · 네이버 지도 바로가기">
+
+<style>
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F3F4F6;
+  --text: #111214;
+  --quiet: #6B7078;
+  --faint: #9AA0A8;
+  --key: #000000;
+  --on-key: #FFFFFF;
+  --red: #D9382E;
+  --amber: #C47F00;
+  --green: #1E824C;
+  --blue: #1D63DC;
+  --soft-red: rgb(217 56 46 / .10);
+  --soft-amber: rgb(196 127 0 / .12);
+  --soft-green: rgb(30 130 76 / .10);
+  --soft-blue: rgb(29 99 220 / .10);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgb(255 255 255 / .08);
+    --text: #F4F5F7;
+    --quiet: #B6BAC4;
+    --faint: #7E8490;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --red: #FF6B62;
+    --amber: #F5B841;
+    --green: #4ADE80;
+    --blue: #60A5FA;
+    --soft-red: rgb(255 107 98 / .16);
+    --soft-amber: rgb(245 184 65 / .16);
+    --soft-green: rgb(74 222 128 / .16);
+    --soft-blue: rgb(96 165 250 / .16);
+  }
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: Pretendard, system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  min-height: 100vh;
+  padding: 16px 16px calc(92px + env(safe-area-inset-bottom));
+}
+.wrap {
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.hero {
+  background: linear-gradient(135deg, #0b2545 0%, #134074 52%, #1d5b79 100%);
+  color: #FFFFFF;
+  border-radius: 20px;
+  padding: 22px 20px 20px;
+  overflow: hidden;
+}
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.hero h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.hero-sub {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: rgb(255 255 255 / .78);
+}
+.hero-pill {
+  flex-shrink: 0;
+  background: rgb(255 255 255 / .16);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+.weather-strip {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.w-cell {
+  background: rgb(255 255 255 / .12);
+  border-radius: 12px;
+  padding: 10px 10px;
+}
+.w-day {
+  font-size: 12px;
+  color: rgb(255 255 255 / .74);
+}
+.w-temp {
+  margin-top: 2px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.w-note {
+  margin-top: 2px;
+  font-size: 11px;
+  color: rgb(255 255 255 / .82);
+}
+.progress-row {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bar-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / .22);
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  background: #FFFFFF;
+  border-radius: 999px;
+  width: 0%;
+  transition: width 200ms ease-out;
+}
+.progress-label {
+  font-size: 12px;
+  color: rgb(255 255 255 / .85);
+  white-space: nowrap;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  background: var(--card);
+  padding: 6px;
+  border-radius: 16px;
+}
+.tab-btn {
+  flex: 1;
+  min-height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--quiet);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 120ms ease-out, opacity 120ms ease-out;
+}
+.tab-btn:active { transform: scale(.97); }
+.tab-btn.active {
+  background: var(--key);
+  color: var(--on-key);
+}
+
+.day-chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  min-width: 0;
+  padding-bottom: 2px;
+  -webkit-overflow-scrolling: touch;
+}
+.chip {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+.chip:active { transform: scale(.97); }
+.chip.active {
+  background: var(--key);
+  color: var(--on-key);
+}
+
+.card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 18px 16px;
+}
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.card-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.card-sub {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--quiet);
+  line-height: 1.45;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.tag.amber { background: var(--soft-amber); color: var(--amber); }
+.tag.red { background: var(--soft-red); color: var(--red); }
+.tag.green { background: var(--soft-green); color: var(--green); }
+.tag.blue { background: var(--soft-blue); color: var(--blue); }
+.tag.plain { background: var(--fill); color: var(--quiet); }
+
+.notice {
+  background: var(--fill);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+.notice strong { font-weight: 700; }
+
+.item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.stop-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--fill);
+  cursor: pointer;
+  min-height: 52px;
+  transition: transform 120ms ease-out, opacity 160ms ease-out;
+}
+.stop-row:active { transform: scale(.985); }
+.stop-row.done { opacity: .55; }
+.stop-row.done .stop-title { text-decoration: line-through; }
+
+.chk {
+  flex-shrink: 0;
+  margin-top: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  border: 1.5px solid var(--quiet);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--on-key);
+  font-size: 13px;
+  font-weight: 800;
+}
+.stop-row.done .chk, .check-row.done .chk {
+  background: var(--key);
+  border-color: var(--key);
+}
+.stop-body {
+  flex: 1;
+  min-width: 0;
+}
+.stop-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--quiet);
+}
+.stop-time {
+  font-weight: 700;
+  color: var(--text);
+}
+.stop-title {
+  margin-top: 2px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.stop-desc {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--quiet);
+  line-height: 1.45;
+}
+.stop-actions {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 34px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.map-link:active { transform: scale(.96); }
+
+.spot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+}
+.spot-card {
+  background: var(--fill);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.spot-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.spot-name {
+  font-size: 15px;
+  font-weight: 700;
+}
+.spot-desc {
+  font-size: 13px;
+  color: var(--quiet);
+  line-height: 1.45;
+}
+.spot-menu {
+  margin-top: 4px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--soft-green);
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.spot-menu strong {
+  color: var(--green);
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--fill);
+  cursor: pointer;
+}
+.check-row:active { transform: scale(.985); }
+.check-row.done { opacity: .55; }
+.check-row.done .check-text { text-decoration: line-through; }
+.check-text {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.add-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.field {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--fill);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  appearance: none;
+  outline: none;
+}
+.field:focus {
+  box-shadow: 0 0 0 2px var(--key);
+}
+.btn-key {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--key);
+  color: var(--on-key);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-key:active { transform: scale(.97); }
+.btn-del {
+  flex-shrink: 0;
+  min-width: 34px;
+  min-height: 34px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--quiet);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+textarea.field {
+  width: 100%;
+  min-height: 92px;
+  padding: 12px 14px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.footer-actions .btn-key {
+  flex: 1;
+  min-width: 180px;
+}
+.attrib {
+  font-size: 12px;
+  color: var(--quiet);
+  line-height: 1.5;
+  text-align: center;
+  padding: 4px 8px;
+}
+.attrib a { color: var(--quiet); }
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <h1>부산 2박 3일 가족여행</h1>
+        <p class="hero-sub">2026.12.30(수) ~ 2027.01.01(금) · 부부 + 재준이 맞춤 코스</p>
+      </div>
+      <span class="hero-pill">D-Day · 1일차</span>
+    </div>
+    <div class="weather-strip">
+      <div class="w-cell">
+        <div class="w-day">12/30(수) 오늘</div>
+        <div class="w-temp">4°C → 3°C</div>
+        <div class="w-note">흐림 · 비 0% · 야경 좋아요</div>
+      </div>
+      <div class="w-cell">
+        <div class="w-day">12/31(목) 둘째 날</div>
+        <div class="w-temp">1° ~ 8°C</div>
+        <div class="w-note">17시경 이슬비 · 실내 플랜</div>
+      </div>
+      <div class="w-cell">
+        <div class="w-day">1/1(금) 새해</div>
+        <div class="w-temp">-7° ~ 2°C</div>
+        <div class="w-note">강풍·한파 · 일출 07:32</div>
+      </div>
+    </div>
+    <div class="progress-row">
+      <div class="bar-track"><div class="bar-fill" id="progressBar"></div></div>
+      <div class="progress-label" id="progressLabel">0 / 0 완료</div>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="plan">일정</button>
+    <button class="tab-btn" data-tab="spots">맛집·코스</button>
+    <button class="tab-btn" data-tab="pack">준비물·메모</button>
+  </nav>
+
+  <!-- TAB 1: 일정 -->
+  <section id="tab-plan">
+    <div class="day-chips" id="dayChips">
+      <button class="chip active" data-day="1">Day 1 · 12/30(수)</button>
+      <button class="chip" data-day="2">Day 2 · 12/31(목)</button>
+      <button class="chip" data-day="3">Day 3 · 1/1(금)</button>
+    </div>
+
+    <div class="card" id="dayCard"></div>
+
+    <div class="card">
+      <h2 class="card-title">직접 일정 추가</h2>
+      <p class="card-sub">숙소 위치나 가고 싶은 곳을 적어 두면 현재 선택한 날짜에 바로 추가돼요.</p>
+      <div class="add-form">
+        <input class="field" id="customTime" style="max-width:96px;" placeholder="19:30">
+        <input class="field" id="customTitle" placeholder="예: 광안리 카페, 호텔 체크인">
+        <button class="btn-key" id="addCustomBtn">추가</button>
+      </div>
+      <div class="item-list" id="customList" style="margin-top:10px;"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: 맛집·코스 -->
+  <section id="tab-spots" class="hidden">
+    <div class="day-chips" id="spotChips">
+      <button class="chip active" data-area="all">전체</button>
+      <button class="chip" data-area="dalin">노포 달인 6선</button>
+      <button class="chip" data-area="best7">가볼곳 BEST 7</button>
+      <button class="chip" data-area="haeundae">해운대·기장·광안</button>
+      <button class="chip" data-area="nampo">남포·영도·송도</button>
+      <button class="chip" data-area="dongnae">동래·사하</button>
+      <button class="chip" data-area="indoor">실내(비·한파)</button>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">노포 달인 6선 & 가볼 곳 BEST 7</h2>
+        <span class="tag green">영상 2편 반영</span>
+      </div>
+      <p class="card-sub">보내 주신 유튜브 2편(SBS <strong>생활의 달인 1046회</strong> 맛집 6곳 + <strong>여행톡톡 BEST 7</strong> 명소)을 가족·날씨 동선에 맞춰 담았어요. 연말·신정(1/1) 휴무나 강풍 시 운행 여부는 출발 전 전화·지도로 꼭 확인해 주세요.</p>
+      <div class="spot-grid" id="spotGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: 준비물·메모 -->
+  <section id="tab-pack" class="hidden">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">가족여행 체크리스트</h2>
+        <span class="tag blue">한파·아이 맞춤</span>
+      </div>
+      <p class="card-sub">1월 1일 새벽 -7°C 강풍 예보가 있어요. 방한용품 위주로 챙겨 보세요.</p>
+      <div class="item-list" id="packList"></div>
+      <div class="add-form">
+        <input class="field" id="packInput" placeholder="추가할 준비물 입력">
+        <button class="btn-key" id="addPackBtn">추가</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">숙소·교통 메모</h2>
+      <p class="card-sub">호텔 주소, 체크인/아웃 시간, 기차/차량 번호 등을 적어 두세요. 자동 저장돼요.</p>
+      <textarea class="field" id="tripMemo" placeholder="예: 숙소 해운대 / 체크인 15:00 / 체크아웃 11:00 / 주차 위치..."></textarea>
+    </div>
+  </section>
+
+  <div class="attrib">
+    날씨 출처: <a href="https://developer.apple.com/weatherkit/data-source-attribution/">&#xF8FF; Weather</a> · 미세먼지: <a href="https://www.airkorea.or.kr/">AirKorea · 한국환경공단</a><br>
+    맛집 출처: <a href="https://youtu.be/aw9ghN1ZZZ4">SBS 생활의 달인 1046회(부산 노포 덕후)</a> · 명소 출처: <a href="https://youtu.be/5fAy0jz2R0o">여행톡톡 부산 BEST 7</a><br>
+    (2026-12-30 업데이트 · 메뉴·영업시간은 방문 전 확인 · 캘린더 '집' 가족여행 12/30~1/3 반영)
+  </div>
+</div>
+
+<div id="staticLinks" class="hidden" aria-hidden="true">
+  <a href="https://m.map.naver.com/search2/search.naver?query=%EA%B4%91%EC%95%88%EB%A6%AC%20%ED%8E%B8%EC%9D%98%EC%A0%90">광안리 편의점</a>
+  <a href="https://m.map.naver.com/search2/search.naver?query=%EA%B4%91%EC%95%88%EB%A6%AC%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5">광안리해수욕장</a>
+  <a href="https://m.map.naver.com/search2/search.naver?query=%EB%B6%80%EC%82%B0%20%EA%B5%AD%EB%A6%BD%ED%95%B4%EC%96%91%EB%B0%95%EB%AC%BC%EA%B4%80">부산 국립해양박물관</a>
+  <a href="https://m.map.naver.com/search2/search.naver?query=%EB%B6%80%EC%82%B0%20%EA%B5%AD%EC%A0%9C%EC%8B%9C%EC%9E%A5%20%EB%8F%8C%EA%B3%A0%EB%9E%98%EC%88%9C%EB%91%90%EB%B6%80">부산 국제시장 돌고래순두부</a>
+  <a href="https://m.map.naver.com/search2/search.naver?query=%EB%B6%80%EC%82%B0%20%EB%8F%99%EB%9E%98%20%EC%A7%80%EC%9A%B0%EB%B6%84%EC%8B%9D">부산 동래 지우분식</a>
+  <a href="https://m.map.naver.com/search2/search.naver?query=%EB%B6%80%EC%82%B0%20%EB%8F%99%EB%9E%98%EA%B5%AC%20%EA%B8%88%EC%A0%95%EB%A7%88%EC%9D%84%EB%A1%9C%2070%20%EB%B0%B1%EA%B0%9D%EB%8F%84">부산 동래구 금정마을로 70 백객도</a>
+  <a href="https://m.map.naver.com/search2/search.naver?query=%EB%B6%80%EC%82%B0%20%EB%8F%99%EB%9E%98%EA%B5%AC%20%EC%98%A8%EC%B2%9C%EC%9E%A5%EB%A1%9C65%EB%B2%88%EA%B8%B8%209%20%EC%A7%80%EC%9A%B0%EB%B6%84%EC%8B%9D">부산 동래구 온천장로65번길 9 지우분식</a>
+  <a href="https://m.map.naver.com/search2/search.naver?query=%EB%B6%80%EC%82%B0%20%EB%B6%80%ED%8F%89%EA%B9%A1%ED%86%B5%EC%8B%9C%EC%9E%A5">부산 부평깡통시장</a>
+  <a href="https://m.map.naver.com/search2/search.naver?query=%EB%B6%80%EC%82%B0%20%EC%82%AC%ED%95%98%EA%B5%AC%20%EB%82%99%EB%8F%99%EB%8C%80%EB%A1%9C324%EB%B2%88%EA%B8%B8%205%20%ED%95%B4%EC%A3%BC%EB%83%89%EB%A9%B4">부산 사하구 낙동대로324번길 5 해주냉면</a>
+  <a href="https://m.map.naver.com/search2/search.naver?query=%EB%B6%80%EC%82%B0%20%EC%86%A1%EB%8F%84%ED%95%B4%EC%83%81%EC%BC%80%EC%9D%B4%EB%B8%94%EC%B9%B4">부산 송도해상케이블카</a>
+  <a href="https://m.map.naver.com/search2/search.naver?query=%EB%B6%80%EC%82%B0%20%EC%88%98%EC%98%81%EA%B5%AC%20%EB%AF%BC%EB%9D%BD%EB%A1%9C19%EB%B2%88%EA%B8%B8%2018%20%EC%86%A1%ED%97%8C%EC%A7%91">부산 수영구 민락로19번길 18 송헌집</a>
+  <a href="https://m.map.naver.com/search2/search.naver?query=%EB%B6%80%EC%82%B0%20%EC%88%98%EC%98%81%EA%B5%AC%20%EC%86%A1%ED%97%8C%EC%A7%91">부산 수영구 송헌집</a>
+  <a href="https://m.map.naver.com/search2/search.naver?query=%EB%B6%80%EC%82%B0%20%EC%98%A4%EB%A5%99%EB%8F%84%20%EC%8A%A4%EC%B9%B4%EC%9D%B4%EC%9B%8C%ED%81%AC">부산 오륙도 스카이워크</a>
+  <a href="https://m.map.naver.com/search2/search.naver?query=%EB%B6%80%EC%82%B0%20%EC%A4%91%EA%B5%AC%20%EA%B4%91%EB%B3%B5%EC%A4%91%EC%95%99%EB%A1%9C%2031%20%EC%9D%B4%EC%9E%AC%EB%AA%A8%ED%94%BC%EC%9E%90%20%EB%B3%B8%EC%A0%90">부산 중구 광복중앙로 31 이재모피자 본점</a>
+  <a href="https://m.map.naver.com/search2/search.naver?query=%EB%B6%80%EC%82%B0%20%EC%A4%91%EA%B5%AC%20%EC%A4%91%EA%B5%AC%EB%A1%9C40%EB%B2%88%EA%B8%B8%2015%20%EB%8F%8C%EA%B3%A0%EB%9E%98%EC%88%9C%EB%91%90%EB%B6%80">부산 중구 중구로40번길 15 돌고래순두부</a>
+  <a href="https://m.map.naver.com/search2/search.naver?query=%EB%B6%80%EC%82%B0%20%ED%95%B4%EB%8F%99%EC%9A%A9%EA%B6%81%EC%82%AC">부산 해동용궁사</a>
+  <a href="https://m.map.naver.com/search2/search.naver?query=%EB%B6%80%EC%82%B0%20%ED%9D%B0%EC%97%AC%EC%9A%B8%EB%AC%B8%ED%99%94%EB%A7%88%EC%9D%84">부산 흰여울문화마을</a>
+  <a href="https://m.map.naver.com/search2/search.naver?query=%EC%82%BC%EC%A7%84%EC%96%B4%EB%AC%B5%20%EB%B6%80%EC%82%B0%EC%97%AD%EC%A0%90">삼진어묵 부산역점</a>
+  <a href="https://m.map.naver.com/search2/search.naver?query=%EC%86%A1%EB%8F%84%ED%95%B4%EC%83%81%EC%BC%80%EC%9D%B4%EB%B8%94%EC%B9%B4">송도해상케이블카</a>
+  <a href="https://m.map.naver.com/search2/search.naver?query=%EC%8B%A0%EC%84%B8%EA%B3%84%EB%B0%B1%ED%99%94%EC%A0%90%20%EC%84%BC%ED%85%80%EC%8B%9C%ED%8B%B0%EC%A0%90">신세계백화점 센텀시티점</a>
+  <a href="https://m.map.naver.com/search2/search.naver?query=%EC%94%A8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%B6%80%EC%82%B0%EC%95%84%EC%BF%A0%EC%95%84%EB%A6%AC%EC%9B%80">씨라이프 부산아쿠아리움</a>
+  <a href="https://m.map.naver.com/search2/search.naver?query=%EC%9D%B4%EC%9E%AC%EB%AA%A8%ED%94%BC%EC%9E%90%20%EB%B3%B8%EC%A0%90">이재모피자 본점</a>
+  <a href="https://m.map.naver.com/search2/search.naver?query=%ED%95%B4%EC%9A%B4%EB%8C%80%20%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5%20%EB%A7%9B%EC%A7%91">해운대 돼지국밥 맛집</a>
+  <a href="https://m.map.naver.com/search2/search.naver?query=%ED%95%B4%EC%9A%B4%EB%8C%80%20%EB%B8%94%EB%A3%A8%EB%9D%BC%EC%9D%B8%ED%8C%8C%ED%81%AC%20%EB%AF%B8%ED%8F%AC%EC%A0%95%EA%B1%B0%EC%9E%A5">해운대 블루라인파크 미포정거장</a>
+  <a href="https://m.map.naver.com/search2/search.naver?query=%ED%95%B4%EC%9A%B4%EB%8C%80%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5">해운대해수욕장</a>
+  <a href="tel:051-246-1825">051-246-1825</a>
+  <a href="tel:051-255-9494">051-255-9494</a>
+  <a href="tel:051-291-4841">051-291-4841</a>
+  <a href="tel:051-554-5873">051-554-5873</a>
+  <a href="tel:051-557-2556">051-557-2556</a>
+  <a href="tel:051-711-4648">051-711-4648</a>
+</div>
+<script>
+const DAYS = {
+  1: {
+    title: "Day 1 · 12월 30일(수) 저녁",
+    sub: "첫날 도착 & 야경 중심 가벼운 코스 (현재 4°C · 밤 3°C · 비 0% · 미세먼지 보통)",
+    badge: "오늘 저녁",
+    badgeTone: "blue",
+    notice: "<strong>동선 팁</strong> 달인 추천 <strong>송헌집·지우분식·백객도는 오늘(수) 정기휴무</strong>예요. 오늘은 숙소 근처에서 따뜻하게 드시고, 야시장은 부평깡통시장으로 가볍게 다녀오셔도 좋아요!",
+    stops: [
+      { id: "d1-1", time: "18:00", tag: "이동", tone: "plain", title: "숙소 체크인 & 짐 정리", desc: "해운대 또는 광안리 숙소 기준. 밤바람이 차가우니 핫팩·목도리 챙겨서 나가세요.", map: "해운대해수욕장" },
+      { id: "d1-2", time: "18:40", tag: "저녁", tone: "green", title: "따뜻한 부산 첫 끼 (돼지국밥 or 해물)", desc: "아이와 함께라면 맵지 않은 수육백반·돼지국밥(따로국밥)이나 우동·돈가스 메뉴가 있는 곳 추천.", map: "해운대 돼지국밥 맛집" },
+      { id: "d1-3", time: "20:00", tag: "야경", tone: "blue", title: "광안대교 야경 산책 or 해운대 빛축제", desc: "광안리 해변 산책로에서 야경 사진 남기기(30~40분 내외). 추우면 오션뷰 카페에서 창밖으로 감상해도 좋아요.", map: "광안리해수욕장" },
+      { id: "d1-4", time: "21:10", tag: "휴식", tone: "plain", title: "야식 픽업 & 숙소 복귀", desc: "편의점·시장 간식(어묵·붕어빵 등) 사서 들어가고 내일 블루라인파크 시간만 미리 확인해 두세요.", map: "광안리 편의점" }
+    ]
+  },
+  2: {
+    title: "Day 2 · 12월 31일(목) 한 해 마지막 날",
+    sub: "낮 바다 코스 → 17시경 이슬비 대비 실내 전환 (1°~8°C · 일몰 17:21 · 미세먼지 좋음)",
+    badge: "실내 전환",
+    badgeTone: "amber",
+    notice: "<strong>날씨 팁</strong> 오전~낮에는 흐리지만 비 확률이 낮아 바깥 활동하기 좋아요. 오후 5시 무렵 약한 비/이슬비 예보가 있어 저녁은 실내·가까운 코스로 잡았어요.",
+    stops: [
+      { id: "d2-1", time: "09:00", tag: "명소", tone: "blue", title: "해동용궁사 (기장 절벽 사찰 · 108계단)", desc: "바다 바로 위 절벽 사찰! 1/1 새벽(-7°C 강풍)보다 오늘 낮(1~8°C)이 훨씬 덜 추워서 아이와 걷기 좋아요.", map: "부산 해동용궁사" },
+      { id: "d2-2", time: "10:30", tag: "필수", tone: "blue", title: "해운대 블루라인파크 (해변열차/스카이캡슐)", desc: "미포~청사포~송정 해안 코스! 재준이가 좋아하는 바다 뷰 열차. 잔여석 먼저 확인하세요.", map: "해운대 블루라인파크 미포정거장" },
+      { id: "d2-3", time: "12:30", tag: "점심", tone: "green", title: "달인 점심: 지우분식 (고추·화이트돈까스) / 백객도", desc: "동래 이동 시! 지우분식은 아이용 화이트·기본돈까스 + 어른용 아삭이 고추돈까스(유린기풍) 추천(09~21시, 수 휴무). 3시간 영업 백객도 간짜장은 임시휴업 안내가 있어 051-554-5873 전화 확인 필수!", map: "부산 동래 지우분식" },
+      { id: "d2-4", time: "14:30", tag: "전망", tone: "blue", title: "오륙도 해맞이공원 & 스카이워크", desc: "절벽 위 투명 유리바닥 스카이워크! 탁 트인 바다 전망 산책로(신발 덮개 착용).", map: "부산 오륙도 스카이워크" },
+      { id: "d2-5", time: "16:15", tag: "카페", tone: "plain", title: "광안리·민락 실내 휴식 (17시 이슬비 대비)", desc: "이슬비 예보 시간대에 맞춰 따뜻하게 쉬세요. 송헌집 저녁을 노리신다면 16:30 현장 캐치테이블(또는 17:00 온라인) 대기 등록!", map: "부산 수영구 송헌집" },
+      { id: "d2-6", time: "17:30", tag: "저녁", tone: "green", title: "달인 연말 저녁: 송헌집 (광안리 미쉐린 떡갈비)", desc: "2026 미쉐린 빕 구르망! 갈비살(350g)·살치살(320g) 떡갈비 백반 각 35,000원, 명란젓·양념깻잎·된장찌개·말차아이스크림. 유아의자 있음(11~20시, BT 15~17시, L.O 19:20, 수 휴무).", map: "부산 수영구 송헌집" },
+      { id: "d2-7", time: "19:30", tag: "야경", tone: "blue", title: "광안리 야경 & 숙소 카운트다운", desc: "비 그친 뒤 밤바람이 차가워요. 숙소에서 따뜻하게 2026년 마무리하는 것도 최고예요.", map: "광안리해수욕장" }
+    ]
+  },
+  3: {
+    title: "Day 3 · 1월 1일(금) 새해 첫날",
+    sub: "강풍·한파 주의! 실내 명소 & 기념품 후 귀가 (-7°~2°C · 강풍 24~29km/h · 일출 07:32)",
+    badge: "한파 주의",
+    badgeTone: "red",
+    notice: "<strong>한파·신정 주의</strong> 1/1 새벽 -7°C에 바람이 강해 체감온도가 크게 낮아요. 해돋이는 숙소 창가·차 안이나 오션뷰 카페에서 보는 걸 추천해요. 신정 휴무 식당도 출발 전 확인!",
+    stops: [
+      { id: "d3-1", time: "07:20", tag: "새해", tone: "red", title: "2027 새해 일출 감상 (일출 07:32)", desc: "해운대·광안리 해변(또는 해동용궁사). 영하 7°C+강풍이라 아이와는 숙소 창가·차 안이나 10~15분만 짧게 보세요!", map: "해운대해수욕장" },
+      { id: "d3-2", time: "08:30", tag: "조식", tone: "green", title: "달인 아침: 돌고래순두부 (국제시장 2층)", desc: "1982년 45년 노포! 매일 07~21시(L.O 20:30). 순두부·된장찌개 백반 각 9,000원. 아이용은 된장찌개로! 신정 영업 확인 051-246-1825.", map: "부산 국제시장 돌고래순두부" },
+      { id: "d3-3", time: "09:45", tag: "시장", tone: "blue", title: "부평깡통시장 & 국제시장 먹거리", desc: "돌고래순두부 바로 옆! 씨앗호떡·유부주머니·떡볶이·부산어묵 구경. (밤에는 야시장도 열려요)", map: "부산 부평깡통시장" },
+      { id: "d3-4", time: "11:15", tag: "점심", tone: "green", title: "달인 점심: 이재모피자 본점 (광복동)", desc: "치즈크러스트(S 25,000/L 29,000원) + 달인이 극찬한 히든 메뉴 김치볶음밥(11,000원) 필수! 월~금 10~21시(일 휴무·주차 불가). 1/1 영업·대기 확인(051-255-9494).", map: "이재모피자 본점" },
+      { id: "d3-5", time: "13:00", tag: "실내", tone: "amber", title: "국립해양박물관 (영도 · 무료 실내)", desc: "국내 최대 해양박물관! 실물 축소 선박·수족관·디지털 체험 전시가 있어 한파 피신+아이 코스로 최고예요. (신정 운영시간 확인)", map: "부산 국립해양박물관" },
+      { id: "d3-6", time: "14:40", tag: "명소", tone: "blue", title: "흰여울문화마을 & 송도해상케이블카", desc: "절벽 흰 벽 골목 사진 코스 → 송도해상케이블카(왕복 1.6km, 크리스탈 캐빈 인기). 강풍 시 케이블카 운행 여부 확인!", map: "송도해상케이블카" },
+      { id: "d3-7", time: "16:15", tag: "기념품", tone: "plain", title: "삼진어묵 픽업 & 귀가 출발", desc: "영도본점/부산역점에서 기념품 챙겨 안전하게 귀가하세요! (사하구 해주냉면은 자차 이동 시 대안 코스)", map: "삼진어묵 부산역점" }
+    ]
+  }
+};
+
+const SPOTS = [
+  // SBS 생활의 달인 1046회 - 부산 노포 덕후 안성용 달인 6선
+  { name: "송헌집 (민락동·광안리)", areas: ["dalin", "haeundae"], tag: "노포 달인 · 미쉐린", tone: "green", mustOrder: "갈비살 떡갈비(350g) + 살치살 떡갈비(320g) 각 35,000원 — 1개씩 다르게 시켜 나눠 먹기! 명란젓·양념깻잎 올려 먹으면 별미.", desc: "2026 미쉐린 빕 구르망! 된장찌개·말차아이스크림까지 한 상. 11:00~20:00 (BT 15~17시, L.O 19:20, 수 휴무). 현장 캐치테이블 16:30 / 온라인 17:00, 유아의자 있음. 추천: Day 2 저녁!", map: "부산 수영구 민락로19번길 18 송헌집", tel: "051-711-4648" },
+  { name: "이재모피자 본점 (광복동)", areas: ["dalin", "nampo"], tag: "노포 달인 · 웨이팅", tone: "green", mustOrder: "이재모치즈크러스트 피자(S 25,000 / L 29,000원) + 히든 메뉴 김치볶음밥(11,000원) 필수! 달인이 피자보다 맛있다고 꼽은 메뉴예요.", desc: "30년+ 부산 최강 웨이팅 피자집. 월~금 10:00~21:00 (토 09:30 오픈, 일 휴무, 주차 불가). 추천: Day 3 점심!", map: "부산 중구 광복중앙로 31 이재모피자 본점", tel: "051-255-9494" },
+  { name: "돌고래순두부 (국제시장 2층)", areas: ["dalin", "nampo"], tag: "노포 달인 · 45년", tone: "green", mustOrder: "순두부백반(9,000원) + 아이용 된장찌개백반(9,000원)! 걸쭉한 순두부 국물은 대접에 밥 비벼 겉절이 올려 먹기(낙지볶음 13,000원 추가 가능).", desc: "1982년 개업 1세대 노포. 돼지고기 갈아넣은 진한 국물. 매일 07:00~21:00 (L.O 20:30, 연중무휴). 추천: Day 3 아침!", map: "부산 중구 중구로40번길 15 돌고래순두부", tel: "051-246-1825" },
+  { name: "지우분식 (동래구 온천동)", areas: ["dalin", "dongnae"], tag: "노포 달인 · 돈까스", tone: "green", mustOrder: "어른은 고추돈까스(아삭이 13,000 / 매운맛 14,000원, 유린기풍 새콤달콤!), 재준이는 화이트소스·기본 돈까스(10,500~12,000원) + 쌀떡볶이!", desc: "09:00~21:00 (L.O 20:15, 수 휴무, 상가 지하주차). 꼬마김밥도 인기. 추천: Day 2 점심!", map: "부산 동래구 온천장로65번길 9 지우분식", tel: "051-557-2556" },
+  { name: "해주냉면 (사하구 괴정동)", areas: ["dalin", "dongnae"], tag: "노포 달인 · 60년", tone: "green", mustOrder: "평양식 물냉면 + 함흥식 비빔냉면(가오리회무침!) 둘 다 시켜 나눠 먹기! 처음 나오는 따뜻한 온육수랑 만두 조합도 좋아요.", desc: "1962년 개업 3대째 노포. 11:30~21:00 (2·4째주 월 휴무). 자차 이동 시 들르기 좋아요.", map: "부산 사하구 낙동대로324번길 5 해주냉면", tel: "051-291-4841" },
+  { name: "백객도 (동래구 금정마을)", areas: ["dalin", "dongnae"], tag: "달인 · 3시간 영업", tone: "amber", mustOrder: "계란프라이 올라간 간짜장(5,000원) 1순위! 볶음밥(5,000원)·옛날 탕수육(20,000원)도 가성비 최고예요.", desc: "하루 딱 3시간(11:00~14:00, 화·수 휴무) 영업! 2026년 10월 임시휴업 안내가 있어 방문 전 전화 확인 필수!", map: "부산 동래구 금정마을로 70 백객도", tel: "051-554-5873" },
+
+  // 여행톡톡 - 부산 가볼 만한 곳 BEST 7
+  { name: "오륙도 해맞이공원 & 스카이워크", areas: ["best7", "haeundae"], tag: "BEST 7 · 절벽 뷰", tone: "blue", desc: "절벽 위 투명 유리바닥 스카이워크와 시원한 바다 산책로! 1/1 강풍 시엔 짧게 다녀오세요.", map: "부산 오륙도 스카이워크" },
+  { name: "국립해양박물관 (영도)", areas: ["best7", "indoor", "nampo"], tag: "BEST 7 · 실내", tone: "amber", desc: "국내 최대 해양 전문 박물관(무료). 실물 축소 선박 모형·수족관·디지털 체험 전시! 비·한파 대비 최고예요.", map: "부산 국립해양박물관" },
+  { name: "해운대 블루라인파크", areas: ["best7", "haeundae"], tag: "BEST 7 · 필수", tone: "blue", desc: "미포~청사포~송정 해변열차·스카이캡슐. 바다 바로 옆을 달려서 재준이가 좋아할 코스예요.", map: "해운대 블루라인파크 미포정거장" },
+  { name: "해동용궁사 (기장)", areas: ["best7", "haeundae"], tag: "BEST 7 · 해돋이", tone: "blue", desc: "바다 절벽 위 사찰과 108계단. 부산 대표 일출 명소지만 1/1 새벽은 강풍·인파 주의! 낮 방문도 멋져요.", map: "부산 해동용궁사" },
+  { name: "송도해상케이블카", areas: ["best7", "nampo"], tag: "BEST 7 · 크리스탈", tone: "blue", desc: "바다 위 왕복 약 1.6km 케이블카! 바닥이 투명한 크리스탈 캐빈이 인기. 강풍 시 운행 여부 확인하세요.", map: "부산 송도해상케이블카" },
+  { name: "부평깡통시장 & 야시장", areas: ["best7", "nampo"], tag: "BEST 7 · 먹거리", tone: "green", mustOrder: "씨앗호떡 · 유부주머니 · 부산어묵 · 떡볶이 (저녁 야시장 강추!)", desc: "국제시장 바로 옆! 저녁엔 활기찬 야시장으로 변신해요.", map: "부산 부평깡통시장" },
+  { name: "흰여울문화마을 (영도)", areas: ["best7", "nampo"], tag: "BEST 7 · 산책로", tone: "blue", desc: "영도 절벽 위 흰 벽 골목과 해안 산책로. 영화 '변호인'·'범죄와의 전쟁' 촬영지로 사진 찍기 좋아요.", map: "부산 흰여울문화마을" },
+
+  // 기존 보조 스팟
+  { name: "광안리해수욕장", areas: ["haeundae"], tag: "야경", tone: "plain", desc: "광안대교 야경 산책 & 오션뷰 카페가 몰려 있는 곳.", map: "광안리해수욕장" },
+  { name: "씨라이프 부산아쿠아리움", areas: ["indoor", "haeundae"], tag: "실내 추천", tone: "amber", desc: "해운대 지하 실내. 상어 터널·펭귄 등 2시간 코스.", map: "씨라이프 부산아쿠아리움" },
+  { name: "신세계백화점 센텀시티점", areas: ["indoor", "haeundae"], tag: "실내·휴식", tone: "amber", desc: "추울 때 식사·카페·쇼핑을 한 번에 해결하기 좋아요.", map: "신세계백화점 센텀시티점" },
+  { name: "삼진어묵 (영도본점/부산역점)", areas: ["nampo"], tag: "기념품", tone: "plain", desc: "귀가길 선물·간식 픽업 1순위.", map: "삼진어묵 부산역점" }
+];
+
+const DEFAULT_PACK = [
+  { id: "p-1", text: "핫팩 넉넉하게 (1/1 새벽 -7°C 강풍 대비)" },
+  { id: "p-2", text: "귀마개·비니·목도리·장갑 (재준이 것 필수!)" },
+  { id: "p-3", text: "두꺼운 롱패딩 & 방풍 외투" },
+  { id: "p-4", text: "휴대용 보조배터리 & 충전 케이블" },
+  { id: "p-5", text: "재준이 간식·물병·멀미약(기차/차량 이동)" },
+  { id: "p-6", text: "작은 접이식 우산 (12/31 오후 이슬비 대비)" },
+  { id: "p-7", text: "신분증·숙소 예약 확인서·상비약/밴드" }
+];
+
+let curTab = sessionStorage.getItem("busan:tab") || "plan";
+let curDay = Number(sessionStorage.getItem("busan:day") || "1");
+let curArea = sessionStorage.getItem("busan:area") || "all";
+
+function lsGet(k, fallback = "") {
+  try { const v = localStorage.getItem(k); return v === null ? fallback : v; } catch { return fallback; }
+}
+function lsSet(k, v) {
+  try { localStorage.setItem(k, v); } catch {}
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function naverUrl(q) {
+  return "https://m.map.naver.com/search2/search.naver?query=" + encodeURIComponent(q);
+}
+
+function getCustomStops(day) {
+  try { return JSON.parse(lsGet("busan:custom:" + day, "[]")) || []; } catch { return []; }
+}
+function setCustomStops(day, arr) {
+  lsSet("busan:custom:" + day, JSON.stringify(arr));
+}
+function getCustomPack() {
+  try { return JSON.parse(lsGet("busan:pack:custom", "[]")) || []; } catch { return []; }
+}
+function setCustomPack(arr) {
+  lsSet("busan:pack:custom", JSON.stringify(arr));
+}
+
+function updateProgress() {
+  let total = 0, done = 0;
+  [1, 2, 3].forEach(d => {
+    DAYS[d].stops.forEach(s => {
+      total++;
+      if (lsGet("busan:done:" + s.id) === "1") done++;
+    });
+    getCustomStops(d).forEach(s => {
+      total++;
+      if (lsGet("busan:done:" + s.id) === "1") done++;
+    });
+  });
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById("progressBar").style.width = pct + "%";
+  document.getElementById("progressLabel").textContent = `${done} / ${total} 완료`;
+}
+
+function renderDay() {
+  const d = DAYS[curDay];
+  const card = document.getElementById("dayCard");
+  const rows = d.stops.map(s => {
+    const isDone = lsGet("busan:done:" + s.id) === "1";
+    return `
+      <div class="stop-row ${isDone ? "done" : ""}" data-done-id="${esc(s.id)}">
+        <div class="chk">${isDone ? "✓" : ""}</div>
+        <div class="stop-body">
+          <div class="stop-meta">
+            <span class="stop-time">${esc(s.time)}</span>
+            <span class="tag ${esc(s.tone)}">${esc(s.tag)}</span>
+          </div>
+          <div class="stop-title">${esc(s.title)}</div>
+          <div class="stop-desc">${esc(s.desc)}</div>
+          <div class="stop-actions">
+            <a class="map-link" target="_blank" rel="noopener" href="${esc(naverUrl(s.map))}">지도 열기 ↗</a>
+          </div>
+        </div>
+      </div>`;
+  }).join("");
+
+  card.innerHTML = `
+    <div class="card-head">
+      <h2 class="card-title">${esc(d.title)}</h2>
+      <span class="tag ${esc(d.badgeTone)}">${esc(d.badge)}</span>
+    </div>
+    <p class="card-sub">${esc(d.sub)}</p>
+    <div class="notice">${d.notice}</div>
+    <div class="item-list">${rows}</div>
+  `;
+
+  card.querySelectorAll(".map-link").forEach(a => {
+    a.addEventListener("click", e => e.stopPropagation());
+  });
+  card.querySelectorAll(".stop-row").forEach(el => {
+    el.addEventListener("click", () => {
+      const id = el.dataset.doneId;
+      const next = lsGet("busan:done:" + id) === "1" ? "0" : "1";
+      lsSet("busan:done:" + id, next);
+      renderDay();
+      updateProgress();
+    });
+  });
+
+  // custom stops for current day
+  const clist = document.getElementById("customList");
+  const carr = getCustomStops(curDay);
+  clist.innerHTML = carr.map((s, idx) => {
+    const isDone = lsGet("busan:done:" + s.id) === "1";
+    return `
+      <div class="stop-row ${isDone ? "done" : ""}" data-done-id="${esc(s.id)}">
+        <div class="chk">${isDone ? "✓" : ""}</div>
+        <div class="stop-body">
+          <div class="stop-meta"><span class="stop-time">${esc(s.time || "시간 자유")}</span><span class="tag plain">직접 추가</span></div>
+          <div class="stop-title">${esc(s.title)}</div>
+          <div class="stop-actions">
+            <a class="map-link" target="_blank" rel="noopener" href="${esc(naverUrl("부산 " + s.title))}">지도 검색 ↗</a>
+          </div>
+        </div>
+        <button class="btn-del" data-del-idx="${idx}" aria-label="삭제">✕</button>
+      </div>`;
+  }).join("");
+
+  clist.querySelectorAll(".map-link").forEach(a => a.addEventListener("click", e => e.stopPropagation()));
+  clist.querySelectorAll(".btn-del").forEach(b => b.addEventListener("click", e => {
+    e.stopPropagation();
+    const idx = Number(b.dataset.delIdx);
+    const next = getCustomStops(curDay).filter((_, i) => i !== idx);
+    setCustomStops(curDay, next);
+    renderDay();
+    updateProgress();
+  }));
+  clist.querySelectorAll(".stop-row").forEach(el => el.addEventListener("click", () => {
+    const id = el.dataset.doneId;
+    lsSet("busan:done:" + id, lsGet("busan:done:" + id) === "1" ? "0" : "1");
+    renderDay();
+    updateProgress();
+  }));
+}
+
+function renderSpots() {
+  const grid = document.getElementById("spotGrid");
+  const list = curArea === "all" ? SPOTS : SPOTS.filter(s => (s.areas || [s.area]).includes(curArea));
+  grid.innerHTML = list.map(s => `
+    <div class="spot-card">
+      <div class="spot-top">
+        <span class="spot-name">${esc(s.name)}</span>
+        <span class="tag ${esc(s.tone)}">${esc(s.tag)}</span>
+      </div>
+      <div class="spot-desc">${esc(s.desc)}</div>
+      ${s.mustOrder ? `<div class="spot-menu"><strong>추천 주문</strong> ${esc(s.mustOrder)}</div>` : ""}
+      <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;">
+        <a class="map-link" target="_blank" rel="noopener" href="${esc(naverUrl(s.map || ("부산 " + s.name)))}">네이버 지도 ↗</a>
+        ${s.tel ? `<a class="map-link" href="tel:${esc(s.tel)}">전화 ${esc(s.tel)}</a>` : ""}
+      </div>
+    </div>`).join("");
+}
+
+function renderPack() {
+  const list = document.getElementById("packList");
+  const all = [...DEFAULT_PACK, ...getCustomPack()];
+  list.innerHTML = all.map(item => {
+    const isDone = lsGet("busan:pack:" + item.id) === "1";
+    const isCustom = item.id.startsWith("pc-");
+    return `
+      <div class="check-row ${isDone ? "done" : ""}" data-pid="${esc(item.id)}">
+        <div class="chk">${isDone ? "✓" : ""}</div>
+        <div class="check-text">${esc(item.text)}</div>
+        ${isCustom ? `<button class="btn-del" data-pdel="${esc(item.id)}" aria-label="삭제">✕</button>` : ""}
+      </div>`;
+  }).join("");
+
+  list.querySelectorAll(".check-row").forEach(el => el.addEventListener("click", () => {
+    const id = el.dataset.pid;
+    lsSet("busan:pack:" + id, lsGet("busan:pack:" + id) === "1" ? "0" : "1");
+    renderPack();
+  }));
+  list.querySelectorAll("[data-pdel]").forEach(b => b.addEventListener("click", e => {
+    e.stopPropagation();
+    const id = b.dataset.pdel;
+    setCustomPack(getCustomPack().filter(x => x.id !== id));
+    renderPack();
+  }));
+}
+
+function switchTab(tab) {
+  curTab = tab;
+  sessionStorage.setItem("busan:tab", tab);
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  ["plan", "spots", "pack"].forEach(t => {
+    document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+  });
+}
+
+document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+document.querySelectorAll("#dayChips .chip").forEach(c => c.addEventListener("click", () => {
+  curDay = Number(c.dataset.day);
+  sessionStorage.setItem("busan:day", String(curDay));
+  document.querySelectorAll("#dayChips .chip").forEach(x => x.classList.toggle("active", x === c));
+  renderDay();
+}));
+document.querySelectorAll("#spotChips .chip").forEach(c => c.addEventListener("click", () => {
+  curArea = c.dataset.area;
+  sessionStorage.setItem("busan:area", curArea);
+  document.querySelectorAll("#spotChips .chip").forEach(x => x.classList.toggle("active", x === c));
+  renderSpots();
+}));
+
+document.getElementById("addCustomBtn").addEventListener("click", () => {
+  const titleEl = document.getElementById("customTitle");
+  const timeEl = document.getElementById("customTime");
+  const title = titleEl.value.trim();
+  if (!title) return;
+  const arr = getCustomStops(curDay);
+  arr.push({ id: "c-" + Date.now(), time: timeEl.value.trim(), title });
+  setCustomStops(curDay, arr);
+  titleEl.value = "";
+  timeEl.value = "";
+  renderDay();
+  updateProgress();
+});
+
+document.getElementById("addPackBtn").addEventListener("click", () => {
+  const el = document.getElementById("packInput");
+  const text = el.value.trim();
+  if (!text) return;
+  const arr = getCustomPack();
+  arr.push({ id: "pc-" + Date.now(), text });
+  setCustomPack(arr);
+  el.value = "";
+  renderPack();
+});
+
+const memoEl = document.getElementById("tripMemo");
+memoEl.value = lsGet("busan:memo", "");
+memoEl.addEventListener("input", () => lsSet("busan:memo", memoEl.value));
+
+// Init
+document.querySelectorAll("#dayChips .chip").forEach(x => x.classList.toggle("active", Number(x.dataset.day) === curDay));
+document.querySelectorAll("#spotChips .chip").forEach(x => x.classList.toggle("active", x.dataset.area === curArea));
+switchTab(curTab);
+renderDay();
+renderSpots();
+renderPack();
+updateProgress();
+</script>
+</body>
+</html>
