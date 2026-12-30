@@ -388,6 +388,67 @@ body {
   font-size: 13px;
   line-height: 1.45;
 }
+
+.loc-bar {
+  background: var(--surface, #fff);
+  border: 1px solid var(--line, #e2e8f0);
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.loc-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.loc-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #0284c7;
+  color: #fff;
+}
+.loc-btn.secondary {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+.loc-btn.secondary.active {
+  background: #0f172a;
+  color: #fff;
+}
+.loc-select {
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 12px;
+  background: #fff;
+  color: #0f172a;
+}
+.loc-status {
+  font-size: 12px;
+  color: var(--quiet, #64748b);
+  line-height: 1.4;
+}
+.dist-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 .spot-menu strong {
   color: var(--green);
 }
@@ -555,6 +616,21 @@ textarea.field {
 
   <!-- TAB 2: 맛집·코스 -->
   <section id="tab-spots" class="hidden">
+    <div class="loc-bar" id="locBar">
+      <div class="loc-row">
+        <button type="button" class="loc-btn" id="gpsBtn">📍 현재 위치로 거리 보기</button>
+        <button type="button" class="loc-btn secondary" id="sortDistBtn">가까운 순 정렬</button>
+        <select class="loc-select" id="presetLoc" aria-label="기준 위치 직접 선택">
+          <option value="">또는 기준 동네 선택</option>
+          <option value="haeundae">해운대해수욕장</option>
+          <option value="gwangalli">광안리해수욕장</option>
+          <option value="nampo">남포·국제시장</option>
+          <option value="busanstation">부산역</option>
+          <option value="dongnae">동래·온천장</option>
+        </select>
+      </div>
+      <div class="loc-status" id="locStatus">버튼을 누르면 현재 위치(직선거리) 기준으로 몇 km 떨어져 있는지 각 카드에 표시돼요.</div>
+    </div>
     <div class="day-chips" id="spotChips">
       <button class="chip active" data-area="all">전체</button>
       <button class="chip" data-area="dalin">노포 달인 6선</button>
@@ -687,27 +763,27 @@ const DAYS = {
 
 const SPOTS = [
   // SBS 생활의 달인 1046회 - 부산 노포 덕후 안성용 달인 6선
-  { name: "송헌집 (민락동·광안리)", areas: ["dalin", "haeundae"], tag: "노포 달인 · 미쉐린", tone: "green", mustOrder: "갈비살 떡갈비(350g) + 살치살 떡갈비(320g) 각 35,000원 — 1개씩 다르게 시켜 나눠 먹기! 명란젓·양념깻잎 올려 먹으면 별미.", desc: "2026 미쉐린 빕 구르망! 된장찌개·말차아이스크림까지 한 상. 11:00~20:00 (BT 15~17시, L.O 19:20, 수 휴무). 현장 캐치테이블 16:30 / 온라인 17:00, 유아의자 있음. 추천: Day 2 저녁!", map: "부산 수영구 민락로19번길 18 송헌집", tel: "051-711-4648" },
-  { name: "이재모피자 본점 (광복동)", areas: ["dalin", "nampo"], tag: "노포 달인 · 웨이팅", tone: "green", mustOrder: "이재모치즈크러스트 피자(S 25,000 / L 29,000원) + 히든 메뉴 김치볶음밥(11,000원) 필수! 달인이 피자보다 맛있다고 꼽은 메뉴예요.", desc: "30년+ 부산 최강 웨이팅 피자집. 월~금 10:00~21:00 (토 09:30 오픈, 일 휴무, 주차 불가). 추천: Day 3 점심!", map: "부산 중구 광복중앙로 31 이재모피자 본점", tel: "051-255-9494" },
-  { name: "돌고래순두부 (국제시장 2층)", areas: ["dalin", "nampo"], tag: "노포 달인 · 45년", tone: "green", mustOrder: "순두부백반(9,000원) + 아이용 된장찌개백반(9,000원)! 걸쭉한 순두부 국물은 대접에 밥 비벼 겉절이 올려 먹기(낙지볶음 13,000원 추가 가능).", desc: "1982년 개업 1세대 노포. 돼지고기 갈아넣은 진한 국물. 매일 07:00~21:00 (L.O 20:30, 연중무휴). 추천: Day 3 아침!", map: "부산 중구 중구로40번길 15 돌고래순두부", tel: "051-246-1825" },
-  { name: "지우분식 (동래구 온천동)", areas: ["dalin", "dongnae"], tag: "노포 달인 · 돈까스", tone: "green", mustOrder: "어른은 고추돈까스(아삭이 13,000 / 매운맛 14,000원, 유린기풍 새콤달콤!), 재준이는 화이트소스·기본 돈까스(10,500~12,000원) + 쌀떡볶이!", desc: "09:00~21:00 (L.O 20:15, 수 휴무, 상가 지하주차). 꼬마김밥도 인기. 추천: Day 2 점심!", map: "부산 동래구 온천장로65번길 9 지우분식", tel: "051-557-2556" },
-  { name: "해주냉면 (사하구 괴정동)", areas: ["dalin", "dongnae"], tag: "노포 달인 · 60년", tone: "green", mustOrder: "평양식 물냉면 + 함흥식 비빔냉면(가오리회무침!) 둘 다 시켜 나눠 먹기! 처음 나오는 따뜻한 온육수랑 만두 조합도 좋아요.", desc: "1962년 개업 3대째 노포. 11:30~21:00 (2·4째주 월 휴무). 자차 이동 시 들르기 좋아요.", map: "부산 사하구 낙동대로324번길 5 해주냉면", tel: "051-291-4841" },
-  { name: "백객도 (동래구 금정마을)", areas: ["dalin", "dongnae"], tag: "달인 · 3시간 영업", tone: "amber", mustOrder: "계란프라이 올라간 간짜장(5,000원) 1순위! 볶음밥(5,000원)·옛날 탕수육(20,000원)도 가성비 최고예요.", desc: "하루 딱 3시간(11:00~14:00, 화·수 휴무) 영업! 2026년 10월 임시휴업 안내가 있어 방문 전 전화 확인 필수!", map: "부산 동래구 금정마을로 70 백객도", tel: "051-554-5873" },
+  { name: "송헌집 (민락동·광안리)", lat: 35.1567, lng: 129.12173, areas: ["dalin", "haeundae"], tag: "노포 달인 · 미쉐린", tone: "green", mustOrder: "갈비살 떡갈비(350g) + 살치살 떡갈비(320g) 각 35,000원 — 1개씩 다르게 시켜 나눠 먹기! 명란젓·양념깻잎 올려 먹으면 별미.", desc: "2026 미쉐린 빕 구르망! 된장찌개·말차아이스크림까지 한 상. 11:00~20:00 (BT 15~17시, L.O 19:20, 수 휴무). 현장 캐치테이블 16:30 / 온라인 17:00, 유아의자 있음. 추천: Day 2 저녁!", map: "부산 수영구 민락로19번길 18 송헌집", tel: "051-711-4648" },
+  { name: "이재모피자 본점 (광복동)", lat: 35.101, lng: 129.03102, areas: ["dalin", "nampo"], tag: "노포 달인 · 웨이팅", tone: "green", mustOrder: "이재모치즈크러스트 피자(S 25,000 / L 29,000원) + 히든 메뉴 김치볶음밥(11,000원) 필수! 달인이 피자보다 맛있다고 꼽은 메뉴예요.", desc: "30년+ 부산 최강 웨이팅 피자집. 월~금 10:00~21:00 (토 09:30 오픈, 일 휴무, 주차 불가). 추천: Day 3 점심!", map: "부산 중구 광복중앙로 31 이재모피자 본점", tel: "051-255-9494" },
+  { name: "돌고래순두부 (국제시장 2층)", lat: 35.10143, lng: 129.0297, areas: ["dalin", "nampo"], tag: "노포 달인 · 45년", tone: "green", mustOrder: "순두부백반(9,000원) + 아이용 된장찌개백반(9,000원)! 걸쭉한 순두부 국물은 대접에 밥 비벼 겉절이 올려 먹기(낙지볶음 13,000원 추가 가능).", desc: "1982년 개업 1세대 노포. 돼지고기 갈아넣은 진한 국물. 매일 07:00~21:00 (L.O 20:30, 연중무휴). 추천: Day 3 아침!", map: "부산 중구 중구로40번길 15 돌고래순두부", tel: "051-246-1825" },
+  { name: "지우분식 (동래구 온천동)", lat: 35.21323, lng: 129.06569, areas: ["dalin", "dongnae"], tag: "노포 달인 · 돈까스", tone: "green", mustOrder: "어른은 고추돈까스(아삭이 13,000 / 매운맛 14,000원, 유린기풍 새콤달콤!), 재준이는 화이트소스·기본 돈까스(10,500~12,000원) + 쌀떡볶이!", desc: "09:00~21:00 (L.O 20:15, 수 휴무, 상가 지하주차). 꼬마김밥도 인기. 추천: Day 2 점심!", map: "부산 동래구 온천장로65번길 9 지우분식", tel: "051-557-2556" },
+  { name: "해주냉면 (사하구 괴정동)", lat: 35.10073, lng: 128.98211, areas: ["dalin", "dongnae"], tag: "노포 달인 · 60년", tone: "green", mustOrder: "평양식 물냉면 + 함흥식 비빔냉면(가오리회무침!) 둘 다 시켜 나눠 먹기! 처음 나오는 따뜻한 온육수랑 만두 조합도 좋아요.", desc: "1962년 개업 3대째 노포. 11:30~21:00 (2·4째주 월 휴무). 자차 이동 시 들르기 좋아요.", map: "부산 사하구 낙동대로324번길 5 해주냉면", tel: "051-291-4841" },
+  { name: "백객도 (동래구 금정마을)", lat: 35.21249, lng: 129.06255, areas: ["dalin", "dongnae"], tag: "달인 · 3시간 영업", tone: "amber", mustOrder: "계란프라이 올라간 간짜장(5,000원) 1순위! 볶음밥(5,000원)·옛날 탕수육(20,000원)도 가성비 최고예요.", desc: "하루 딱 3시간(11:00~14:00, 화·수 휴무) 영업! 2026년 10월 임시휴업 안내가 있어 방문 전 전화 확인 필수!", map: "부산 동래구 금정마을로 70 백객도", tel: "051-554-5873" },
 
   // 여행톡톡 - 부산 가볼 만한 곳 BEST 7
-  { name: "오륙도 해맞이공원 & 스카이워크", areas: ["best7", "haeundae"], tag: "BEST 7 · 절벽 뷰", tone: "blue", desc: "절벽 위 투명 유리바닥 스카이워크와 시원한 바다 산책로! 1/1 강풍 시엔 짧게 다녀오세요.", map: "부산 오륙도 스카이워크" },
-  { name: "국립해양박물관 (영도)", areas: ["best7", "indoor", "nampo"], tag: "BEST 7 · 실내", tone: "amber", desc: "국내 최대 해양 전문 박물관(무료). 실물 축소 선박 모형·수족관·디지털 체험 전시! 비·한파 대비 최고예요.", map: "부산 국립해양박물관" },
-  { name: "해운대 블루라인파크", areas: ["best7", "haeundae"], tag: "BEST 7 · 필수", tone: "blue", desc: "미포~청사포~송정 해변열차·스카이캡슐. 바다 바로 옆을 달려서 재준이가 좋아할 코스예요.", map: "해운대 블루라인파크 미포정거장" },
-  { name: "해동용궁사 (기장)", areas: ["best7", "haeundae"], tag: "BEST 7 · 해돋이", tone: "blue", desc: "바다 절벽 위 사찰과 108계단. 부산 대표 일출 명소지만 1/1 새벽은 강풍·인파 주의! 낮 방문도 멋져요.", map: "부산 해동용궁사" },
-  { name: "송도해상케이블카", areas: ["best7", "nampo"], tag: "BEST 7 · 크리스탈", tone: "blue", desc: "바다 위 왕복 약 1.6km 케이블카! 바닥이 투명한 크리스탈 캐빈이 인기. 강풍 시 운행 여부 확인하세요.", map: "부산 송도해상케이블카" },
-  { name: "부평깡통시장 & 야시장", areas: ["best7", "nampo"], tag: "BEST 7 · 먹거리", tone: "green", mustOrder: "씨앗호떡 · 유부주머니 · 부산어묵 · 떡볶이 (저녁 야시장 강추!)", desc: "국제시장 바로 옆! 저녁엔 활기찬 야시장으로 변신해요.", map: "부산 부평깡통시장" },
-  { name: "흰여울문화마을 (영도)", areas: ["best7", "nampo"], tag: "BEST 7 · 산책로", tone: "blue", desc: "영도 절벽 위 흰 벽 골목과 해안 산책로. 영화 '변호인'·'범죄와의 전쟁' 촬영지로 사진 찍기 좋아요.", map: "부산 흰여울문화마을" },
+  { name: "오륙도 해맞이공원 & 스카이워크", lat: 35.10057, lng: 129.12473, areas: ["best7", "haeundae"], tag: "BEST 7 · 절벽 뷰", tone: "blue", desc: "절벽 위 투명 유리바닥 스카이워크와 시원한 바다 산책로! 1/1 강풍 시엔 짧게 다녀오세요.", map: "부산 오륙도 스카이워크" },
+  { name: "국립해양박물관 (영도)", lat: 35.07865, lng: 129.08026, areas: ["best7", "indoor", "nampo"], tag: "BEST 7 · 실내", tone: "amber", desc: "국내 최대 해양 전문 박물관(무료). 실물 축소 선박 모형·수족관·디지털 체험 전시! 비·한파 대비 최고예요.", map: "부산 국립해양박물관" },
+  { name: "해운대 블루라인파크", lat: 35.15821, lng: 129.17285, areas: ["best7", "haeundae"], tag: "BEST 7 · 필수", tone: "blue", desc: "미포~청사포~송정 해변열차·스카이캡슐. 바다 바로 옆을 달려서 재준이가 좋아할 코스예요.", map: "해운대 블루라인파크 미포정거장" },
+  { name: "해동용궁사 (기장)", lat: 35.18843, lng: 129.22298, areas: ["best7", "haeundae"], tag: "BEST 7 · 해돋이", tone: "blue", desc: "바다 절벽 위 사찰과 108계단. 부산 대표 일출 명소지만 1/1 새벽은 강풍·인파 주의! 낮 방문도 멋져요.", map: "부산 해동용궁사" },
+  { name: "송도해상케이블카", lat: 35.06892, lng: 129.02202, areas: ["best7", "nampo"], tag: "BEST 7 · 크리스탈", tone: "blue", desc: "바다 위 왕복 약 1.6km 케이블카! 바닥이 투명한 크리스탈 캐빈이 인기. 강풍 시 운행 여부 확인하세요.", map: "부산 송도해상케이블카" },
+  { name: "부평깡통시장 & 야시장", lat: 35.10131, lng: 129.02582, areas: ["best7", "nampo"], tag: "BEST 7 · 먹거리", tone: "green", mustOrder: "씨앗호떡 · 유부주머니 · 부산어묵 · 떡볶이 (저녁 야시장 강추!)", desc: "국제시장 바로 옆! 저녁엔 활기찬 야시장으로 변신해요.", map: "부산 부평깡통시장" },
+  { name: "흰여울문화마을 (영도)", lat: 35.0774, lng: 129.04565, areas: ["best7", "nampo"], tag: "BEST 7 · 산책로", tone: "blue", desc: "영도 절벽 위 흰 벽 골목과 해안 산책로. 영화 '변호인'·'범죄와의 전쟁' 촬영지로 사진 찍기 좋아요.", map: "부산 흰여울문화마을" },
 
   // 기존 보조 스팟
-  { name: "광안리해수욕장", areas: ["haeundae"], tag: "야경", tone: "plain", desc: "광안대교 야경 산책 & 오션뷰 카페가 몰려 있는 곳.", map: "광안리해수욕장" },
-  { name: "씨라이프 부산아쿠아리움", areas: ["indoor", "haeundae"], tag: "실내 추천", tone: "amber", desc: "해운대 지하 실내. 상어 터널·펭귄 등 2시간 코스.", map: "씨라이프 부산아쿠아리움" },
-  { name: "신세계백화점 센텀시티점", areas: ["indoor", "haeundae"], tag: "실내·휴식", tone: "amber", desc: "추울 때 식사·카페·쇼핑을 한 번에 해결하기 좋아요.", map: "신세계백화점 센텀시티점" },
-  { name: "삼진어묵 (영도본점/부산역점)", areas: ["nampo"], tag: "기념품", tone: "plain", desc: "귀가길 선물·간식 픽업 1순위.", map: "삼진어묵 부산역점" }
+  { name: "광안리해수욕장", lat: 35.15089, lng: 129.11678, areas: ["haeundae"], tag: "야경", tone: "plain", desc: "광안대교 야경 산책 & 오션뷰 카페가 몰려 있는 곳.", map: "광안리해수욕장" },
+  { name: "씨라이프 부산아쿠아리움", lat: 35.15934, lng: 129.16101, areas: ["indoor", "haeundae"], tag: "실내 추천", tone: "amber", desc: "해운대 지하 실내. 상어 터널·펭귄 등 2시간 코스.", map: "씨라이프 부산아쿠아리움" },
+  { name: "신세계백화점 센텀시티점", lat: 35.16876, lng: 129.12964, areas: ["indoor", "haeundae"], tag: "실내·휴식", tone: "amber", desc: "추울 때 식사·카페·쇼핑을 한 번에 해결하기 좋아요.", map: "신세계백화점 센텀시티점" },
+  { name: "삼진어묵 (영도본점/부산역점)", lat: 35.11555, lng: 129.04259, areas: ["nampo"], tag: "기념품", tone: "plain", desc: "귀가길 선물·간식 픽업 1순위.", map: "삼진어묵 부산역점" }
 ];
 
 const DEFAULT_PACK = [
@@ -719,6 +795,73 @@ const DEFAULT_PACK = [
   { id: "p-6", text: "작은 접이식 우산 (12/31 오후 이슬비 대비)" },
   { id: "p-7", text: "신분증·숙소 예약 확인서·상비약/밴드" }
 ];
+
+
+const PRESET_COORDS = {
+  haeundae: { label: "해운대해수욕장", lat: 35.15869, lng: 129.16038 },
+  gwangalli: { label: "광안리해수욕장", lat: 35.15089, lng: 129.11678 },
+  nampo: { label: "남포·국제시장", lat: 35.10143, lng: 129.02970 },
+  busanstation: { label: "부산역", lat: 35.11555, lng: 129.04259 },
+  dongnae: { label: "동래·온천장", lat: 35.21323, lng: 129.06569 }
+};
+const STOP_COORDS = {
+  "해운대해수욕장": [35.15869, 129.16038],
+  "해운대 돼지국밥 맛집": [35.15920, 129.16150],
+  "광안리해수욕장": [35.15089, 129.11678],
+  "광안리 편의점": [35.15310, 129.11860],
+  "부산 해동용궁사": [35.18843, 129.22298],
+  "해운대 블루라인파크 미포정거장": [35.15821, 129.17285],
+  "부산 동래 지우분식": [35.21323, 129.06569],
+  "부산 오륙도 스카이워크": [35.10057, 129.12473],
+  "부산 수영구 송헌집": [35.15670, 129.12173],
+  "부산 국제시장 돌고래순두부": [35.10143, 129.02970],
+  "부산 부평깡통시장": [35.10131, 129.02582],
+  "이재모피자 본점": [35.10100, 129.03102],
+  "부산 국립해양박물관": [35.07865, 129.08026],
+  "송도해상케이블카": [35.06892, 129.02202],
+  "삼진어묵 부산역점": [35.11555, 129.04259]
+};
+let userLoc = null;
+try {
+  const savedLoc = sessionStorage.getItem("busan:userLoc");
+  if (savedLoc) userLoc = JSON.parse(savedLoc);
+} catch {}
+let sortByDist = sessionStorage.getItem("busan:sortDist") === "1";
+
+function calcDistKm(lat1, lon1, lat2, lon2) {
+  const R = 6371;
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLon = (lon2 - lon1) * Math.PI / 180;
+  const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+    Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+function fmtDist(km) {
+  if (km == null || !isFinite(km)) return "";
+  return km < 1 ? Math.round(km * 1000) + " m" : km.toFixed(1) + " km";
+}
+function spotDistKm(s) {
+  if (!userLoc || s.lat == null || s.lng == null) return null;
+  return calcDistKm(userLoc.lat, userLoc.lng, s.lat, s.lng);
+}
+function stopDistKm(mapKey) {
+  if (!userLoc || !mapKey || !STOP_COORDS[mapKey]) return null;
+  const [lat, lng] = STOP_COORDS[mapKey];
+  return calcDistKm(userLoc.lat, userLoc.lng, lat, lng);
+}
+function updateLocUi() {
+  const statusEl = document.getElementById("locStatus");
+  const sortBtn = document.getElementById("sortDistBtn");
+  if (sortBtn) sortBtn.classList.toggle("active", sortByDist);
+  if (!statusEl) return;
+  if (userLoc) {
+    const acc = userLoc.acc ? ` · 오차 약 ${Math.round(userLoc.acc)}m` : "";
+    statusEl.textContent = `기준: ${userLoc.label}${acc} (직선거리 · 실제 도로 거리는 조금 더 길어요)`;
+  } else {
+    statusEl.textContent = "버튼을 누르면 현재 위치(직선거리) 기준으로 몇 km 떨어져 있는지 각 카드에 표시돼요.";
+  }
+}
 
 let curTab = sessionStorage.getItem("busan:tab") || "plan";
 let curDay = Number(sessionStorage.getItem("busan:day") || "1");
@@ -869,7 +1012,8 @@ function renderDay() {
 
 function renderSpots() {
   const grid = document.getElementById("spotGrid");
-  const list = curArea === "all" ? SPOTS : SPOTS.filter(s => (s.areas || [s.area]).includes(curArea));
+  let list = curArea === "all" ? [...SPOTS] : SPOTS.filter(s => (s.areas || [s.area]).includes(curArea));
+  if (sortByDist && userLoc) list.sort((a, b) => (spotDistKm(a) ?? 9999) - (spotDistKm(b) ?? 9999));
   grid.innerHTML = list.map(s => `
     <div class="spot-card">
       <div class="spot-top">
@@ -963,6 +1107,47 @@ document.getElementById("addPackBtn").addEventListener("click", () => {
 const memoEl = document.getElementById("tripMemo");
 memoEl.value = lsGet("busan:memo", "");
 memoEl.addEventListener("input", () => lsSet("busan:memo", memoEl.value));
+
+
+const gpsBtn = document.getElementById("gpsBtn");
+if (gpsBtn) gpsBtn.addEventListener("click", () => {
+  const statusEl = document.getElementById("locStatus");
+  if (!navigator.geolocation) {
+    if (statusEl) statusEl.textContent = "이 화면에서는 GPS를 바로 쓸 수 없어요. 오른쪽 '기준 동네 선택'을 눌러 주세요!";
+    return;
+  }
+  if (statusEl) statusEl.textContent = "현재 위치 확인 중이에요...";
+  navigator.geolocation.getCurrentPosition(pos => {
+    userLoc = { label: "현재 내 위치", lat: pos.coords.latitude, lng: pos.coords.longitude, acc: pos.coords.accuracy };
+    try { sessionStorage.setItem("busan:userLoc", JSON.stringify(userLoc)); } catch {}
+    const presetSel = document.getElementById("presetLoc");
+    if (presetSel) presetSel.value = "";
+    updateLocUi();
+    renderSpots();
+    renderDay();
+  }, err => {
+    if (statusEl) statusEl.textContent = "위치 권한이 꺼져 있거나 차단됐어요. 오른쪽 '기준 동네 선택'으로 거리 보기를 써 주세요!";
+  }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+});
+const sortDistBtn = document.getElementById("sortDistBtn");
+if (sortDistBtn) sortDistBtn.addEventListener("click", () => {
+  sortByDist = !sortByDist;
+  try { sessionStorage.setItem("busan:sortDist", sortByDist ? "1" : "0"); } catch {}
+  updateLocUi();
+  renderSpots();
+});
+const presetLoc = document.getElementById("presetLoc");
+if (presetLoc) presetLoc.addEventListener("change", () => {
+  const key = presetLoc.value;
+  if (!key || !PRESET_COORDS[key]) return;
+  const p = PRESET_COORDS[key];
+  userLoc = { label: p.label, lat: p.lat, lng: p.lng, acc: 0 };
+  try { sessionStorage.setItem("busan:userLoc", JSON.stringify(userLoc)); } catch {}
+  updateLocUi();
+  renderSpots();
+  renderDay();
+});
+updateLocUi();
 
 // Init
 document.querySelectorAll("#dayChips .chip").forEach(x => x.classList.toggle("active", Number(x.dataset.day) === curDay));
