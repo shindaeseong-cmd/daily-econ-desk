@@ -1194,11 +1194,18 @@ function renderDay() {
           <div class="stop-actions">
             <a class="map-link" href="${esc(naverAppUrl("부산 " + s.title))}">네이버지도 앱 ↗</a> <a class="map-link" target="_blank" rel="noopener" href="${esc(naverUrl("부산 " + s.title))}">웹 지도</a>
           </div>
+          <div class="cost-row">
+            <span class="cost-lbl">₩</span>
+            <input class="cost-input" type="text" inputmode="numeric" placeholder="금액 (원)" data-cost-id="${esc(s.id)}" value="${fmtNum(parseCost(lsGet('busan:cost:' + s.id)))}">
+            <span class="cost-unit">원</span>
+          </div>
         </div>
         <button class="btn-del" data-del-idx="${idx}" aria-label="삭제">✕</button>
       </div>`;
   }).join("");
 
+  bindCostInputs(clist);
+  updateCostSummary();
   clist.querySelectorAll(".map-link").forEach(a => a.addEventListener("click", e => e.stopPropagation()));
   clist.querySelectorAll(".btn-del").forEach(b => b.addEventListener("click", e => {
     e.stopPropagation();
