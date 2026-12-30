@@ -558,6 +558,53 @@ textarea.field {
 }
 .attrib a { color: var(--quiet); }
 .hidden { display: none !important; }
+
+/* === 여행 비용 / 가계부 === */
+.cost-summary {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px; padding: 10px 12px; margin: 10px 0 12px;
+  border-radius: 12px; background: rgba(14, 165, 233, 0.08);
+  border: 1px solid rgba(14, 165, 233, 0.22);
+  font-size: 13px; color: var(--ink, #0f172a);
+}
+.cost-summary .cs-item { display: flex; flex-direction: column; gap: 1px; }
+.cost-summary .cs-lbl { font-size: 11px; opacity: 0.72; }
+.cost-summary .cs-val { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; color: #0369a1; }
+.cost-summary .cs-val.total { color: #0f766e; }
+.cost-row {
+  display: flex; align-items: center; gap: 6px; margin-top: 8px;
+}
+.cost-lbl {
+  font-size: 13px; font-weight: 600; color: #0369a1; min-width: 14px;
+}
+.cost-input {
+  width: 138px; max-width: 55%; height: 34px; padding: 0 10px;
+  border-radius: 9px; border: 1px solid rgba(15, 23, 42, 0.16);
+  background: rgba(255, 255, 255, 0.92); color: #0f172a;
+  font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums;
+  outline: none;
+}
+.cost-input:focus { border-color: #0284c7; box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.18); }
+.cost-unit { font-size: 12px; color: #64748b; }
+.budget-grid { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.budget-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.budget-row label { font-size: 13px; font-weight: 600; color: #0f172a; white-space: nowrap; }
+.budget-row input {
+  flex: 1; max-width: 185px; height: 38px; padding: 0 10px;
+  border-radius: 10px; border: 1px solid rgba(15, 23, 42, 0.16);
+  background: rgba(255, 255, 255, 0.94); color: #0f172a;
+  font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right;
+}
+.budget-row input.memo { text-align: left; font-weight: 500; }
+.budget-breakdown {
+  margin-top: 12px; padding-top: 10px; border-top: 1px dashed rgba(15, 23, 42, 0.15);
+  display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-variant-numeric: tabular-nums;
+}
+.budget-line { display: flex; justify-content: space-between; }
+.budget-line.grand { font-size: 15px; font-weight: 800; color: #0f766e; padding-top: 4px; }
+
 </style>
 </head>
 <body>
@@ -659,6 +706,34 @@ textarea.field {
 
   <!-- TAB 3: 준비물·메모 -->
   <section id="tab-pack" class="hidden">
+    
+    <div class="card" id="budgetCard" style="margin-bottom:14px;">
+      <div class="card-head">
+        <h2 class="card-title">💰 숙소 · 전체 비용 정산</h2>
+        <span class="tag green">자동 합산</span>
+      </div>
+      <p class="card-sub">숙소나 교통비, 각 일정 금액을 적으면 날짜별·전체 합계가 바로 계산돼요.</p>
+      <div class="budget-grid">
+        <div class="budget-row">
+          <label for="bfLodgingMemo">숙소 이름</label>
+          <input id="bfLodgingMemo" class="memo" type="text" placeholder="예: 부산역 앞 호텔 2박">
+        </div>
+        <div class="budget-row">
+          <label for="bfLodging">숙소 금액(원)</label>
+          <input id="bfLodging" type="text" inputmode="numeric" placeholder="0">
+        </div>
+        <div class="budget-row">
+          <label for="bfTransport">교통·주유·주차(원)</label>
+          <input id="bfTransport" type="text" inputmode="numeric" placeholder="0">
+        </div>
+        <div class="budget-row">
+          <label for="bfEtc">기타·간식·기념품(원)</label>
+          <input id="bfEtc" type="text" inputmode="numeric" placeholder="0">
+        </div>
+      </div>
+      <div class="budget-breakdown" id="budgetBreakdown"></div>
+    </div>
+
     <div class="card">
       <div class="card-head">
         <h2 class="card-title">가족여행 체크리스트</h2>
@@ -941,6 +1016,117 @@ function updateProgress() {
   document.getElementById("progressLabel").textContent = `${done} / ${total} 완료`;
 }
 
+
+// === 여행 비용 / 가계부 헬퍼 ===
+function parseCost(v) {
+  const digits = String(v || "").replace(/[^0-9]/g, "");
+  return digits ? parseInt(digits, 10) : 0;
+}
+function fmtNum(n) {
+  const num = Number(n) || 0;
+  return num > 0 ? num.toLocaleString("ko-KR") : "";
+}
+function fmtWon(n) {
+  return "₩" + (Number(n) || 0).toLocaleString("ko-KR");
+}
+function dayTotalWon(day) {
+  let sum = 0;
+  const d = DAYS[day];
+  if (d && d.stops) {
+    for (const s of d.stops) sum += parseCost(lsGet("busan:cost:" + s.id));
+  }
+  if (typeof getCustomStops === "function") {
+    for (const s of getCustomStops(day)) sum += parseCost(lsGet("busan:cost:" + s.id));
+  }
+  return sum;
+}
+function fixedTotalWon() {
+  return parseCost(lsGet("busan:fixed:lodging"))
+       + parseCost(lsGet("busan:fixed:transport"))
+       + parseCost(lsGet("busan:fixed:etc"));
+}
+function grandTotalWon() {
+  return dayTotalWon(1) + dayTotalWon(2) + dayTotalWon(3) + fixedTotalWon();
+}
+function updateCostSummary() {
+  const bar = document.getElementById("dayCostBar");
+  if (bar) {
+    const dt = dayTotalWon(curDay);
+    const ft = fixedTotalWon();
+    const gt = grandTotalWon();
+    bar.innerHTML = `
+      <div class="cs-item">
+        <span class="cs-lbl">Day ${curDay} 일정 합계</span>
+        <span class="cs-val">${fmtWon(dt)}</span>
+      </div>
+      <div class="cs-item">
+        <span class="cs-lbl">숙소·교통·기타</span>
+        <span class="cs-val">${fmtWon(ft)}</span>
+      </div>
+      <div class="cs-item">
+        <span class="cs-lbl">여행 총 지출</span>
+        <span class="cs-val total">${fmtWon(gt)}</span>
+      </div>
+    `;
+  }
+  const bb = document.getElementById("budgetBreakdown");
+  if (bb) {
+    const d1 = dayTotalWon(1), d2 = dayTotalWon(2), d3 = dayTotalWon(3);
+    const ft = fixedTotalWon(), gt = d1 + d2 + d3 + ft;
+    bb.innerHTML = `
+      <div class="budget-line"><span>Day 1 (12/30) 합계</span><strong>${fmtWon(d1)}</strong></div>
+      <div class="budget-line"><span>Day 2 (12/31) 합계</span><strong>${fmtWon(d2)}</strong></div>
+      <div class="budget-line"><span>Day 3 (1/1) 합계</span><strong>${fmtWon(d3)}</strong></div>
+      <div class="budget-line"><span>숙소 · 교통 · 기타</span><strong>${fmtWon(ft)}</strong></div>
+      <div class="budget-line grand"><span>전체 총 지출</span><span>${fmtWon(gt)}</span></div>
+    `;
+  }
+}
+function initBudgetInputs() {
+  const memoEl = document.getElementById("bfLodgingMemo");
+  if (memoEl && !memoEl.dataset.bound) {
+    memoEl.dataset.bound = "1";
+    memoEl.value = lsGet("busan:fixed:lodging_memo") || "";
+    memoEl.addEventListener("input", () => {
+      lsSet("busan:fixed:lodging_memo", memoEl.value);
+    });
+  }
+  const numMap = [
+    ["bfLodging", "busan:fixed:lodging"],
+    ["bfTransport", "busan:fixed:transport"],
+    ["bfEtc", "busan:fixed:etc"],
+  ];
+  for (const [elId, key] of numMap) {
+    const el = document.getElementById(elId);
+    if (el && !el.dataset.bound) {
+      el.dataset.bound = "1";
+      el.value = fmtNum(parseCost(lsGet(key)));
+      el.addEventListener("input", () => {
+        const n = parseCost(el.value);
+        lsSet(key, String(n));
+        el.value = fmtNum(n);
+        updateCostSummary();
+      });
+    }
+  }
+  updateCostSummary();
+}
+function bindCostInputs(root) {
+  if (!root) return;
+  root.querySelectorAll(".cost-row, .cost-input").forEach(el => {
+    el.addEventListener("click", e => e.stopPropagation());
+  });
+  root.querySelectorAll(".cost-input").forEach(inp => {
+    inp.addEventListener("input", () => {
+      const id = inp.dataset.costId;
+      const n = parseCost(inp.value);
+      lsSet("busan:cost:" + id, String(n));
+      inp.value = fmtNum(n);
+      updateCostSummary();
+    });
+  });
+}
+
 function renderDay() {
   const d = DAYS[curDay];
   const card = document.getElementById("dayCard");
@@ -959,6 +1145,11 @@ function renderDay() {
           <div class="stop-actions">
             <a class="map-link" href="${esc(naverAppUrl(s.map))}">네이버 내비 ↗</a> <a class="map-link" target="_blank" rel="noopener" href="${esc(naverUrl(s.map))}">웹 지도</a> ${stopDistKm(s.map) != null ? `<span class="dist-badge">📍 ${fmtDist(stopDistKm(s.map))}</span>` : ""}
           </div>
+          <div class="cost-row">
+            <span class="cost-lbl">₩</span>
+            <input class="cost-input" type="text" inputmode="numeric" placeholder="금액 (원)" data-cost-id="${esc(s.id)}" value="${fmtNum(parseCost(lsGet('busan:cost:' + s.id)))}">
+            <span class="cost-unit">원</span>
+          </div>
         </div>
       </div>`;
   }).join("");
@@ -970,9 +1161,12 @@ function renderDay() {
     </div>
     <p class="card-sub">${esc(d.sub)}</p>
     <div class="notice">${d.notice}</div>
+    <div id="dayCostBar" class="cost-summary"></div>
     <div class="item-list">${rows}</div>
   `;
 
+  bindCostInputs(card);
+  updateCostSummary();
   card.querySelectorAll(".map-link").forEach(a => {
     a.addEventListener("click", e => e.stopPropagation());
   });
@@ -1043,6 +1237,7 @@ function renderSpots() {
 }
 
 function renderPack() {
+  initBudgetInputs();
   const list = document.getElementById("packList");
   const all = [...DEFAULT_PACK, ...getCustomPack()];
   list.innerHTML = all.map(item => {
