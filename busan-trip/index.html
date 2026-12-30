@@ -828,9 +828,10 @@ const STOP_COORDS = {
   "송도해상케이블카": [35.06892, 129.02202],
   "삼진어묵 부산역점": [35.11555, 129.04259]
 };
-let userLoc = null;
+const DEFAULT_LOC = { label: "부산역 근처 (초량동)", lat: 35.1125, lng: 129.0405, acc: 0 };
+let userLoc = DEFAULT_LOC;
 try {
-  const savedLoc = sessionStorage.getItem("busan:userLoc");
+  const savedLoc = localStorage.getItem("busan:userLoc") || sessionStorage.getItem("busan:userLoc");
   if (savedLoc) userLoc = JSON.parse(savedLoc);
 } catch {}
 let sortByDist = sessionStorage.getItem("busan:sortDist") === "1";
@@ -1130,7 +1131,7 @@ if (gpsBtn) gpsBtn.addEventListener("click", () => {
   if (statusEl) statusEl.textContent = "현재 위치 확인 중이에요...";
   navigator.geolocation.getCurrentPosition(pos => {
     userLoc = { label: "현재 내 위치", lat: pos.coords.latitude, lng: pos.coords.longitude, acc: pos.coords.accuracy };
-    try { sessionStorage.setItem("busan:userLoc", JSON.stringify(userLoc)); } catch {}
+    try { localStorage.setItem("busan:userLoc", JSON.stringify(userLoc)); } catch {}
     const presetSel = document.getElementById("presetLoc");
     if (presetSel) presetSel.value = "";
     updateLocUi();
@@ -1153,7 +1154,7 @@ if (presetLoc) presetLoc.addEventListener("change", () => {
   if (!key || !PRESET_COORDS[key]) return;
   const p = PRESET_COORDS[key];
   userLoc = { label: p.label, lat: p.lat, lng: p.lng, acc: 0 };
-  try { sessionStorage.setItem("busan:userLoc", JSON.stringify(userLoc)); } catch {}
+  try { localStorage.setItem("busan:userLoc", JSON.stringify(userLoc)); } catch {}
   updateLocUi();
   renderSpots();
   renderDay();
