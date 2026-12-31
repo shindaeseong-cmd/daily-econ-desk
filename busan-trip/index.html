@@ -654,11 +654,11 @@ textarea.field {
         <div class="live-spend" id="heroLiveSpend">
       <div class="ls-top">
         <span class="ls-lbl">💸 실시간 누적 여행 비용</span>
-        <span class="ls-total" id="heroSpendTotal">0원</span>
+        <span class="ls-total" id="heroSpendTotal">₩410,000</span>
       </div>
       <div class="ls-grid">
-        <div class="ls-chip">Day 1<b id="hsD1">0</b></div>
-        <div class="ls-chip">Day 2<b id="hsD2">0</b></div>
+        <div class="ls-chip">Day 1<b id="hsD1">162,000</b></div>
+        <div class="ls-chip">Day 2<b id="hsD2">248,000</b></div>
         <div class="ls-chip">Day 3<b id="hsD3">0</b></div>
         <div class="ls-chip">고정·기타<b id="hsFx">0</b></div>
       </div>
@@ -847,8 +847,11 @@ const DAYS = {
     sub: "오늘 일정 비움 (저녁 메뉴나 다녀온 곳 기억나시면 아래에서 추가해 보세요)",
     badge: "완료",
     badgeTone: "plain",
-    notice: "<strong>메모</strong> 요청하신 대로 오늘 일정은 깔끔하게 비워 뒀어요. 추가로 기록할 게 생기면 언제든 말씀해 주세요!",
-    stops: []
+    notice: "<strong>메모</strong> 실제 다녀온 기록(홍가네양곱창 63,000원 · 마란트 레지던스 호텔 99,000원) 반영됨! 총 162,000원.",
+    stops: [
+      { id: "d1-s1", time: "21:00", tag: "저녁", tone: "green", title: "홍가네양곱창", desc: "63,000원 기록됨", map: "홍가네양곱창" },
+      { id: "d1-s2", time: "22:00", tag: "숙소", tone: "blue", title: "마란트 레지던스 호텔", desc: "99,000원 기록됨", map: "마란트 레지던스 호텔" }
+    ]
   },
   2: {
     title: "Day 2 · 12월 31일(목) 한 해 마지막 날",
@@ -1053,11 +1056,11 @@ function updateProgress() {
   [1, 2, 3].forEach(d => {
     DAYS[d].stops.forEach(s => {
       total++;
-      if (lsGet("busan:done:" + s.id) === "1") done++;
+      if ((lsGet("busan:done:" + s.id) || DEFAULT_DONE[s.id] || "") === "1") done++;
     });
     getCustomStops(d).forEach(s => {
       total++;
-      if (lsGet("busan:done:" + s.id) === "1") done++;
+      if ((lsGet("busan:done:" + s.id) || DEFAULT_DONE[s.id] || "") === "1") done++;
     });
   });
   const pct = total ? Math.round((done / total) * 100) : 0;
@@ -1067,6 +1070,12 @@ function updateProgress() {
 
 
 // === 여행 비용 / 가계부 헬퍼 ===
+const DEFAULT_COSTS = {
+  "d1-s1": "63000",
+  "d1-s2": "99000",
+  "d2-8": "248000"
+};
+const DEFAULT_DONE = { "d2-1": "1" };
 function parseCost(v) {
   const digits = String(v || "").replace(/[^0-9]/g, "");
   return digits ? parseInt(digits, 10) : 0;
@@ -1082,10 +1091,10 @@ function dayTotalWon(day) {
   let sum = 0;
   const d = DAYS[day];
   if (d && d.stops) {
-    for (const s of d.stops) sum += parseCost(lsGet("busan:cost:" + s.id));
+    for (const s of d.stops) sum += parseCost(lsGet("busan:cost:" + s.id, DEFAULT_COSTS[s.id] || ""));
   }
   if (typeof getCustomStops === "function") {
-    for (const s of getCustomStops(day)) sum += parseCost(lsGet("busan:cost:" + s.id));
+    for (const s of getCustomStops(day)) sum += parseCost(lsGet("busan:cost:" + s.id, DEFAULT_COSTS[s.id] || ""));
   }
   return sum;
 }
@@ -1191,7 +1200,7 @@ function renderDay() {
   const d = DAYS[curDay];
   const card = document.getElementById("dayCard");
   const rows = d.stops.map(s => {
-    const isDone = lsGet("busan:done:" + s.id) === "1";
+    const isDone = (lsGet("busan:done:" + s.id) || DEFAULT_DONE[s.id] || "") === "1";
     return `
       <div class="stop-row ${isDone ? "done" : ""}" data-done-id="${esc(s.id)}">
         <div class="chk">${isDone ? "✓" : ""}</div>
@@ -1207,7 +1216,7 @@ function renderDay() {
           </div>
           <div class="cost-row">
             <span class="cost-lbl">₩</span>
-            <input class="cost-input" type="text" inputmode="numeric" placeholder="금액 (원)" data-cost-id="${esc(s.id)}" value="${fmtNum(parseCost(lsGet('busan:cost:' + s.id)))}">
+            <input class="cost-input" type="text" inputmode="numeric" placeholder="금액 (원)" data-cost-id="${esc(s.id)}" value="${fmtNum(parseCost(lsGet('busan:cost:' + s.id, DEFAULT_COSTS[s.id] || '')))}">
             <span class="cost-unit">원</span>
           </div>
         </div>
@@ -1244,7 +1253,7 @@ function renderDay() {
   const clist = document.getElementById("customList");
   const carr = getCustomStops(curDay);
   clist.innerHTML = carr.map((s, idx) => {
-    const isDone = lsGet("busan:done:" + s.id) === "1";
+    const isDone = (lsGet("busan:done:" + s.id) || DEFAULT_DONE[s.id] || "") === "1";
     return `
       <div class="stop-row ${isDone ? "done" : ""}" data-done-id="${esc(s.id)}">
         <div class="chk">${isDone ? "✓" : ""}</div>
@@ -1256,7 +1265,7 @@ function renderDay() {
           </div>
           <div class="cost-row">
             <span class="cost-lbl">₩</span>
-            <input class="cost-input" type="text" inputmode="numeric" placeholder="금액 (원)" data-cost-id="${esc(s.id)}" value="${fmtNum(parseCost(lsGet('busan:cost:' + s.id)))}">
+            <input class="cost-input" type="text" inputmode="numeric" placeholder="금액 (원)" data-cost-id="${esc(s.id)}" value="${fmtNum(parseCost(lsGet('busan:cost:' + s.id, DEFAULT_COSTS[s.id] || '')))}">
             <span class="cost-unit">원</span>
           </div>
         </div>
