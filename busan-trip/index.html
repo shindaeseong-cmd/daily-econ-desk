@@ -605,6 +605,40 @@ textarea.field {
 .budget-line { display: flex; justify-content: space-between; }
 .budget-line.grand { font-size: 15px; font-weight: 800; color: #0f766e; padding-top: 4px; }
 
+
+.live-spend {
+  margin-top: 12px;
+  background: rgba(255,255,255,0.16);
+  border: 1px solid rgba(255,255,255,0.28);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ls-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.ls-lbl { font-size: 12px; font-weight: 700; opacity: 0.92; }
+.ls-total { font-size: 24px; font-weight: 900; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.ls-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.ls-chip {
+  background: rgba(0,0,0,0.16);
+  border-radius: 9px;
+  padding: 5px 4px;
+  text-align: center;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.ls-chip b { display: block; font-size: 12px; margin-top: 1px; }
+
 </style>
 </head>
 <body>
@@ -615,7 +649,19 @@ textarea.field {
         <h1>재준이네 2026 연말 부산여행</h1>
         <p class="hero-sub">2026.12.30(수) ~ 2027.01.01(금) · 부부 + 재준이 맞춤 코스</p>
       </div>
-      <span class="hero-pill">D-Day · 1일차</span>
+      <span class="hero-pill">D-Day · 2일차</span>
+    </div>
+        <div class="live-spend" id="heroLiveSpend">
+      <div class="ls-top">
+        <span class="ls-lbl">💸 실시간 누적 여행 비용</span>
+        <span class="ls-total" id="heroSpendTotal">0원</span>
+      </div>
+      <div class="ls-grid">
+        <div class="ls-chip">Day 1<b id="hsD1">0</b></div>
+        <div class="ls-chip">Day 2<b id="hsD2">0</b></div>
+        <div class="ls-chip">Day 3<b id="hsD3">0</b></div>
+        <div class="ls-chip">고정·기타<b id="hsFx">0</b></div>
+      </div>
     </div>
     <div class="weather-strip">
       <div class="w-cell">
@@ -1052,6 +1098,17 @@ function grandTotalWon() {
   return dayTotalWon(1) + dayTotalWon(2) + dayTotalWon(3) + fixedTotalWon();
 }
 function updateCostSummary() {
+  const ht = document.getElementById("heroSpendTotal");
+  if (ht) {
+    const _d1 = dayTotalWon(1), _d2 = dayTotalWon(2), _d3 = dayTotalWon(3), _ft = fixedTotalWon();
+    ht.textContent = fmtWon(_d1 + _d2 + _d3 + _ft);
+    const e1 = document.getElementById("hsD1"), e2 = document.getElementById("hsD2"), e3 = document.getElementById("hsD3"), ef = document.getElementById("hsFx");
+    if (e1) e1.textContent = fmtNum(_d1);
+    if (e2) e2.textContent = fmtNum(_d2);
+    if (e3) e3.textContent = fmtNum(_d3);
+    if (ef) ef.textContent = fmtNum(_ft);
+  }
+
   const bar = document.getElementById("dayCostBar");
   if (bar) {
     const dt = dayTotalWon(curDay);
