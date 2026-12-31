@@ -698,12 +698,95 @@ textarea.field {
   }
 }
 /* JAEJUN_BG_END */
+
+/* REV_HISTORY_START */
+.rev-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.rev-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+.rev-item {
+  background: var(--fill);
+  border-radius: 14px;
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.rev-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.rev-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.rev-ver {
+  font-family: "JetBrains Mono", Pretendard, ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--key);
+  color: var(--on-key);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.rev-date {
+  font-size: 12px;
+  color: var(--quiet);
+  font-variant-numeric: tabular-nums;
+}
+.rev-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+.rev-desc {
+  font-size: 13px;
+  color: var(--quiet);
+  line-height: 1.45;
+}
+.rev-hash {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  color: var(--faint);
+}
+.hero-ver-chip {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  font-family: "JetBrains Mono", Pretendard, ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(0, 0, 0, 0.50);
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+/* REV_HISTORY_END */
+
 </style>
 </head>
 <body>
 <div class="wrap">
   <section class="hero">
     <div class="hero-photo" role="img" aria-label="홍가네양곱창 앞 재준이">
+      <span class="hero-ver-chip">v2.7.0</span>
       <span class="hero-pill">D-Day · 2일차</span>
     </div>
     <div class="hero-panel">
@@ -753,6 +836,7 @@ textarea.field {
     <button class="tab-btn active" data-tab="plan">일정</button>
     <button class="tab-btn" data-tab="spots">맛집·코스</button>
     <button class="tab-btn" data-tab="pack">준비물·메모</button>
+    <button class="tab-btn" data-tab="history">이력</button>
   </nav>
 
   <!-- TAB 1: 일정 -->
@@ -1411,6 +1495,7 @@ function renderPack() {
     const id = el.dataset.pid;
     lsSet("busan:pack:" + id, lsGet("busan:pack:" + id) === "1" ? "0" : "1");
     renderPack();
+renderHistory();
   }));
   list.querySelectorAll("[data-pdel]").forEach(b => b.addEventListener("click", e => {
     e.stopPropagation();
@@ -1420,11 +1505,55 @@ function renderPack() {
   }));
 }
 
+
+const REVISIONS = [
+  { ver: "v2.7.0", date: "2026-12-31 15:23", type: "신규", tone: "blue", title: "변경 이력(이력) 탭 신설 & 자동 버전 관리", desc: "첫 제작(v1.0.0)부터 현재까지 전체 개정 이력을 탭으로 정리하고 상단 배너에 현재 버전 배지를 추가했습니다." },
+  { ver: "v2.6.0", date: "2026-12-31 15:19", type: "개선", tone: "green", hash: "e613a92", title: "웃는 재준이 배너 교체 & GitHub 웹판 동기화", desc: "상단 배너 사진을 눈 크게 뜨고 웃는 홍가네양곱창 앞 사진으로 교체(iOS 자르기 버튼 크롭 제거)하고 웹판에도 똑같이 반영했습니다." },
+  { ver: "v2.5.1", date: "2026-12-31 15:17", type: "개선", tone: "green", title: "상단 배너 사진·정보 영역 분리", desc: "재준이 얼굴과 양팔 포즈를 가리지 않도록 265px 전용 사진 영역을 상단으로 분리하고 제목·비용·날씨는 하단 패널로 내렸습니다." },
+  { ver: "v2.5.0", date: "2026-12-31 15:15", type: "신규", tone: "blue", title: "재준이 사진 배너 배경 최초 적용", desc: "홍가네양곱창 앞 재준이 사진을 상단 배너 배경으로 적용했습니다." },
+  { ver: "v2.4.0", date: "2026-12-31 14:23", type: "수정", tone: "amber", title: "직접 추가 일정 → 일정표 시간순 자동 병합", desc: "아래 별도 목록에 머물던 직접 추가 일정을 위 메인 일정표 안에 시간순으로 쏙 들어가게 수정했습니다(시간 자유는 맨 끝)." },
+  { ver: "v2.3.0", date: "2026-12-31 10:53", type: "개선", tone: "green", title: "사진·영상 만들기 버튼 제거 (안정화)", desc: "여행 중 가볍고 안정적으로 쓰기 위해 사진 업로드 및 슬라이드쇼 영상 버튼을 제거했습니다." },
+  { ver: "v2.2.1", date: "2026-12-31 10:43", type: "수정", tone: "amber", title: "사진 추가 시 렌더링 오류(TDZ) 즉시 복구", desc: "함수 선언 순서로 인한 일정 미표시 버그를 수정해 모든 일정·저장값을 정상 복구했습니다." },
+  { ver: "v2.2.0", date: "2026-12-31 10:25", type: "검증", tone: "plain", hash: "8cb8d7a", title: "지도 링크 33건 전수 복구 & SW 검증 리포트", desc: "누락 좌표 7곳을 보완해 #staticLinks 75개 불일치 0건, HTTPS 링크 69/69 PASS 검증을 마쳤습니다." },
+  { ver: "v2.1.1", date: "2026-12-31 10:13", type: "수정", tone: "amber", hash: "01bf60d", title: "GitHub 웹판 기본 비용값 동기화", desc: "정적 웹 링크에서도 Day 1(162,000원)과 호텔(248,000원) 합계 410,000원이 바로 보이도록 기본값을 반영했습니다." },
+  { ver: "v2.1.0", date: "2026-12-31 10:10", type: "신규", tone: "blue", hash: "6db604b", title: "상단 실시간 누적 여행 비용 상황판 신설", desc: "배너 안에 Day 1/2/3·고정·기타·총 누적 여행 비용을 실시간 표시하는 대시보드를 추가했습니다." },
+  { ver: "v2.0.1", date: "2026-12-31 10:09", type: "수정", tone: "amber", hash: "ee869d3", title: "지도 링크 복구 & 해운대블루스토리호텔 추가", desc: "장애난 m.map.naver.com 대신 map.naver.com/p/ + 카카오 내비로 교체하고 Day 2 숙소(248,000원)를 반영했습니다." },
+  { ver: "v2.0.0", date: "2026-12-31 10:07", type: "개선", tone: "green", hash: "70d8630", title: "Day 2 시간 전면 조정 (본전 10:30 입장)", desc: "본전돼지국밥 입장 지연에 맞춰 2일차 모든 후속 일정 시간을 일괄 조정했습니다." },
+  { ver: "v1.9.0", date: "2026-12-31 08:17", type: "신규", tone: "blue", hash: "5f4ddc4", title: "제13회 해운대빛축제 Day 2 저녁 추가", desc: "19:30 해운대빛축제(구남로·해수욕장) 일정을 추가하고 길찾기 링크를 넣었습니다." },
+  { ver: "v1.8.0", date: "2026-12-30 23:18", type: "신규", tone: "blue", hash: "bb2e75b", title: "일정·직접 추가·숙소 비용 가계부 자동 합산", desc: "모든 일정 및 직접 추가 항목에 금액 입력란과 날짜별/전체 자동 합계를 구현했습니다." },
+  { ver: "v1.7.0", date: "2026-12-30 23:14", type: "개선", tone: "green", hash: "ad31822", title: "감천문화마을 선택 코스 표시", desc: "동선 강도를 고려해 감천문화마을을 '선택·시간되면 (패스 가능)'으로 표시했습니다." },
+  { ver: "v1.6.0", date: "2026-12-30 23:03", type: "신규", tone: "blue", hash: "2494c53", title: "해운대 블루라인파크 해변열차 추가", desc: "Day 2 동선에 해변열차를 추가하고 TMAP 기준 총 거리(68.9km · 약 125분)를 반영했습니다." },
+  { ver: "v1.5.0", date: "2026-12-30 22:56", type: "신규", tone: "blue", hash: "7255995", title: "Day 2 전체 동선 거리 계산 & 원클릭 길찾기", desc: "감천문화마을 추가와 함께 경유지 포함 원클릭 길찾기 버튼·구간 총 거리를 추가했습니다." },
+  { ver: "v1.4.0", date: "2026-12-30 22:50", type: "개선", tone: "green", hash: "4d98aac", title: "Day 2 식사 확정 (국밥·밀면·이재모피자2)", desc: "아침 본전돼지국밥(22:27), 점심 초량밀면(22:32), 저녁 이재모피자 본점 2(22:50)를 순서대로 반영했습니다." },
+  { ver: "v1.3.0", date: "2026-12-30 22:15", type: "신규", tone: "blue", hash: "639313c", title: "실시간 GPS 거리 배지 & 내비 직행 연결", desc: "내 위치 기준 각 장소까지 km 거리 배지(22:03)와 네이버 지도 내비게이션 연결을 추가했습니다." },
+  { ver: "v1.2.0", date: "2026-12-30 21:03", type: "개선", tone: "green", hash: "c9bc7cb", title: "앱 제목 확정 & Place ID 검증 적용", desc: "이름을 '재준이네 2026 연말 부산여행'으로 확정하고 검증된 네이버 플레이스 ID 딥링크를 연결했습니다." },
+  { ver: "v1.0.0", date: "2026-12-30 21:01", type: "신규", tone: "blue", hash: "7f11328", title: "부산 2박 3일 가족여행 미니앱 최초 배포", desc: "3일 일정표·맛집·코스·준비물 체크리스트·숙소 메모 기능을 갖춘 초안을 제작·배포했습니다." }
+];
+
+function renderHistory() {
+  const el = document.getElementById("revList");
+  if (!el) return;
+  el.innerHTML = REVISIONS.map(r => `
+    <div class="rev-item">
+      <div class="rev-top">
+        <div class="rev-left">
+          <span class="rev-ver">${esc(r.ver)}</span>
+          <span class="tag ${esc(r.tone)}">${esc(r.type)}</span>
+        </div>
+        <span class="rev-date">${esc(r.date)}</span>
+      </div>
+      <div class="rev-title">${esc(r.title)}</div>
+      <div class="rev-desc">${esc(r.desc)}</div>
+      ${r.hash ? `<div class="rev-hash">commit ${esc(r.hash)}</div>` : ""}
+    </div>
+  `).join("");
+}
+
 function switchTab(tab) {
   curTab = tab;
   sessionStorage.setItem("busan:tab", tab);
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-  ["plan", "spots", "pack"].forEach(t => {
+  ["plan", "spots", "pack", "history"].forEach(t => {
     document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
   });
 }
