@@ -4,14 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>재준이네 2026 연말 부산여행</title>
-<meta name="description" content="부산 2박 3일 가족여행 일정 · 생활의 달인 노포 6선 & 가볼 곳 BEST 7 · 추천 메뉴 & 네이버지도 앱 바로 열기">
-<meta property="og:type" content="website">
-<meta property="og:title" content="재준이네 2026 연말 부산여행 (12/30~1/1)">
-<meta property="og:description" content="생활의 달인 노포 맛집 6선 + 가볼 곳 BEST 7 + 추천 메뉴 · 네이버지도 앱 바로 열기">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="재준이네 2026 연말 부산여행 (12/30~1/1)">
-<meta name="twitter:description" content="생활의 달인 노포 맛집 6선 + 가볼 곳 BEST 7 + 추천 메뉴 · 네이버지도 앱 바로 열기">
-
 <style>
 :root {
   --ground: #F6F7F9;
@@ -75,7 +67,7 @@ body {
   gap: 16px;
 }
 .hero {
-  background: linear-gradient(135deg, #0b2545 0%, #134074 52%, #1d5b79 100%);
+  background: #14181F url(_platform/backdrops/e4.jpg) center / cover;
   color: #FFFFFF;
   border-radius: 20px;
   padding: 22px 20px 20px;
@@ -639,6 +631,8 @@ textarea.field {
 }
 .ls-chip b { display: block; font-size: 12px; margin-top: 1px; }
 
+
+
 /* JAEJUN_BG_START */
 .hero {
   padding: 0 !important;
@@ -698,6 +692,7 @@ textarea.field {
   }
 }
 /* JAEJUN_BG_END */
+
 
 /* REV_HISTORY_START */
 .rev-head-row {
@@ -786,8 +781,8 @@ textarea.field {
 <div class="wrap">
   <section class="hero">
     <div class="hero-photo" role="img" aria-label="홍가네양곱창 앞 재준이">
-      <span class="hero-ver-chip">v2.7.0</span>
-      <span class="hero-pill">D-Day · 2일차</span>
+      <span class="hero-ver-chip">v2.8.0</span>
+      <span class="hero-pill">3일차 · 귀가일</span>
     </div>
     <div class="hero-panel">
     <div class="hero-top">
@@ -799,11 +794,11 @@ textarea.field {
         <div class="live-spend" id="heroLiveSpend">
       <div class="ls-top">
         <span class="ls-lbl">💸 실시간 누적 여행 비용</span>
-        <span class="ls-total" id="heroSpendTotal">₩410,000</span>
+        <span class="ls-total" id="heroSpendTotal">0원</span>
       </div>
       <div class="ls-grid">
-        <div class="ls-chip">Day 1<b id="hsD1">162,000</b></div>
-        <div class="ls-chip">Day 2<b id="hsD2">248,000</b></div>
+        <div class="ls-chip">Day 1<b id="hsD1">0</b></div>
+        <div class="ls-chip">Day 2<b id="hsD2">0</b></div>
         <div class="ls-chip">Day 3<b id="hsD3">0</b></div>
         <div class="ls-chip">고정·기타<b id="hsFx">0</b></div>
       </div>
@@ -947,6 +942,26 @@ textarea.field {
     </div>
   </section>
 
+
+  <!-- TAB 4: 이력 (Revision History) -->
+  <section id="tab-history" class="hidden">
+    <div class="card">
+      <div class="rev-head-row">
+        <div>
+          <h2 class="card-title">📋 변경 이력 (Revision History)</h2>
+          <p class="card-sub" style="margin-top:4px;">업데이트될 때마다 버전 번호(vMajor.Minor.Patch)를 자동으로 관리합니다.</p>
+        </div>
+        <span class="tag blue">현재 v2.7.0</span>
+      </div>
+      <div class="rev-list" id="revList"></div>
+    </div>
+  </section>
+
+  <div class="footer-actions">
+    <a class="btn-key" href="prompt:부산 2박 3일 가족여행 앱 일정 수정해줘 (숙소 위치랑 이동수단 알려줄게)">숙소·동선에 맞춰 일정 다듬기</a>
+    <a class="btn-key" style="background:var(--card);color:var(--text);" href="prompt:부산 여행 앱에 적은 메모랑 체크 기준으로 1월 1일 새해 영업하는 식당 찾아줘">1월 1일 영업 식당 찾아주기</a>
+  </div>
+
   <div class="attrib">
     날씨 출처: <a href="https://developer.apple.com/weatherkit/data-source-attribution/">&#xF8FF; Weather</a> · 미세먼지: <a href="https://www.airkorea.or.kr/">AirKorea · 한국환경공단</a><br>
     맛집 출처: <a href="https://youtu.be/aw9ghN1ZZZ4">SBS 생활의 달인 1046회(부산 노포 덕후)</a> · 명소 출처: <a href="https://youtu.be/5fAy0jz2R0o">여행톡톡 부산 BEST 7</a><br>
@@ -955,37 +970,85 @@ textarea.field {
 </div>
 
 <div id="staticLinks" class="hidden" aria-hidden="true">
-  <a href="https://map.naver.com/p/search/%EA%B4%91%EC%95%88%EB%A6%AC%20%ED%8E%B8%EC%9D%98%EC%A0%90">광안리 편의점</a>
-  <a href="https://map.naver.com/p/search/%EA%B4%91%EC%95%88%EB%A6%AC%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5">광안리해수욕장</a>
-  <a href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%EA%B5%AD%EB%A6%BD%ED%95%B4%EC%96%91%EB%B0%95%EB%AC%BC%EA%B4%80">부산 국립해양박물관</a>
-  <a href="https://map.naver.com/p/entry/place/11672265">부산 국제시장 돌고래순두부</a>
-  <a href="https://map.naver.com/p/entry/place/1473200613">부산 동래 지우분식</a>
-  <a href="https://map.naver.com/p/entry/place/1130950121">부산 동래구 금정마을로 70 백객도</a>
-  <a href="https://map.naver.com/p/entry/place/1473200613">부산 동래구 온천장로65번길 9 지우분식</a>
-  <a href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%EB%B6%80%ED%8F%89%EA%B9%A1%ED%86%B5%EC%8B%9C%EC%9E%A5">부산 부평깡통시장</a>
-  <a href="https://map.naver.com/p/entry/place/13572281">부산 사하구 낙동대로324번길 5 해주냉면</a>
-  <a href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%EC%86%A1%EB%8F%84%ED%95%B4%EC%83%81%EC%BC%80%EC%9D%B4%EB%B8%94%EC%B9%B4">부산 송도해상케이블카</a>
-  <a href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%EC%88%98%EC%98%81%EA%B5%AC%20%EB%AF%BC%EB%9D%BD%EB%A1%9C19%EB%B2%88%EA%B8%B8%2018%20%EC%86%A1%ED%97%8C%EC%A7%91">부산 수영구 민락로19번길 18 송헌집</a>
-  <a href="https://map.naver.com/p/entry/place/2003906672">부산 수영구 송헌집</a>
-  <a href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%EC%98%A4%EB%A5%99%EB%8F%84%20%EC%8A%A4%EC%B9%B4%EC%9D%B4%EC%9B%8C%ED%81%AC">부산 오륙도 스카이워크</a>
-  <a href="https://map.naver.com/p/entry/place/16433174">부산 중구 광복중앙로 31 이재모피자 본점</a>
-  <a href="https://map.naver.com/p/entry/place/11672265">부산 중구 중구로40번길 15 돌고래순두부</a>
-  <a href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%ED%95%B4%EB%8F%99%EC%9A%A9%EA%B6%81%EC%82%AC">부산 해동용궁사</a>
-  <a href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%ED%9D%B0%EC%97%AC%EC%9A%B8%EB%AC%B8%ED%99%94%EB%A7%88%EC%9D%84">부산 흰여울문화마을</a>
-  <a href="https://map.naver.com/p/search/%EC%82%BC%EC%A7%84%EC%96%B4%EB%AC%B5%20%EB%B6%80%EC%82%B0%EC%97%AD%EC%A0%90">삼진어묵 부산역점</a>
-  <a href="https://map.naver.com/p/search/%EC%86%A1%EB%8F%84%ED%95%B4%EC%83%81%EC%BC%80%EC%9D%B4%EB%B8%94%EC%B9%B4">송도해상케이블카</a>
-  <a href="https://map.naver.com/p/search/%EC%8B%A0%EC%84%B8%EA%B3%84%EB%B0%B1%ED%99%94%EC%A0%90%20%EC%84%BC%ED%85%80%EC%8B%9C%ED%8B%B0%EC%A0%90">신세계백화점 센텀시티점</a>
-  <a href="https://map.naver.com/p/search/%EC%94%A8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%B6%80%EC%82%B0%EC%95%84%EC%BF%A0%EC%95%84%EB%A6%AC%EC%9B%80">씨라이프 부산아쿠아리움</a>
-  <a href="https://map.naver.com/p/entry/place/16433174">이재모피자 본점</a>
-  <a href="https://map.naver.com/p/search/%ED%95%B4%EC%9A%B4%EB%8C%80%20%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5%20%EB%A7%9B%EC%A7%91">해운대 돼지국밥 맛집</a>
-  <a href="https://map.naver.com/p/search/%ED%95%B4%EC%9A%B4%EB%8C%80%20%EB%B8%94%EB%A3%A8%EB%9D%BC%EC%9D%B8%ED%8C%8C%ED%81%AC%20%EB%AF%B8%ED%8F%AC%EC%A0%95%EA%B1%B0%EC%9E%A5">해운대 블루라인파크 미포정거장</a>
-  <a href="https://map.naver.com/p/search/%ED%95%B4%EC%9A%B4%EB%8C%80%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5">해운대해수욕장</a>
+  <a href="https://map.naver.com/p/search/%EB%B3%B8%EC%A0%84%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5">본전돼지국밥 네이버지도</a>
+  <a href="https://map.kakao.com/link/to/%EB%B3%B8%EC%A0%84%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5,35.11658,129.04139">본전돼지국밥 카카오내비</a>
+  <a href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%EA%B5%AD%EB%A6%BD%ED%95%B4%EC%96%91%EB%B0%95%EB%AC%BC%EA%B4%80">부산 국립해양박물관 네이버지도</a>
+  <a href="https://map.kakao.com/link/to/%EB%B6%80%EC%82%B0%20%EA%B5%AD%EB%A6%BD%ED%95%B4%EC%96%91%EB%B0%95%EB%AC%BC%EA%B4%80,35.07865,129.08026">부산 국립해양박물관 카카오내비</a>
+  <a href="https://map.naver.com/p/search/%EC%B4%88%EB%9F%89%EB%B0%80%EB%A9%B4">초량밀면 네이버지도</a>
+  <a href="https://map.kakao.com/link/to/%EC%B4%88%EB%9F%89%EB%B0%80%EB%A9%B4,35.11729,129.04063">초량밀면 카카오내비</a>
+  <a href="https://map.naver.com/p/search/%ED%95%B4%EC%9A%B4%EB%8C%80%20%EB%B8%94%EB%A3%A8%EB%9D%BC%EC%9D%B8%ED%8C%8C%ED%81%AC">해운대 블루라인파크 네이버지도</a>
+  <a href="https://map.kakao.com/link/to/%ED%95%B4%EC%9A%B4%EB%8C%80%20%EB%B8%94%EB%A3%A8%EB%9D%BC%EC%9D%B8%ED%8C%8C%ED%81%AC,35.15821,129.17285">해운대 블루라인파크 카카오내비</a>
+  <a href="https://map.naver.com/p/search/%EA%B0%90%EC%B2%9C%EB%AC%B8%ED%99%94%EB%A7%88%EC%9D%84">감천문화마을 네이버지도</a>
+  <a href="https://map.kakao.com/link/to/%EA%B0%90%EC%B2%9C%EB%AC%B8%ED%99%94%EB%A7%88%EC%9D%84,35.09749,129.01061">감천문화마을 카카오내비</a>
+  <a href="https://map.naver.com/p/search/%EC%9D%B4%EC%9E%AC%EB%AA%A8%ED%94%BC%EC%9E%90%20%EB%B3%B8%EC%A0%902">이재모피자 본점2 네이버지도</a>
+  <a href="https://map.kakao.com/link/to/%EC%9D%B4%EC%9E%AC%EB%AA%A8%ED%94%BC%EC%9E%90%20%EB%B3%B8%EC%A0%902,35.10239,129.03056">이재모피자 본점2 카카오내비</a>
+  <a href="https://map.naver.com/p/search/%ED%95%B4%EC%9A%B4%EB%8C%80%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5">해운대해수욕장 네이버지도</a>
+  <a href="https://map.kakao.com/link/to/%ED%95%B4%EC%9A%B4%EB%8C%80%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5,35.15869,129.16038">해운대해수욕장 카카오내비</a>
+  <a href="https://map.naver.com/p/search/%ED%95%B4%EC%9A%B4%EB%8C%80%EB%B8%94%EB%A3%A8%EC%8A%A4%ED%86%A0%EB%A6%AC%ED%98%B8%ED%85%94">해운대블루스토리호텔 네이버지도</a>
+  <a href="https://map.kakao.com/link/to/%ED%95%B4%EC%9A%B4%EB%8C%80%EB%B8%94%EB%A3%A8%EC%8A%A4%ED%86%A0%EB%A6%AC%ED%98%B8%ED%85%94,35.15991,129.15748">해운대블루스토리호텔 카카오내비</a>
+  <a href="https://map.naver.com/p/entry/place/11672265">부산 국제시장 돌고래순두부 네이버지도</a>
+  <a href="https://map.kakao.com/link/to/%EB%B6%80%EC%82%B0%20%EA%B5%AD%EC%A0%9C%EC%8B%9C%EC%9E%A5%20%EB%8F%8C%EA%B3%A0%EB%9E%98%EC%88%9C%EB%91%90%EB%B6%80,35.10143,129.0297">부산 국제시장 돌고래순두부 카카오내비</a>
+  <a href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%EB%B6%80%ED%8F%89%EA%B9%A1%ED%86%B5%EC%8B%9C%EC%9E%A5">부산 부평깡통시장 네이버지도</a>
+  <a href="https://map.kakao.com/link/to/%EB%B6%80%EC%82%B0%20%EB%B6%80%ED%8F%89%EA%B9%A1%ED%86%B5%EC%8B%9C%EC%9E%A5,35.10131,129.02582">부산 부평깡통시장 카카오내비</a>
+  <a href="https://map.naver.com/p/entry/place/16433174">이재모피자 본점 네이버지도</a>
+  <a href="https://map.kakao.com/link/to/%EC%9D%B4%EC%9E%AC%EB%AA%A8%ED%94%BC%EC%9E%90%20%EB%B3%B8%EC%A0%90,35.101,129.03102">이재모피자 본점 카카오내비</a>
+  <a href="https://map.naver.com/p/search/%EC%86%A1%EB%8F%84%ED%95%B4%EC%83%81%EC%BC%80%EC%9D%B4%EB%B8%94%EC%B9%B4">송도해상케이블카 네이버지도</a>
+  <a href="https://map.kakao.com/link/to/%EC%86%A1%EB%8F%84%ED%95%B4%EC%83%81%EC%BC%80%EC%9D%B4%EB%B8%94%EC%B9%B4,35.06892,129.02202">송도해상케이블카 카카오내비</a>
+  <a href="https://map.naver.com/p/search/%EC%82%BC%EC%A7%84%EC%96%B4%EB%AC%B5%20%EB%B6%80%EC%82%B0%EC%97%AD%EC%A0%90">삼진어묵 부산역점 네이버지도</a>
+  <a href="https://map.kakao.com/link/to/%EC%82%BC%EC%A7%84%EC%96%B4%EB%AC%B5%20%EB%B6%80%EC%82%B0%EC%97%AD%EC%A0%90,35.11555,129.04259">삼진어묵 부산역점 카카오내비</a>
+  <a href="https://map.naver.com/p/entry/place/2003906672">송헌집 (민락동·광안리) 네이버지도</a>
+  <a href="https://map.kakao.com/link/to/%EC%86%A1%ED%97%8C%EC%A7%91,35.1567,129.12173">송헌집 (민락동·광안리) 카카오내비</a>
+  <a href="https://map.kakao.com/link/to/%EB%8F%8C%EA%B3%A0%EB%9E%98%EC%88%9C%EB%91%90%EB%B6%80,35.10143,129.0297">돌고래순두부 (국제시장 2층) 카카오내비</a>
+  <a href="https://map.naver.com/p/entry/place/1473200613">지우분식 (동래구 온천동) 네이버지도</a>
+  <a href="https://map.kakao.com/link/to/%EC%A7%80%EC%9A%B0%EB%B6%84%EC%8B%9D,35.21323,129.06569">지우분식 (동래구 온천동) 카카오내비</a>
+  <a href="https://map.naver.com/p/entry/place/13572281">해주냉면 (사하구 괴정동) 네이버지도</a>
+  <a href="https://map.kakao.com/link/to/%ED%95%B4%EC%A3%BC%EB%83%89%EB%A9%B4,35.10073,128.98211">해주냉면 (사하구 괴정동) 카카오내비</a>
+  <a href="https://map.naver.com/p/entry/place/1130950121">백객도 (동래구 금정마을) 네이버지도</a>
+  <a href="https://map.kakao.com/link/to/%EB%B0%B1%EA%B0%9D%EB%8F%84,35.21249,129.06255">백객도 (동래구 금정마을) 카카오내비</a>
+  <a href="https://map.naver.com/p/search/%EC%98%A4%EB%A5%99%EB%8F%84%20%ED%95%B4%EB%A7%9E%EC%9D%B4%EA%B3%B5%EC%9B%90%20%26%20%EC%8A%A4%EC%B9%B4%EC%9D%B4%EC%9B%8C%ED%81%AC">오륙도 해맞이공원 & 스카이워크 네이버지도</a>
+  <a href="https://map.kakao.com/link/to/%EC%98%A4%EB%A5%99%EB%8F%84%20%ED%95%B4%EB%A7%9E%EC%9D%B4%EA%B3%B5%EC%9B%90%20%26%20%EC%8A%A4%EC%B9%B4%EC%9D%B4%EC%9B%8C%ED%81%AC,35.10057,129.12473">오륙도 해맞이공원 & 스카이워크 카카오내비</a>
+  <a href="https://map.naver.com/p/search/%EA%B5%AD%EB%A6%BD%ED%95%B4%EC%96%91%EB%B0%95%EB%AC%BC%EA%B4%80">국립해양박물관 (영도) 네이버지도</a>
+  <a href="https://map.kakao.com/link/to/%EA%B5%AD%EB%A6%BD%ED%95%B4%EC%96%91%EB%B0%95%EB%AC%BC%EA%B4%80,35.07865,129.08026">국립해양박물관 (영도) 카카오내비</a>
+  <a href="https://map.naver.com/p/search/%ED%95%B4%EB%8F%99%EC%9A%A9%EA%B6%81%EC%82%AC">해동용궁사 (기장) 네이버지도</a>
+  <a href="https://map.kakao.com/link/to/%ED%95%B4%EB%8F%99%EC%9A%A9%EA%B6%81%EC%82%AC,35.18843,129.22298">해동용궁사 (기장) 카카오내비</a>
+  <a href="https://map.naver.com/p/search/%EB%B6%80%ED%8F%89%EA%B9%A1%ED%86%B5%EC%8B%9C%EC%9E%A5%20%26%20%EC%95%BC%EC%8B%9C%EC%9E%A5">부평깡통시장 & 야시장 네이버지도</a>
+  <a href="https://map.kakao.com/link/to/%EB%B6%80%ED%8F%89%EA%B9%A1%ED%86%B5%EC%8B%9C%EC%9E%A5%20%26%20%EC%95%BC%EC%8B%9C%EC%9E%A5,35.10131,129.02582">부평깡통시장 & 야시장 카카오내비</a>
+  <a href="https://map.naver.com/p/search/%ED%9D%B0%EC%97%AC%EC%9A%B8%EB%AC%B8%ED%99%94%EB%A7%88%EC%9D%84">흰여울문화마을 (영도) 네이버지도</a>
+  <a href="https://map.kakao.com/link/to/%ED%9D%B0%EC%97%AC%EC%9A%B8%EB%AC%B8%ED%99%94%EB%A7%88%EC%9D%84,35.0774,129.04565">흰여울문화마을 (영도) 카카오내비</a>
+  <a href="https://map.naver.com/p/search/%EA%B4%91%EC%95%88%EB%A6%AC%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5">광안리해수욕장 네이버지도</a>
+  <a href="https://map.kakao.com/link/to/%EA%B4%91%EC%95%88%EB%A6%AC%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5,35.15089,129.11678">광안리해수욕장 카카오내비</a>
+  <a href="https://map.naver.com/p/search/%EC%94%A8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%B6%80%EC%82%B0%EC%95%84%EC%BF%A0%EC%95%84%EB%A6%AC%EC%9B%80">씨라이프 부산아쿠아리움 네이버지도</a>
+  <a href="https://map.kakao.com/link/to/%EC%94%A8%EB%9D%BC%EC%9D%B4%ED%94%84%20%EB%B6%80%EC%82%B0%EC%95%84%EC%BF%A0%EC%95%84%EB%A6%AC%EC%9B%80,35.15934,129.16101">씨라이프 부산아쿠아리움 카카오내비</a>
+  <a href="https://map.naver.com/p/search/%EC%8B%A0%EC%84%B8%EA%B3%84%EB%B0%B1%ED%99%94%EC%A0%90%20%EC%84%BC%ED%85%80%EC%8B%9C%ED%8B%B0%EC%A0%90">신세계백화점 센텀시티점 네이버지도</a>
+  <a href="https://map.kakao.com/link/to/%EC%8B%A0%EC%84%B8%EA%B3%84%EB%B0%B1%ED%99%94%EC%A0%90%20%EC%84%BC%ED%85%80%EC%8B%9C%ED%8B%B0%EC%A0%90,35.16876,129.12964">신세계백화점 센텀시티점 카카오내비</a>
+  <a href="https://map.naver.com/p/search/%EC%82%BC%EC%A7%84%EC%96%B4%EB%AC%B5">삼진어묵 (영도본점/부산역점) 네이버지도</a>
+  <a href="https://map.kakao.com/link/to/%EC%82%BC%EC%A7%84%EC%96%B4%EB%AC%B5,35.11555,129.04259">삼진어묵 (영도본점/부산역점) 카카오내비</a>
+  <a href="https://map.naver.com/p/search/%ED%99%8D%EA%B0%80%EB%84%A4%EC%96%91%EA%B3%B1%EC%B0%BD">홍가네양곱창 네이버지도</a>
+  <a href="https://map.kakao.com/link/to/%ED%99%8D%EA%B0%80%EB%84%A4%EC%96%91%EA%B3%B1%EC%B0%BD,35.1149,129.0413">홍가네양곱창 카카오내비</a>
+  <a href="https://map.naver.com/p/search/%EB%A7%88%EB%9E%80%ED%8A%B8%20%EB%A0%88%EC%A7%80%EB%8D%98%EC%8A%A4%20%ED%98%B8%ED%85%94">마란트 레지던스 호텔 네이버지도</a>
+  <a href="https://map.kakao.com/link/to/%EB%A7%88%EB%9E%80%ED%8A%B8%20%EB%A0%88%EC%A7%80%EB%8D%98%EC%8A%A4%20%ED%98%B8%ED%85%94,35.1125,129.0405">마란트 레지던스 호텔 카카오내비</a>
+  <a href="https://map.naver.com/p/search/%ED%95%B4%EC%9A%B4%EB%8C%80%20%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5%20%EB%A7%9B%EC%A7%91">해운대 돼지국밥 맛집 네이버지도</a>
+  <a href="https://map.kakao.com/link/to/%ED%95%B4%EC%9A%B4%EB%8C%80%20%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5%20%EB%A7%9B%EC%A7%91,35.1592,129.1615">해운대 돼지국밥 맛집 카카오내비</a>
+  <a href="https://map.naver.com/p/search/%EA%B4%91%EC%95%88%EB%A6%AC%20%ED%8E%B8%EC%9D%98%EC%A0%90">광안리 편의점 네이버지도</a>
+  <a href="https://map.kakao.com/link/to/%EA%B4%91%EC%95%88%EB%A6%AC%20%ED%8E%B8%EC%9D%98%EC%A0%90,35.1531,129.1186">광안리 편의점 카카오내비</a>
+  <a href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%ED%95%B4%EB%8F%99%EC%9A%A9%EA%B6%81%EC%82%AC">부산 해동용궁사 네이버지도</a>
+  <a href="https://map.kakao.com/link/to/%EB%B6%80%EC%82%B0%20%ED%95%B4%EB%8F%99%EC%9A%A9%EA%B6%81%EC%82%AC,35.18843,129.22298">부산 해동용궁사 카카오내비</a>
+  <a href="https://map.naver.com/p/search/%ED%95%B4%EC%9A%B4%EB%8C%80%20%EB%B8%94%EB%A3%A8%EB%9D%BC%EC%9D%B8%ED%8C%8C%ED%81%AC%20%EB%AF%B8%ED%8F%AC%EC%A0%95%EA%B1%B0%EC%9E%A5">해운대 블루라인파크 미포정거장 네이버지도</a>
+  <a href="https://map.kakao.com/link/to/%ED%95%B4%EC%9A%B4%EB%8C%80%20%EB%B8%94%EB%A3%A8%EB%9D%BC%EC%9D%B8%ED%8C%8C%ED%81%AC%20%EB%AF%B8%ED%8F%AC%EC%A0%95%EA%B1%B0%EC%9E%A5,35.15821,129.17285">해운대 블루라인파크 미포정거장 카카오내비</a>
+  <a href="https://map.kakao.com/link/to/%EB%B6%80%EC%82%B0%20%EB%8F%99%EB%9E%98%20%EC%A7%80%EC%9A%B0%EB%B6%84%EC%8B%9D,35.21323,129.06569">부산 동래 지우분식 카카오내비</a>
+  <a href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%EC%98%A4%EB%A5%99%EB%8F%84%20%EC%8A%A4%EC%B9%B4%EC%9D%B4%EC%9B%8C%ED%81%AC">부산 오륙도 스카이워크 네이버지도</a>
+  <a href="https://map.kakao.com/link/to/%EB%B6%80%EC%82%B0%20%EC%98%A4%EB%A5%99%EB%8F%84%20%EC%8A%A4%EC%B9%B4%EC%9D%B4%EC%9B%8C%ED%81%AC,35.10057,129.12473">부산 오륙도 스카이워크 카카오내비</a>
+  <a href="https://map.kakao.com/link/to/%EB%B6%80%EC%82%B0%20%EC%88%98%EC%98%81%EA%B5%AC%20%EC%86%A1%ED%97%8C%EC%A7%91,35.1567,129.12173">부산 수영구 송헌집 카카오내비</a>
   <a href="tel:051-246-1825">051-246-1825</a>
   <a href="tel:051-255-9494">051-255-9494</a>
   <a href="tel:051-291-4841">051-291-4841</a>
   <a href="tel:051-554-5873">051-554-5873</a>
   <a href="tel:051-557-2556">051-557-2556</a>
   <a href="tel:051-711-4648">051-711-4648</a>
+  <a href="https://map.naver.com/p/search/%EB%AA%A8%EB%AA%A8%EC%8A%A4%EC%BB%A4%ED%94%BC%20%EB%B6%80%EC%82%B0%EB%B3%B8%EC%A0%90">모모스커피 부산본점 네이버지도</a>
+  <a href="https://map.kakao.com/link/to/%EB%AA%A8%EB%AA%A8%EC%8A%A4%EC%BB%A4%ED%94%BC%20%EB%B6%80%EC%82%B0%EB%B3%B8%EC%A0%90,35.21924,129.08647">모모스커피 부산본점 카카오내비</a>
+  <a href="https://map.naver.com/p/search/%EA%B8%B0%EC%9E%A5%20%EC%96%B4%EB%8A%90%EB%A9%8B%EC%A7%84%EB%82%A0">기장 어느멋진날 네이버지도</a>
+  <a href="https://map.kakao.com/link/to/%EA%B8%B0%EC%9E%A5%20%EC%96%B4%EB%8A%90%EB%A9%8B%EC%A7%84%EB%82%A0,35.25875,129.23428">기장 어느멋진날 카카오내비</a>
 </div>
 <script>
 const DAYS = {
@@ -994,18 +1057,15 @@ const DAYS = {
     sub: "오늘 일정 비움 (저녁 메뉴나 다녀온 곳 기억나시면 아래에서 추가해 보세요)",
     badge: "완료",
     badgeTone: "plain",
-    notice: "<strong>메모</strong> 실제 다녀온 기록(홍가네양곱창 63,000원 · 마란트 레지던스 호텔 99,000원) 반영됨! 총 162,000원.",
-    stops: [
-      { id: "d1-s1", time: "21:00", tag: "저녁", tone: "green", title: "홍가네양곱창", desc: "63,000원 기록됨", map: "홍가네양곱창" },
-      { id: "d1-s2", time: "22:00", tag: "숙소", tone: "blue", title: "마란트 레지던스 호텔", desc: "99,000원 기록됨", map: "마란트 레지던스 호텔" }
-    ]
+    notice: "<strong>메모</strong> 요청하신 대로 오늘 일정은 깔끔하게 비워 뒀어요. 추가로 기록할 게 생기면 언제든 말씀해 주세요!",
+    stops: []
   },
   2: {
     title: "Day 2 · 12월 31일(목) 한 해 마지막 날",
     sub: "국밥 → 박물관 → 밀면 → 해변열차 → 감천 → 이재모피자2 (1°~8°C · 총 68.9km)",
     badge: "일정 확정",
     badgeTone: "green",
-    notice: "<strong>총 동선 68.9 km · 차로 약 2시간 5분</strong> (TMAP 기준) — 해변열차·감천은 일몰(17:21)·이슬비 전!<br><a class=\"map-link\" style=\"margin-top:6px;display:inline-flex;background:#03c75a;color:#fff;border-color:#03c75a;\" href=\"nmap://route/car?slat=35.11658&slng=129.04139&sname=%EB%B3%B8%EC%A0%84%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5&v1lat=35.07865&v1lng=129.08026&v1name=%EA%B5%AD%EB%A6%BD%ED%95%B4%EC%96%91%EB%B0%95%EB%AC%BC%EA%B4%80&v2lat=35.11729&v2lng=129.04063&v2name=%EC%B4%88%EB%9F%89%EB%B0%80%EB%A9%B4&v3lat=35.15821&v3lng=129.17285&v3name=%ED%95%B4%EC%9A%B4%EB%8C%80+%EB%B8%94%EB%A3%A8%EB%9D%BC%EC%9D%B8%ED%8C%8C%ED%81%AC&v4lat=35.09749&v4lng=129.01061&v4name=%EA%B0%90%EC%B2%9C%EB%AC%B8%ED%99%94%EB%A7%88%EC%9D%84&dlat=35.10239&dlng=129.03056&dname=%EC%9D%B4%EC%9E%AC%EB%AA%A8%ED%94%BC%EC%9E%90+%EB%B3%B8%EC%A0%902&appname=shindaeseong-cmd.github.io\">🗺️ Day 2 전체 코스 네이버지도 앱으로 한 번에 보기 ↗</a>",
+    notice: "<strong>총 동선 68.9 km · 차로 약 2시간 5분</strong> (TMAP 기준). 해변열차(동쪽)↔감천(서쪽) 왕복이라 이동이 꽤 있어요! 감천은 <strong>17시 이슬비·일몰(17:21) 전</strong>에, 해변열차는 <strong>예매 잔여석 미리 확인</strong> 필수!",
     stops: [
       { id: "d2-1", time: "10:30", tag: "아침·국밥", tone: "green", title: "본전돼지국밥 (부산역 앞 노포)", desc: "맑고 잡내 없는 돼지국밥이라 아이도 잘 먹어요! 부추무침·수육백반 추천(매일 09:00~20:30, 051-441-2946, 전용주차장 없음). 9시 전이나 줄 길면 바로 옆 신창국밥 부산역점(08:00 오픈)!", map: "본전돼지국밥" },
       { id: "d2-2", time: "11:40", tag: "실내", tone: "amber", title: "국립해양박물관 (영도 · 무료 실내)", desc: "국내 최대 해양 전문 박물관. 선박 모형·수족관·디지털 체험 전시라 아이와 가기 좋아요. (본전돼지국밥 기준 차로 9.0km · 약 25분)", map: "부산 국립해양박물관" },
@@ -1018,19 +1078,17 @@ const DAYS = {
     ]
   },
   3: {
-    title: "Day 3 · 1월 1일(금) 새해 첫날",
-    sub: "강풍·한파 주의! 실내 명소 & 기념품 후 귀가 (-7°~2°C · 강풍 24~29km/h · 일출 07:32)",
-    badge: "한파 주의",
-    badgeTone: "red",
-    notice: "<strong>한파·신정 주의</strong> 1/1 새벽 -7°C에 바람이 강해 체감온도가 크게 낮아요. 해돋이는 숙소 창가·차 안이나 오션뷰 카페에서 보는 걸 추천해요. 신정 휴무 식당도 출발 전 확인!",
+    title: "Day 3 · 1월 1일(금) 새해 첫날 & 귀가",
+    sub: "일출 후 여유롭게 모모스커피 → 기장 어느멋진날 장어덮밥 → 서울 출발 (21:00 집 도착 예정)",
+    badge: "귀가일",
+    badgeTone: "blue",
+    notice: "<strong>이동·신정 안내</strong> 해운대 숙소 → 모모스커피 본점 약 39분(11.4km, 10:50 출발 추천) · 모모스커피 → 기장 어느멋진날 약 37분(24.4km, 12:30 출발 시 13:07 도착). 두 곳 모두 정기휴무는 연중무휴지만 신정 당일 조기마감·휴무는 방문 전 전화로 확인하세요!",
     stops: [
-      { id: "d3-1", time: "07:20", tag: "새해", tone: "red", title: "2027 새해 일출 감상 (일출 07:32)", desc: "해운대·광안리 해변(또는 해동용궁사). 영하 7°C+강풍이라 아이와는 숙소 창가·차 안이나 10~15분만 짧게 보세요!", map: "해운대해수욕장" },
-      { id: "d3-2", time: "08:30", tag: "조식", tone: "green", title: "달인 아침: 돌고래순두부 (국제시장 2층)", desc: "1982년 45년 노포! 매일 07~21시(L.O 20:30). 순두부·된장찌개 백반 각 9,000원. 아이용은 된장찌개로! 신정 영업 확인 051-246-1825.", map: "부산 국제시장 돌고래순두부" },
-      { id: "d3-3", time: "09:45", tag: "시장", tone: "blue", title: "부평깡통시장 & 국제시장 먹거리", desc: "돌고래순두부 바로 옆! 씨앗호떡·유부주머니·떡볶이·부산어묵 구경. (밤에는 야시장도 열려요)", map: "부산 부평깡통시장" },
-      { id: "d3-4", time: "11:15", tag: "점심", tone: "green", title: "달인 점심: 이재모피자 본점 (광복동)", desc: "치즈크러스트(S 25,000/L 29,000원) + 달인이 극찬한 히든 메뉴 김치볶음밥(11,000원) 필수! 월~금 10~21시(일 휴무·주차 불가). 1/1 영업·대기 확인(051-255-9494).", map: "이재모피자 본점" },
-      { id: "d3-5", time: "13:00", tag: "실내", tone: "amber", title: "국립해양박물관 (영도 · 무료 실내)", desc: "국내 최대 해양박물관! 실물 축소 선박·수족관·디지털 체험 전시가 있어 한파 피신+아이 코스로 최고예요. (신정 운영시간 확인)", map: "부산 국립해양박물관" },
-      { id: "d3-6", time: "14:40", tag: "명소", tone: "blue", title: "흰여울문화마을 & 송도해상케이블카", desc: "절벽 흰 벽 골목 사진 코스 → 송도해상케이블카(왕복 1.6km, 크리스탈 캐빈 인기). 강풍 시 케이블카 운행 여부 확인!", map: "송도해상케이블카" },
-      { id: "d3-7", time: "16:15", tag: "기념품", tone: "plain", title: "삼진어묵 픽업 & 귀가 출발", desc: "영도본점/부산역점에서 기념품 챙겨 안전하게 귀가하세요! (사하구 해주냉면은 자차 이동 시 대안 코스)", map: "삼진어묵 부산역점" }
+      { id: "d3-1", time: "07:20", tag: "새해", tone: "red", title: "2027 새해 일출 감상 (일출 07:32)", desc: "해운대 해변(또는 숙소 창가). -5°C·체감 -17°C 강풍이라 아이와는 10~15분만 짧게 보세요!", map: "해운대해수욕장" },
+      { id: "d3-2", time: "11:30", tag: "카페", tone: "amber", title: "모모스커피 부산본점 (1시간 · 11:30~12:30)", desc: "온천장역 2번 출구 앞(부산 금정구 오시게로 20). 해운대 숙소에서 차로 약 39분(11.4km → 10:50 출발 추천). 매일 07:30~18:00(L.O 17:30, 연중무휴) · 주차: 맞은편 온천장역 공영주차장 · 051-512-7036.", map: "모모스커피 부산본점" },
+      { id: "d3-3", time: "13:30", tag: "점심", tone: "green", title: "어느멋진날 · 장어덮밥 (기장 일광)", desc: "모모스커피에서 차로 약 37분(24.4km → 12:30 출발 시 13:07 도착). 부산 기장군 일광읍 기장해안로 1286 · 전용 주차장 있음. 민물장어덮밥(20,000원)·전복볶음밥(17,000원). 금요일 10:00~19:00(BT 15:30~17:00, 연중무휴) · 신정 확인 051-724-1711.", map: "기장 어느멋진날" },
+      { id: "d3-4", time: "14:30", tag: "귀가", tone: "blue", title: "서울(집) 출발", desc: "어느멋진날에서 서울로 귀가 출발! 1/1 귀경길 정체 감안해 휴게소에서 쉬엄쉬엄 안전운전하세요.", map: "기장 어느멋진날" },
+      { id: "d3-5", time: "21:00", tag: "도착", tone: "plain", title: "집 도착 예정 (서울)", desc: "14:30 출발 기준 약 6시간 30분 예상(도로 상황에 따라 변동). 재준이네 2026 연말 부산여행 2박 3일 완료!", map: "" }
     ]
   }
 };
@@ -1101,7 +1159,9 @@ const STOP_COORDS = {
   "이재모피자 본점": [35.10100, 129.03102],
   "부산 국립해양박물관": [35.07865, 129.08026],
   "송도해상케이블카": [35.06892, 129.02202],
-  "삼진어묵 부산역점": [35.11555, 129.04259]
+  "삼진어묵 부산역점": [35.11555, 129.04259],
+  "모모스커피 부산본점": [35.21924, 129.08647],
+  "기장 어느멋진날": [35.25875, 129.23428]
 };
 const DEFAULT_LOC = { label: "부산역 근처 (초량동)", lat: 35.1125, lng: 129.0405, acc: 0 };
 let userLoc = DEFAULT_LOC;
@@ -1176,20 +1236,21 @@ const PLACE_IDS = {
   "백객도": "1130950121",
   "부산 동래구 금정마을로 70 백객도": "1130950121"
 };
-function naverAppUrl(q, lat, lng, dname) {
-  const name = dname || q;
+function naverUrl(q, lat, lng, dname) {
+  if (PLACE_IDS[q]) return "https://map.naver.com/p/entry/place/" + PLACE_IDS[q];
+  const name = (dname || q).split(" (")[0];
+  return "https://map.naver.com/p/search/" + encodeURIComponent(name);
+}
+function kakaoNavUrl(q, lat, lng, dname) {
+  const name = (dname || q).split(" (")[0];
   if (lat != null && lng != null) {
-    return "nmap://navigation?dlat=" + lat + "&dlng=" + lng + "&dname=" + encodeURIComponent(name) + "&appname=shindaeseong-cmd.github.io";
+    return "https://map.kakao.com/link/to/" + encodeURIComponent(name) + "," + lat + "," + lng;
   }
   if (STOP_COORDS[q]) {
     const [la, lo] = STOP_COORDS[q];
-    return "nmap://navigation?dlat=" + la + "&dlng=" + lo + "&dname=" + encodeURIComponent(name) + "&appname=shindaeseong-cmd.github.io";
+    return "https://map.kakao.com/link/to/" + encodeURIComponent(name) + "," + la + "," + lo;
   }
-  return "nmap://search?query=" + encodeURIComponent(q) + "&appname=shindaeseong-cmd.github.io";
-}
-function naverUrl(q) {
-  if (PLACE_IDS[q]) return "https://map.naver.com/p/entry/place/" + PLACE_IDS[q];
-  return "https://map.naver.com/p/search/" + encodeURIComponent(q);
+  return "https://map.naver.com/p/search/" + encodeURIComponent(name);
 }
 
 function getCustomStops(day) {
@@ -1210,11 +1271,11 @@ function updateProgress() {
   [1, 2, 3].forEach(d => {
     DAYS[d].stops.forEach(s => {
       total++;
-      if ((lsGet("busan:done:" + s.id) || DEFAULT_DONE[s.id] || "") === "1") done++;
+      if (lsGet("busan:done:" + s.id) === "1") done++;
     });
     getCustomStops(d).forEach(s => {
       total++;
-      if ((lsGet("busan:done:" + s.id) || DEFAULT_DONE[s.id] || "") === "1") done++;
+      if (lsGet("busan:done:" + s.id) === "1") done++;
     });
   });
   const pct = total ? Math.round((done / total) * 100) : 0;
@@ -1224,12 +1285,6 @@ function updateProgress() {
 
 
 // === 여행 비용 / 가계부 헬퍼 ===
-const DEFAULT_COSTS = {
-  "d1-s1": "63000",
-  "d1-s2": "99000",
-  "d2-8": "248000"
-};
-const DEFAULT_DONE = { "d2-1": "1" };
 function parseCost(v) {
   const digits = String(v || "").replace(/[^0-9]/g, "");
   return digits ? parseInt(digits, 10) : 0;
@@ -1245,10 +1300,10 @@ function dayTotalWon(day) {
   let sum = 0;
   const d = DAYS[day];
   if (d && d.stops) {
-    for (const s of d.stops) sum += parseCost(lsGet("busan:cost:" + s.id, DEFAULT_COSTS[s.id] || ""));
+    for (const s of d.stops) sum += parseCost(lsGet("busan:cost:" + s.id));
   }
   if (typeof getCustomStops === "function") {
-    for (const s of getCustomStops(day)) sum += parseCost(lsGet("busan:cost:" + s.id, DEFAULT_COSTS[s.id] || ""));
+    for (const s of getCustomStops(day)) sum += parseCost(lsGet("busan:cost:" + s.id));
   }
   return sum;
 }
@@ -1469,7 +1524,7 @@ function renderSpots() {
       <div class="spot-desc">${esc(s.desc)}</div>
       ${s.mustOrder ? `<div class="spot-menu"><strong>추천 주문</strong> ${esc(s.mustOrder)}</div>` : ""}
       <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;">
-        <a class="map-link" href="${esc(naverAppUrl(s.map || ("부산 " + s.name), s.lat, s.lng, s.name))}">네이버 내비 ↗</a> <a class="map-link" target="_blank" rel="noopener" href="${esc(naverUrl(s.map || ("부산 " + s.name)))}">웹 지도</a>
+        <a class="map-link" href="${esc(naverUrl(s.map || ("부산 " + s.name), s.lat, s.lng, s.name))}">네이버 지도 ↗</a> <a class="map-link" href="${esc(kakaoNavUrl(s.map || ("부산 " + s.name), s.lat, s.lng, s.name))}">카카오 내비 ↗</a>
         ${s.tel ? `<a class="map-link" href="tel:${esc(s.tel)}">전화 ${esc(s.tel)}</a>` : ""}
         ${spotDistKm(s) != null ? `<span class="dist-badge">📍 ${fmtDist(spotDistKm(s))}</span>` : ""}
       </div>
@@ -1507,6 +1562,7 @@ renderHistory();
 
 
 const REVISIONS = [
+  { ver: "v2.8.0", date: "2027-01-01 09:20", type: "변경", tone: "blue", title: "Day 3(1/1) 일정 전면 개편 — 모모스커피 → 기장 어느멋진날 → 서울 귀가", desc: "일출(07:32) 이후 기존 일정을 모두 삭제하고 모모스커피 부산본점(11:30~12:30) → 기장 어느멋진날 장어덮밥(13:30) → 서울 출발(14:30) → 집 도착 예정(21:00)으로 개편했습니다. 두 장소 좌표·지도 링크·이동시간을 반영했습니다." },
   { ver: "v2.7.0", date: "2026-12-31 15:23", type: "신규", tone: "blue", title: "변경 이력(이력) 탭 신설 & 자동 버전 관리", desc: "첫 제작(v1.0.0)부터 현재까지 전체 개정 이력을 탭으로 정리하고 상단 배너에 현재 버전 배지를 추가했습니다." },
   { ver: "v2.6.0", date: "2026-12-31 15:19", type: "개선", tone: "green", hash: "e613a92", title: "웃는 재준이 배너 교체 & GitHub 웹판 동기화", desc: "상단 배너 사진을 눈 크게 뜨고 웃는 홍가네양곱창 앞 사진으로 교체(iOS 자르기 버튼 크롭 제거)하고 웹판에도 똑같이 반영했습니다." },
   { ver: "v2.5.1", date: "2026-12-31 15:17", type: "개선", tone: "green", title: "상단 배너 사진·정보 영역 분리", desc: "재준이 얼굴과 양팔 포즈를 가리지 않도록 265px 전용 사진 영역을 상단으로 분리하고 제목·비용·날씨는 하단 패널로 내렸습니다." },
@@ -1650,6 +1706,9 @@ renderDay();
 renderSpots();
 renderPack();
 updateProgress();
+
+
+
 </script>
 </body>
 </html>
